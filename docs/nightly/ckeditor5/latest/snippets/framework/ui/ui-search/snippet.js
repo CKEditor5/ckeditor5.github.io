@@ -1,1 +1,1 @@
-import{ListView as r,SearchTextView as n,Locale as l}from"ckeditor5";var o=new l,e=new r;e.filter=()=>({resultsCount:1,totalItemsCount:5});var t=new n(o,{filteredView:e,queryView:{label:"Label"}});t.render();document.querySelector(".ui-search").append(t.element);
+import{ListView as a,SearchTextView as o,Locale as n}from"ckeditor5";var i=new n,e=new a;e.filter=()=>({resultsCount:1,totalItemsCount:5});var t=new o(i,{filteredView:e,queryView:{label:"Label"}});t.render();document.querySelector(".ui-search").append(t.element);

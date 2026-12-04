@@ -1,1 +1,1 @@
-import{ButtonView as o,ToolbarView as n,Locale as a}from"ckeditor5";var c=new a,e=new o;e.set({label:"Button",withText:!0});var t=new n(c);t.isCompact=!0;t.items.add(e);t.render();document.querySelector(".ui-toolbar-compact").append(t.element);
+import{ButtonView as o,ToolbarView as a,Locale as n}from"ckeditor5";var i=new n,t=new o;t.set({label:"Button",withText:!0});var e=new a(i);e.isCompact=!0;e.items.add(t);e.render();document.querySelector(".ui-toolbar-compact").append(e.element);
