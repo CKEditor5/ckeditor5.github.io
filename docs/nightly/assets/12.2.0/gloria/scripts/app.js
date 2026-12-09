@@ -192,7 +192,7 @@ function z(...e){return e.flatMap(e=>e?typeof e==`string`?e:Array.isArray(e)?z(.
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
 */
-function Oe(e){let t=ke();return e?`${e}-${t}`:t}const B=Array(256).fill(``).map((e,t)=>(`0`+t.toString(16)).slice(-2));function ke(){let[e,t,n,r]=crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(4));return`e`+B[(e|0)&255]+B[e>>8&255]+B[e>>16&255]+B[e>>24&255]+B[(t|0)&255]+B[t>>8&255]+B[t>>16&255]+B[t>>24&255]+B[(n|0)&255]+B[n>>8&255]+B[n>>16&255]+B[n>>24&255]+B[(r|0)&255]+B[r>>8&255]+B[r>>16&255]+B[r>>24&255]}
+function Oe(e){let t=ke();return e?`${e}-${t}`:t}const B=Array(256).fill(``).map((e,t)=>(`0`+t.toString(16)).slice(-2));function ke(){let[e,t,n,r]=crypto.getRandomValues(/* @__PURE__ */ new Uint32Array(4));return`e`+B[e&255]+B[e>>8&255]+B[e>>16&255]+B[e>>24&255]+B[t&255]+B[t>>8&255]+B[t>>16&255]+B[t>>24&255]+B[n&255]+B[n>>8&255]+B[n>>16&255]+B[n>>24&255]+B[r&255]+B[r>>8&255]+B[r>>16&255]+B[r>>24&255]}
 /**
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
@@ -326,7 +326,7 @@ const Ot=(/* @__PURE__ */ `angular-html.angular-ts.astro.bash.blade.c.coffee.cof
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
 */
-async function Mt(e,t){let{codeToHtml:n}=await import(`./app.SY2r5IiO.js`),r=[];return At(t)&&(t=jt(t),r.push(Nt())),(await n(e.trim(),{theme:`github-light`,lang:t,transformers:r})).replaceAll(/ {4}/g,`	`).replaceAll(`shiki`,`shiki ${t}`)}function Nt(){return{name:`shiki-diff-notation`,code(e){this.addClassToHast(this.pre,`diff`);for(let t of e.children)if(t.type===`element`)for(let e of t.children){if(e.type!==`element`)continue;let n=e.children[0];n.type===`text`&&(n.value.startsWith(`+`)&&(n.value=n.value.slice(1),this.addClassToHast(t,`add`)),n.value.startsWith(`-`)&&(n.value=n.value.slice(1),this.addClassToHast(t,`remove`)))}}}}
+async function Mt(e,t){let{codeToHtml:n}=await import(`./app.CdsTYLiU.js`),r=[];return At(t)&&(t=jt(t),r.push(Nt())),(await n(e.trim(),{theme:`github-light`,lang:t,transformers:r})).replaceAll(/ {4}/g,`	`).replaceAll(`shiki`,`shiki ${t}`)}function Nt(){return{name:`shiki-diff-notation`,code(e){this.addClassToHast(this.pre,`diff`);for(let t of e.children)if(t.type===`element`)for(let e of t.children){if(e.type!==`element`)continue;let n=e.children[0];n.type===`text`&&(n.value.startsWith(`+`)&&(n.value=n.value.slice(1),this.addClassToHast(t,`add`)),n.value.startsWith(`-`)&&(n.value=n.value.slice(1),this.addClassToHast(t,`remove`)))}}}}
 /**
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
