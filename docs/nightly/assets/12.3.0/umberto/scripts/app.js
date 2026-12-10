@@ -168,4 +168,4 @@ const ki={selfHosted:`selfhosted`,cloud:`cloud`},Ai=`code-switcher-type`,ji=`cod
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
 */
-localStorage.getItem(`theme`)===`theme-dark`&&document.getElementsByTagName(`html`)[0].classList.add(`theme-dark`),window.umberto={version:`12.2.0`,showWarningBanner:Mt,createTooltip:Di},window.open.closed=1,(0,d.default)(document).ready(()=>{mt(),vt(),gt(),ie(),ae(),w(),f(),g(),v(),S(),C(),re(),pt(),ht(),Oi(),yt(),jt(),_t(),Ei(),Ri()});
+localStorage.getItem(`theme`)===`theme-dark`&&document.getElementsByTagName(`html`)[0].classList.add(`theme-dark`),window.umberto={version:`12.3.0`,showWarningBanner:Mt,createTooltip:Di},window.open.closed=1,(0,d.default)(document).ready(()=>{mt(),vt(),gt(),ie(),ae(),w(),f(),g(),v(),S(),C(),re(),pt(),ht(),Oi(),yt(),jt(),_t(),Ei(),Ri()});
