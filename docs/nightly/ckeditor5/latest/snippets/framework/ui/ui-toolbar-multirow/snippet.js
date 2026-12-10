@@ -1,0 +1,1 @@
+import{ButtonView as n,ToolbarLineBreakView as i,ToolbarView as r,Locale as s}from"ckeditor5";var a=new s;function o(){let e=new n;return e.set({label:"Button",withText:!0}),e}var c=new i(a),d=[o(),c,o()],t=new r(a);d.forEach(e=>t.items.add(e));t.render();document.querySelector(".ui-toolbar-multirow").append(t.element);

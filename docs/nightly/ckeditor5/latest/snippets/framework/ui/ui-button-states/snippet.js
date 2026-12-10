@@ -1,0 +1,1 @@
+import{ButtonView as e}from"ckeditor5";var t=new e;t.set({label:"Enabled state",withText:!0,isEnabled:!0});t.render();var a=new e;a.set({label:"Disabled state",withText:!0,isEnabled:!1});a.render();var n=new e;n.set({label:"On state",withText:!0,isOn:!0});n.render();var i=[t,a,n];document.querySelector(".ui-button-states").append(...i.map(o=>o.element));

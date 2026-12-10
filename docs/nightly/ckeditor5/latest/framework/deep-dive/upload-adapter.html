@@ -1,0 +1,1192 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Custom image upload adapter | CKEditor 5 Framework Documentation</title><meta name="description" content="Understand CKEditor 5 upload adapters, their role in handling file uploads, and how to create and integrate custom adapters."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Custom image upload adapter | CKEditor 5 Framework Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/upload-adapter.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Custom image upload adapter | CKEditor 5 Framework Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/upload-adapter.html"><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/upload-adapter.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;framework&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;framework&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../getting-started/index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../examples/index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="framework-categories" data-active-group-id="framework" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Tutorials"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Tutorials</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="tutorials" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/overview.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Crash course"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Crash course</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="crash-course" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/editor.html" title="Editor and configuration"><span class="c-nav-tree__guide-title">Editor and configuration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/plugins.html" title="Plugins"><span class="c-nav-tree__guide-title">Plugins</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/model-and-schema.html" title="Model and schema"><span class="c-nav-tree__guide-title">Model and schema</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/data-conversion.html" title="Data conversion"><span class="c-nav-tree__guide-title">Data conversion</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/commands.html" title="Commands"><span class="c-nav-tree__guide-title">Commands</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/view.html" title="Editor UI"><span class="c-nav-tree__guide-title">Editor UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/events-and-observables.html" title="Events and observables"><span class="c-nav-tree__guide-title">Events and observables</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/keystrokes.html" title="Handling keystrokes"><span class="c-nav-tree__guide-title">Handling keystrokes</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/crash-course/plugin-configuration.html" title="Plugin configuration"><span class="c-nav-tree__guide-title">Plugin configuration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/creating-simple-plugin-timestamp.html" title="Creating a basic plugin"><span class="c-nav-tree__guide-title">Creating a basic plugin</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Creating an advanced plugin"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Creating an advanced plugin</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="abbreviation-plugin" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/abbreviation-plugin/abbreviation-plugin-level-1.html" title="Defining a model and a view"><span class="c-nav-tree__guide-title">Defining a model and a view</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/abbreviation-plugin/abbreviation-plugin-level-2.html" title="Getting user input with a custom UI"><span class="c-nav-tree__guide-title">Getting user input with a custom UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/abbreviation-plugin/abbreviation-plugin-level-3.html" title="Improving accessibility and adding a command"><span class="c-nav-tree__guide-title">Improving accessibility and adding a command</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Using widgets"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Using widgets</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="widget-tutorials" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/widgets/implementing-a-block-widget.html" title="Implementing a block widget"><span class="c-nav-tree__guide-title">Implementing a block widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/widgets/implementing-an-inline-widget.html" title="Implementing an inline widget"><span class="c-nav-tree__guide-title">Implementing an inline widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/widgets/using-react-in-a-widget.html" title="Using a React component in a widget"><span class="c-nav-tree__guide-title">Using a React component in a widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../tutorials/widgets/data-from-external-source.html" title="Data from an external source"><span class="c-nav-tree__guide-title">Data from an external source</span></a></li></ul></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Development tools"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Development tools</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="development-tools" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../development-tools/inspector.html" title="Inspector"><span class="c-nav-tree__guide-title">Inspector</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../development-tools/testing-helpers.html" title="Testing helpers"><span class="c-nav-tree__guide-title">Testing helpers</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../development-tools/mrgit.html" title="Mr. Git"><span class="c-nav-tree__guide-title">Mr. Git</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Package Generator"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Package Generator</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="package-generator" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../development-tools/package-generator/using-package-generator.html" title="Using package generator"><span class="c-nav-tree__guide-title">Using package generator</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../development-tools/package-generator/build-output-and-integration.html" title="Build output and integration"><span class="c-nav-tree__guide-title">Build output and integration</span></a></li></ul></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Architecture"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Architecture</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-architecture" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../architecture/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../architecture/plugins.html" title="Plugins in CKEditor 5"><span class="c-nav-tree__guide-title">Plugins in CKEditor 5</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../architecture/core-editor-architecture.html" title="Core editor architecture"><span class="c-nav-tree__guide-title">Core editor architecture</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../architecture/editing-engine.html" title="Editing engine"><span class="c-nav-tree__guide-title">Editing engine</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../architecture/ui-library.html" title="UI library"><span class="c-nav-tree__guide-title">UI library</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../architecture/ui-components.html" title="UI components"><span class="c-nav-tree__guide-title">UI components</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Deep dive"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Deep dive</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-deep-dive" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="clipboard.html" title="Clipboard"><span class="c-nav-tree__guide-title">Clipboard</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Custom upload adapter"><span class="c-nav-tree__guide-title">Custom upload adapter</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="event-system.html" title="Event system"><span class="c-nav-tree__guide-title">Event system</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="observables.html" title="Observables"><span class="c-nav-tree__guide-title">Observables</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="schema.html" title="Schema"><span class="c-nav-tree__guide-title">Schema</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="shadow-dom.html" title="Shadow DOM"><span class="c-nav-tree__guide-title">Shadow DOM</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Conversion"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Conversion</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-deep-dive-conversion" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="conversion/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="conversion/downcast.html" title="Model to view (downcast)"><span class="c-nav-tree__guide-title">Model to view (downcast)</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="conversion/upcast.html" title="View to model (upcast)"><span class="c-nav-tree__guide-title">View to model (upcast)</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Conversion helpers"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Conversion helpers</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-deep-dive-conversion-helpers" style="--level:3;"><li><a class="b-reset-link c-nav-tree__link" href="conversion/helpers/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="conversion/helpers/downcast.html" title="Downcast helpers"><span class="c-nav-tree__guide-title">Downcast helpers</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="conversion/helpers/upcast.html" title="Upcast helpers"><span class="c-nav-tree__guide-title">Upcast helpers</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="conversion/attributes.html" title="Attributes and inline formatting"><span class="c-nav-tree__guide-title">Attributes and inline formatting</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse User interface"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">User interface</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-deep-dive-ui" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="ui/focus-tracking.html" title="Focus tracking"><span class="c-nav-tree__guide-title">Focus tracking</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/widget-internals.html" title="Widget internals"><span class="c-nav-tree__guide-title">Widget internals</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/theme-customization.html" title="Theme customization"><span class="c-nav-tree__guide-title">Theme customization</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/theme-token-naming.html" title="Theme token naming"><span class="c-nav-tree__guide-title">Theme token naming</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/theme-token-reference.html" title="Theme token reference"><span class="c-nav-tree__guide-title">Theme token reference</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/document-editor.html" title="Document editor"><span class="c-nav-tree__guide-title">Document editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/external-ui.html" title="Third-party UI"><span class="c-nav-tree__guide-title">Third-party UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/custom-editor-creator.html" title="Creating custom editor"><span class="c-nav-tree__guide-title">Creating custom editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui/localization.html" title="Localization"><span class="c-nav-tree__guide-title">Localization</span></a></li></ul></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../how-tos.html" title="How-tos"><span class="c-nav-tree__guide-title">How-tos</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Contributing"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Contributing</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-contributing" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../contributing/contributing.html" title="Contributing"><span class="c-nav-tree__guide-title">Contributing</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../contributing/development-environment.html" title="Development environment"><span class="c-nav-tree__guide-title">Development environment</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../contributing/testing-environment.html" title="Testing environment"><span class="c-nav-tree__guide-title">Testing environment</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../contributing/code-style.html" title="Code style"><span class="c-nav-tree__guide-title">Code style</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../contributing/package-metadata.html" title="Package metadata"><span class="c-nav-tree__guide-title">Package metadata</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../contributing/changelog-entries.html" title="Changelog entries"><span class="c-nav-tree__guide-title">Changelog entries</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Framework</a></li><li class="c-breadcrumbs__list-item">Deep dive</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Custom upload adapter</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Framework","item":"https://ckeditor.com/docs/ckeditor5/latest/framework/index.html"},{"@type":"ListItem","position":3,"name":"Custom upload adapter","item":"https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/upload-adapter.html"}]}</script><main class="c-main custom-adapter"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Custom image upload adapter</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/packages/ckeditor5-image/docs/framework/deep-dive/upload-adapter.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span><button class="c-button c-button--toolbar c-button--base c-button--square c-toc__show-button js-toc-show-btn js-toc-btn-sticky" id="page-toc-toggle" type="button" aria-labelledby="page-toc-toggle-tooltip" aria-controls="page-toc" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--unordered-list" aria-hidden="true"><svg role="img" viewBox="0 0 14 14"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-unordered-list" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></button><span class="c-tooltip-popover js-tooltip-popover" id="page-toc-toggle-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Show the table of contents</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">An upload adapter connects CKEditor 5’s file upload to a server or storage of your choice. This guide explains the file upload architecture and how to implement a custom upload adapter.</p>
+<p class="doc b-paragraph">While this guide is mainly focused on image upload (the most common kind of upload), the presented concepts and the API allow development of all sorts of file upload adapters for different file types like PDF files, movies, etc.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">If you do not feel like getting through this guide but you want a simple upload adapter that works, check out the <a href=../../features/images/image-upload/simple-upload-adapter.html class="doc b-link">Simple upload adapter</a> plugin we implemented for you.</p></div></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Check out the comprehensive <a href=../../features/images/image-upload/image-upload.html class="doc b-link">Image upload overview</a> to learn about other ways to upload images into CKEditor 5.</p></div></div>
+<div class="doc b-heading"><h2 id="glossary-of-terms" class="doc b-h2">Glossary of terms</h2><a class="b-link c-heading-link js-heading-link doc" href="#glossary-of-terms" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Before you start, make sure all terms used in this guide are clear.</p>
+<figure class="doc b-table-wrapper"><table class="doc b-table b-table--striped">
+	<thead class="doc b-table__header">
+		<tr class="doc b-table__row">
+			<th class="doc b-table__cell b-table__cell-header">Term</th>
+			<th class="doc b-table__cell b-table__cell-header">Description</th>
+		</tr>
+	</thead>
+	<tbody class="doc b-table__body">
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">Upload adapter</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">A piece of code (a class) that handles the image upload from the moment it is requested by the user (for example, when the file is dropped into the content) to the moment the server returns a response to the requested upload. A bridge between the feature and the server.</p>
+				<p class="doc b-paragraph">Upload adapters are used by other plugins like <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> to connect to the server and fetch the response. For every user action (for example, when a file is dropped into the content), a new upload adapter instance is created.</p>
+				<p class="doc b-paragraph">CKEditor&nbsp;5 comes with some <a href=../../features/images/image-upload/image-upload.html#official-upload-adapters class="doc b-link">official upload adapters</a> but you can also <a href="#implementing-a-custom-upload-adapter" class="doc b-link">implement your own adapters</a>.</p>
+				<p class="doc b-paragraph">See the <a href="#how-does-the-image-upload-work" class="doc b-link">"How does the image upload work?"</a> section to learn more.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href=../../api/module_upload_filerepository-UploadAdapter.html class="doc b-link"><code class="doc b-inline-code">UploadAdapter</code></a> interface</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">An interface defining the minimal API required to create an upload adapter. In other words, it tells you what methods your upload adapter class must have to work.</p>
+				<p class="doc b-paragraph">See <a href="#the-anatomy-of-the-adapter" class="doc b-link">"The anatomy of the adapter"</a> section to learn more.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href=../../api/module_upload_filerepository-FileRepository.html class="doc b-link">File repository</a> plugin</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">A central point for managing file upload in CKEditor&nbsp;5. It glues upload adapters and features using them:</p>
+				<ul class="doc b-list b-list--unordered">
+					<li class="doc b-list__item">Upload adapters are enabled in the editor by defining the <a href=../../api/module_upload_filerepository-FileRepository.html#member-createUploadAdapter class="doc b-link"><code class="doc b-inline-code">FileRepository.createUploadAdapter()</code></a> factory method.</li>
+					<li class="doc b-list__item">Features like <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> use the <code class="doc b-inline-code">FileRepository</code> API to create a new upload adapter instance each time an upload is requested by the user.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">Image upload</a> plugin</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">A top-level plugin that responds to actions of the users (for example, when a file is dropped into the content) by uploading files to the server and updating the edited content once the upload finishes. This particular plugin handles user actions related to uploading images.</p>
+				<p class="doc b-paragraph">It uses the <code class="doc b-inline-code">FileRepository</code> API to spawn upload adapter instances, triggers the image upload (<code class="doc b-inline-code">UploadAdapter.upload()</code>), and uses the data returned by the adapter's upload promise to update the image in the editor content.</p>
+				<p class="doc b-paragraph">See the <a href="#how-does-the-image-upload-work" class="doc b-link">"How does the image upload work?"</a> section to learn more.</p>
+			</td>
+		</tr>
+	</tbody>
+</table></figure>
+<div class="doc b-heading"><h2 id="how-does-the-image-upload-work" class="doc b-h2">How does the image upload work?</h2><a class="b-link c-heading-link js-heading-link doc" href="#how-does-the-image-upload-work" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Before you can create your custom upload adapter, you should learn about the image upload process in CKEditor 5. The whole process consists of the following steps:</p>
+<ol class="doc b-list b-list--ordered">
+<li class="doc b-list__item">
+<p class="doc b-paragraph">First, an image (or images) needs to get into the rich-text editor content. There are many ways to do that, for instance:</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">pasting an image from the clipboard,</li>
+<li class="doc b-list__item">dragging a file from the file system,</li>
+<li class="doc b-list__item">selecting an image through a file system dialog.</li>
+</ul>
+<p class="doc b-paragraph">The images are intercepted by the <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> plugin.</p>
+</li>
+<li class="doc b-list__item">
+<p class="doc b-paragraph">For every image, the image upload plugin <a href=../../api/module_upload_filerepository-FileRepository.html#function-createLoader class="doc b-link">creates an instance of a file loader</a>.</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">The role of the <strong class="doc b-bold">file loader</strong> is to read the file from the disk and upload it to the server by using the upload adapter.</li>
+<li class="doc b-list__item">The role of the <strong class="doc b-bold">upload adapter</strong> is, therefore, to securely send the file to the server and pass the response from the server (for example, the URL to the saved file) back to the file loader (or handle an error, if there was one).</li>
+</ul>
+</li>
+<li class="doc b-list__item">
+<p class="doc b-paragraph">While the images are being uploaded, the image upload plugin:</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">Creates placeholders for these images.</li>
+<li class="doc b-list__item">Inserts them into the editor.</li>
+<li class="doc b-list__item">Displays the progress bar for each of them.</li>
+<li class="doc b-list__item">When an image is deleted from the editor content before the upload finishes, it aborts the upload process.</li>
+</ul>
+</li>
+<li class="doc b-list__item">
+<p class="doc b-paragraph">Once the file is uploaded, the upload adapter notifies the editor about this fact by resolving its <code class="doc b-inline-code">Promise</code>. It passes the URL (or URLs in case of responsive images) to the image upload plugin which replaces the <code class="doc b-inline-code">src</code> and <code class="doc b-inline-code">srcset</code> attributes of the image placeholder in the editor content.</p>
+</li>
+</ol>
+<p class="doc b-paragraph">This is just an overview of the image upload process. Actually, the whole thing is more complicated. For instance, images can be copied and pasted within the WYSIWYG editor (while the upload takes place) and all potential upload errors must be handled, too. The good news is these tasks are handled transparently by the <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> plugin so you do not have to worry about them.</p>
+<p class="doc b-paragraph">To sum up, for the image upload to work in the rich-text editor, two conditions must be true:</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">
+<p class="doc b-paragraph"><strong class="doc b-bold">The <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> plugin must be enabled</strong> in the editor.</p>
+</li>
+<li class="doc b-list__item">
+<p class="doc b-paragraph"><strong class="doc b-bold">The upload adapter needs to be defined</strong>. This can be done by using (enabling <em class="doc b-italic">and</em> configuring):</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item"><a href=../../features/images/image-upload/image-upload.html#official-upload-adapters class="doc b-link">One of the existing upload adapters</a>.</li>
+<li class="doc b-list__item"><a href="#implementing-a-custom-upload-adapter" class="doc b-link">Your custom upload adapter</a> and handling uploaded files on your server backend.</li>
+</ul>
+</li>
+</ul>
+<div class="doc b-heading"><h2 id="the-anatomy-of-the-adapter" class="doc b-h2">The anatomy of the adapter</h2><a class="b-link c-heading-link js-heading-link doc" href="#the-anatomy-of-the-adapter" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">A custom upload adapter allows you to take <strong class="doc b-bold">full control</strong> over the process of sending the files to the server as well as passing the response from the server back to the rich-text editor.</p>
+<p class="doc b-paragraph">Any upload adapter, whether an image upload adapter or a generic file upload adapter, must implement the <a href=../../api/module_upload_filerepository-UploadAdapter.html class="doc b-link"><code class="doc b-inline-code">UploadAdapter</code> interface</a> to work, that is, it must bring its own <code class="doc b-inline-code">upload()</code> and <code class="doc b-inline-code">abort()</code> methods.</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">The <a href=../../api/module_upload_filerepository-UploadAdapter.html#function-upload class="doc b-link"><code class="doc b-inline-code">upload()</code></a> method must return a promise:
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item"><strong class="doc b-bold">resolved</strong> by a successful upload with an object containing information about the uploaded file (see the section about <a href="#responsive-images-and-srcset-attribute" class="doc b-link">responsive images</a> to learn more),</li>
+<li class="doc b-list__item"><strong class="doc b-bold">rejected</strong> because of an error, in which case nothing is inserted into the content.</li>
+</ul>
+</li>
+<li class="doc b-list__item">The <a href=../../api/module_upload_filerepository-UploadAdapter.html#function-abort class="doc b-link"><code class="doc b-inline-code">abort()</code></a> method must allow the editor to stop the upload process. It is necessary, for instance, when the image was removed from the content by the user before the upload finished or the editor instance was <a href=../../api/module_core_editor_editor-Editor.html#function-destroy class="doc b-link">destroyed</a>.</li>
+</ul>
+<p class="doc b-paragraph">In its simplest form, a custom adapter implementing the <code class="doc b-inline-code">UploadAdapter</code> interface will look as follows. Note that <code class="doc b-inline-code">server.upload()</code>, <code class="doc b-inline-code">server.onUploadProgress()</code> and <code class="doc b-inline-code">server.abortUpload()</code> should be replaced by specific implementations (dedicated for your application) and only demonstrate the minimal communication necessary for the upload to work:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    constructor( loader ) {
+        // The file loader instance to use during the upload.
+        this.loader = loader;
+    }
+
+    // Starts the upload process.
+    upload() {
+        // Update the loader's progress.
+        server.onUploadProgress( data => {
+            loader.uploadTotal = data.total;
+            loader.uploaded = data.uploaded;
+        } );
+
+        // Return a promise that will be resolved when the file is uploaded.
+        return loader.file
+            .then( file => server.upload( file ) );
+    }
+
+    // Aborts the upload process.
+    abort() {
+        // Reject the promise returned from the upload() method.
+        server.abortUpload();
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// The file loader instance to use during the upload.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.loader </span><span style="color:#D73A49">=</span><span style="color:#24292E"> loader;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Starts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	upload</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#6A737D">		// Update the loader's progress.</span></span>
+<span class="line"><span style="color:#24292E">		server.</span><span style="color:#6F42C1">onUploadProgress</span><span style="color:#24292E">( </span><span style="color:#E36209">data</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">			loader.uploadTotal </span><span style="color:#D73A49">=</span><span style="color:#24292E"> data.total;</span></span>
+<span class="line"><span style="color:#24292E">			loader.uploaded </span><span style="color:#D73A49">=</span><span style="color:#24292E"> data.uploaded;</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Return a promise that will be resolved when the file is uploaded.</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#24292E"> loader.file</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> server.</span><span style="color:#6F42C1">upload</span><span style="color:#24292E">( file ) );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Aborts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	abort</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#6A737D">		// Reject the promise returned from the upload() method.</span></span>
+<span class="line"><span style="color:#24292E">		server.</span><span style="color:#6F42C1">abortUpload</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Define the <a href=../../api/module_upload_filerepository-FileRepository.html#member-createUploadAdapter class="doc b-link"><code class="doc b-inline-code">FileRepository.createUploadAdapter()</code></a> factory method which uses the <code class="doc b-inline-code">MyUploadAdapter</code> class to enable the upload adapter in the editor:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) => {
+    return new MyUploadAdapter( loader );
+};
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'FileRepository'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">createUploadAdapter</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	return</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E">( loader );</span></span>
+<span class="line"><span style="color:#24292E">};</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h2 id="implementing-a-custom-upload-adapter" class="doc b-h2">Implementing a custom upload adapter</h2><a class="b-link c-heading-link js-heading-link doc" href="#implementing-a-custom-upload-adapter" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">In this section, you are going to implement and enable a custom upload adapter. The adapter will use the native <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest" class="doc b-link"><code class="doc b-inline-code">XMLHttpRequest</code></a> to send files returned by the loader to a pre–configured URL on the server, handling the <code class="doc b-inline-code">error</code>, <code class="doc b-inline-code">abort</code>, <code class="doc b-inline-code">load</code>, and <code class="doc b-inline-code">progress</code> events fired by the request.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">If you do not feel like getting through this guide but you want a simple <code class="doc b-inline-code">XMLHttpRequest</code>–based upload adapter that works, check out the <a href=../../features/images/image-upload/simple-upload-adapter.html class="doc b-link">Simple upload adapter</a> plugin we implemented for you. It comes with pretty much the same functionality. Just install it, configure it, and you are ready to go.</p></div></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">If the <a href=../../features/images/image-upload/simple-upload-adapter.html class="doc b-link">Simple upload adapter</a> is not enough for you and you want a custom upload adapter developed on top this guide, go straight to the <a href="#the-complete-implementation" class="doc b-link">full source code</a> and start experimenting.</p></div></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">This is just an example implementation and <code class="doc b-inline-code">XMLHttpRequest</code> might not necessarily be the best solution for your application.</p>
+<p class="doc b-paragraph">Use the provided code snippets as an inspiration for your own custom upload adapter – it is up to you to choose the technologies and APIs to use. For instance, you may want to check out the native <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" class="doc b-link"><code class="doc b-inline-code">fetch()</code> API</a> that works with <code class="doc b-inline-code">Promises</code> out of the box.</p></div></div>
+<p class="doc b-paragraph">To start off, define the <code class="doc b-inline-code">MyUploadAdapter</code> class with its constructor.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    constructor( loader ) {
+        // The file loader instance to use during the upload. It sounds scary but do not
+        // worry — the loader will be passed into the adapter later on in this guide.
+        this.loader = loader;
+    }
+
+    // More methods.
+    // ...
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// The file loader instance to use during the upload. It sounds scary but do not</span></span>
+<span class="line"><span style="color:#6A737D">		// worry — the loader will be passed into the adapter later on in this guide.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.loader </span><span style="color:#D73A49">=</span><span style="color:#24292E"> loader;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// More methods.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Implement the minimal <code class="doc b-inline-code">UploadAdapter</code> adapter interface as explained in <a href="#the-anatomy-of-the-adapter" class="doc b-link">“The anatomy of the adapter”</a> section. The details of the implementation are explained in the following chapters of this guide.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    // The constructor method.
+    // ...
+
+    // Starts the upload process.
+    upload() {
+        return this.loader.file
+            .then( file => new Promise( ( resolve, reject ) => {
+                this._initRequest();
+                this._initListeners( resolve, reject, file );
+                this._sendRequest( file );
+            } ) );
+    }
+
+    // Aborts the upload process.
+    abort() {
+        if ( this.xhr ) {
+            this.xhr.abort();
+        }
+    }
+
+    // More methods.
+    // ...
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// The constructor method.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Starts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	upload</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader.file</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#D73A49"> =></span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> Promise</span><span style="color:#24292E">( ( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initListeners</span><span style="color:#24292E">( resolve, reject, file );</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_sendRequest</span><span style="color:#24292E">( file );</span></span>
+<span class="line"><span style="color:#24292E">			} ) );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Aborts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	abort</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( </span><span style="color:#005CC5">this</span><span style="color:#24292E">.xhr ) {</span></span>
+<span class="line"><span style="color:#005CC5">			this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">abort</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// More methods.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="using-xmlhttprequest-in-an-adapter" class="doc b-h3">Using <code class="doc b-inline-code">XMLHttpRequest</code> in an adapter</h3><a class="b-link c-heading-link js-heading-link doc" href="#using-xmlhttprequest-in-an-adapter" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Let’s see what the <code class="doc b-inline-code">_initRequest()</code> method looks like in your custom upload adapter. It should prepare the <code class="doc b-inline-code">XMLHttpRequest</code> object before it can be used to upload an image.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">For the sake of keeping the code simple, in this example implementation no particular security mechanism is used that would prevent your application and services from being abused.</p>
+<p class="doc b-paragraph">We <strong class="doc b-bold">strongly recommend</strong> using both authentication and <a href="https://owasp.org/www-community/attacks/csrf" class="doc b-link"><abbr title="Cross-site request forgery">CSRF</abbr> protection</a> mechanisms (i.e. CSRF tokens) in your application. For instance, they can be implemented as <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/setRequestHeader" class="doc b-link"><code class="doc b-inline-code">XMLHttpRequest</code></a> headers.</p></div></div>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    // More methods.
+    // ...
+
+    // Initializes the XMLHttpRequest object using the URL passed to the constructor.
+    _initRequest() {
+        const xhr = this.xhr = new XMLHttpRequest();
+
+        // Note that your request may look different. It is up to you and your editor
+        // integration to choose the right communication channel. This example uses
+        // a POST request with JSON as a data structure but your configuration
+        // could be different.
+        xhr.open( 'POST', 'http://example.com/image/upload/path', true );
+        xhr.responseType = 'json';
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// More methods.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes the XMLHttpRequest object using the URL passed to the constructor.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initRequest</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> XMLHttpRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Note that your request may look different. It is up to you and your editor</span></span>
+<span class="line"><span style="color:#6A737D">		// integration to choose the right communication channel. This example uses</span></span>
+<span class="line"><span style="color:#6A737D">		// a POST request with JSON as a data structure but your configuration</span></span>
+<span class="line"><span style="color:#6A737D">		// could be different.</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">open</span><span style="color:#24292E">( </span><span style="color:#032F62">'POST'</span><span style="color:#24292E">, </span><span style="color:#032F62">'http://example.com/image/upload/path'</span><span style="color:#24292E">, </span><span style="color:#005CC5">true</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.responseType </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'json'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Now focus on the <code class="doc b-inline-code">_initListeners()</code> method which attaches the <code class="doc b-inline-code">error</code>, <code class="doc b-inline-code">abort</code>, <code class="doc b-inline-code">load</code>, and <code class="doc b-inline-code">progress</code> event listeners to the <code class="doc b-inline-code">XMLHttpRequest</code> object created in the last step.</p>
+<p class="doc b-paragraph">A successful image upload will finish when the upload promise is resolved upon the <code class="doc b-inline-code">load</code> event fired by the <code class="doc b-inline-code">XMLHttpRequest</code> request. The promise must be resolved with an object containing information about the image. See the documentation of the <a href=../../api/module_upload_filerepository-UploadAdapter.html#function-upload class="doc b-link"><code class="doc b-inline-code">upload()</code></a> method to learn more.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    // More methods.
+    // ...
+
+    // Initializes XMLHttpRequest listeners.
+    _initListeners( resolve, reject, file ) {
+        const xhr = this.xhr;
+        const loader = this.loader;
+        const genericErrorText = `Couldn't upload file: ${ file.name }.`;
+
+        xhr.addEventListener( 'error', () => reject( genericErrorText ) );
+        xhr.addEventListener( 'abort', () => reject() );
+        xhr.addEventListener( 'load', () => {
+            const response = xhr.response;
+
+            // This example assumes the XHR server's &quot;response&quot; object will come with
+            // an &quot;error&quot; which has its own &quot;message&quot; that can be passed to reject()
+            // in the upload promise.
+            //
+            // Your integration may handle upload errors in a different way so make sure
+            // it is done properly. The reject() function must be called when the upload fails.
+            if ( !response || response.error ) {
+                return reject( response &amp;&amp; response.error ? response.error.message : genericErrorText );
+            }
+
+            // If the upload is successful, resolve the upload promise with an object containing
+            // at least the &quot;default&quot; URL, pointing to the image on the server.
+            // This URL will be used to display the image in the content. Learn more in the
+            // UploadAdapter#upload documentation.
+            resolve( {
+                default: response.url
+            } );
+        } );
+
+        // Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded
+        // properties which are used e.g. to display the upload progress bar in the editor
+        // user interface.
+        if ( xhr.upload ) {
+            xhr.upload.addEventListener( 'progress', evt => {
+                if ( evt.lengthComputable ) {
+                    loader.uploadTotal = evt.total;
+                    loader.uploaded = evt.loaded;
+                }
+            } );
+        }
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// More methods.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes XMLHttpRequest listeners.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initListeners</span><span style="color:#24292E">( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E">, </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> loader</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> genericErrorText</span><span style="color:#D73A49"> =</span><span style="color:#032F62"> `Couldn't upload file: ${</span><span style="color:#24292E"> file</span><span style="color:#032F62">.</span><span style="color:#24292E">name</span><span style="color:#032F62"> }.`</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'error'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( genericErrorText ) );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'abort'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'load'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> xhr.response;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// This example assumes the XHR server's "response" object will come with</span></span>
+<span class="line"><span style="color:#6A737D">			// an "error" which has its own "message" that can be passed to reject()</span></span>
+<span class="line"><span style="color:#6A737D">			// in the upload promise.</span></span>
+<span class="line"><span style="color:#6A737D">			//</span></span>
+<span class="line"><span style="color:#6A737D">			// Your integration may handle upload errors in a different way so make sure</span></span>
+<span class="line"><span style="color:#6A737D">			// it is done properly. The reject() function must be called when the upload fails.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">response </span><span style="color:#D73A49">||</span><span style="color:#24292E"> response.error ) {</span></span>
+<span class="line"><span style="color:#D73A49">				return</span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( response </span><span style="color:#D73A49">&#x26;&#x26;</span><span style="color:#24292E"> response.error </span><span style="color:#D73A49">?</span><span style="color:#24292E"> response.error.message </span><span style="color:#D73A49">:</span><span style="color:#24292E"> genericErrorText );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// If the upload is successful, resolve the upload promise with an object containing</span></span>
+<span class="line"><span style="color:#6A737D">			// at least the "default" URL, pointing to the image on the server.</span></span>
+<span class="line"><span style="color:#6A737D">			// This URL will be used to display the image in the content. Learn more in the</span></span>
+<span class="line"><span style="color:#6A737D">			// UploadAdapter#upload documentation.</span></span>
+<span class="line"><span style="color:#6F42C1">			resolve</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">				default: response.url</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded</span></span>
+<span class="line"><span style="color:#6A737D">		// properties which are used e.g. to display the upload progress bar in the editor</span></span>
+<span class="line"><span style="color:#6A737D">		// user interface.</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( xhr.upload ) {</span></span>
+<span class="line"><span style="color:#24292E">			xhr.upload.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'progress'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">				if</span><span style="color:#24292E"> ( evt.lengthComputable ) {</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploadTotal </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.total;</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploaded </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.loaded;</span></span>
+<span class="line"><span style="color:#24292E">				}</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Finally, the <code class="doc b-inline-code">_sendRequest()</code> method sends the <code class="doc b-inline-code">XMLHttpRequest</code>. In this example, the <a href="https://developer.mozilla.org/en-US/docs/Web/API/FormData" class="doc b-link"><code class="doc b-inline-code">FormData</code></a> interface is used to pass the file provided by the <a href=../../api/module_upload_filerepository-FileRepository.html#function-createLoader class="doc b-link">file loader</a>.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Both the data format and actual data passed to <code class="doc b-inline-code">XMLHttpRequest.send()</code> in this example implementation are arbitrary. Your implementation could be different and it will depend on the backend of your application and interfaces it provides.</p></div></div>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="class MyUploadAdapter {
+    // More methods.
+    // ...
+
+    // Prepares the data and sends the request.
+    _sendRequest( file ) {
+        // Prepare the form data.
+        const data = new FormData();
+
+        data.append( 'upload', file );
+
+        // Important note: This is the right place to implement security mechanisms
+        // like authentication and CSRF protection. For instance, you can use
+        // XMLHttpRequest.setRequestHeader() to set the request headers containing
+        // the CSRF token generated earlier by your application.
+
+        // Send the request.
+        this.xhr.send( data );
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// More methods.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Prepares the data and sends the request.</span></span>
+<span class="line"><span style="color:#6F42C1">	_sendRequest</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// Prepare the form data.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> FormData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		data.</span><span style="color:#6F42C1">append</span><span style="color:#24292E">( </span><span style="color:#032F62">'upload'</span><span style="color:#24292E">, file );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Important note: This is the right place to implement security mechanisms</span></span>
+<span class="line"><span style="color:#6A737D">		// like authentication and CSRF protection. For instance, you can use</span></span>
+<span class="line"><span style="color:#6A737D">		// XMLHttpRequest.setRequestHeader() to set the request headers containing</span></span>
+<span class="line"><span style="color:#6A737D">		// the CSRF token generated earlier by your application.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Send the request.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">send</span><span style="color:#24292E">( data );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="responsive-images-and-srcset-attribute" class="doc b-h3">Responsive images and <code class="doc b-inline-code">srcset</code> attribute</h3><a class="b-link c-heading-link js-heading-link doc" href="#responsive-images-and-srcset-attribute" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">If the upload is successful, a <code class="doc b-inline-code">Promise</code> returned by the <a href=../../api/module_upload_filerepository-UploadAdapter.html#function-upload class="doc b-link"><code class="doc b-inline-code">MyUploadAdapter.upload()</code></a> method can resolve with more than just a <code class="doc b-inline-code">default</code> path to the uploaded image. See the implementation of <code class="doc b-inline-code">MyUploadAdapter._initListeners()</code>. This usually looks like this:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="{
+    default: 'http://example.com/images/image–default-size.png'
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#D73A49">	default</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–default-size.png'</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Other image sizes can also be provided in the response, allowing <a href="https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images" class="doc b-link">responsive images</a> in the editor. The response containing more than just one image size could look like this:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="{
+    default: 'http://example.com/images/image–default-size.png',
+    '160': 'http://example.com/images/image–size-160.image.png',
+    '500': 'http://example.com/images/image–size-500.image.png',
+    '1000': 'http://example.com/images/image–size-1000.image.png',
+    '1052': 'http://example.com/images/image–default-size.png'
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#D73A49">	default</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–default-size.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">	'160'</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–size-160.image.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">	'500'</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–size-500.image.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">	'1000'</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–size-1000.image.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">	'1052'</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–default-size.png'</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">When returning multiple images, the widest returned one should be the default one. It is essential to correctly set the <code class="doc b-inline-code">width</code> attribute of the image in the rich-text editor content.</p></div></div>
+<p class="doc b-paragraph">The <a href=../../api/module_image_imageupload-ImageUpload.html class="doc b-link">image upload</a> plugin is capable of handling multiple image sizes returned by the upload adapter. It will automatically add the URLs to other images sizes to the <code class="doc b-inline-code">srcset</code> attribute of the image in the content.</p>
+<p class="doc b-paragraph">Knowing that, you can implement the <code class="doc b-inline-code">XMLHttpRequest#load</code> listener that resolves the upload promise in the <a href="#using-xmlhttprequest-in-an-adapter" class="doc b-link">previous section</a> so that it passes the entire <code class="doc b-inline-code">urls</code> property of the server response to the image upload plugin:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// The rest of the MyUploadAdapter class definition.
+// ...
+
+xhr.addEventListener( 'load', () => {
+    const response = xhr.response;
+
+    // Response handling.
+    // ...
+
+    // response.urls = {
+    // 	default: 'http://example.com/images/image–default-size.png',
+    // 	'160': '...',
+    // 	'500': '...',
+    // 	More response urls.
+    //  ...
+    // 	'1052': 'http://example.com/images/image–default-size.png'
+    // }
+    resolve( response.urls );
+} );
+
+// The rest of the MyUploadAdapter class definition.
+// ...
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// The rest of the MyUploadAdapter class definition.</span></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'load'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> xhr.response;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Response handling.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// response.urls = {</span></span>
+<span class="line"><span style="color:#6A737D">	// 	default: 'http://example.com/images/image–default-size.png',</span></span>
+<span class="line"><span style="color:#6A737D">	// 	'160': '...',</span></span>
+<span class="line"><span style="color:#6A737D">	// 	'500': '...',</span></span>
+<span class="line"><span style="color:#6A737D">	// 	More response urls.</span></span>
+<span class="line"><span style="color:#6A737D">	//  ...</span></span>
+<span class="line"><span style="color:#6A737D">	// 	'1052': 'http://example.com/images/image–default-size.png'</span></span>
+<span class="line"><span style="color:#6A737D">	// }</span></span>
+<span class="line"><span style="color:#6F42C1">	resolve</span><span style="color:#24292E">( response.urls );</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// The rest of the MyUploadAdapter class definition.</span></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="passing-additional-data-to-the-response" class="doc b-h3">Passing additional data to the response</h3><a class="b-link c-heading-link js-heading-link doc" href="#passing-additional-data-to-the-response" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">There is a chance you might need to pass some data from the server to provide additional data to some features. To do that, you need to wrap all URLs in the <code class="doc b-inline-code">urls</code> property and pass additional data in the top level of the object.</p>
+<p class="doc b-paragraph">For image uploading, you can later retrieve the data in the <a href=../../api/module_image_imageupload_imageuploadediting-ImageUploadEditing.html#event-uploadComplete class="doc b-link"><code class="doc b-inline-code">uploadComplete</code></a> event. This allows setting new attributes and overriding the existing ones on the model image based on the data just after the image is uploaded.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="{
+    urls: {
+        default: 'http://example.com/images/image–default-size.png',
+        // Optional different sizes of images.
+    },
+    customProperty: 'foo'
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">{</span></span>
+<span class="line"><span style="color:#6F42C1">	urls</span><span style="color:#24292E">: {</span></span>
+<span class="line"><span style="color:#D73A49">		default</span><span style="color:#24292E">: </span><span style="color:#032F62">'http://example.com/images/image–default-size.png'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">		// Optional different sizes of images.</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#6F42C1">	customProperty</span><span style="color:#24292E">: </span><span style="color:#032F62">'foo'</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="activating-a-custom-upload-adapter" class="doc b-h3">Activating a custom upload adapter</h3><a class="b-link c-heading-link js-heading-link doc" href="#activating-a-custom-upload-adapter" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Having implemented the adapter, you must figure out how to enable it in the WYSIWYG editor. The good news is that it is pretty easy, and you do not need to rebuild the editor to do that!</p>
+<p class="doc b-paragraph">You are going to extend the basic implementation presented in <a href="#the-anatomy-of-the-adapter" class="doc b-link">“The anatomy of the adapter”</a> section of this guide so your custom adapter becomes an editor plugin. To do that, create a simple standalone plugin (<code class="doc b-inline-code">MyCustomUploadAdapterPlugin</code>) that will <a href=../../api/module_upload_filerepository-FileRepository.html#function-createLoader class="doc b-link">create an instance of the file loader</a> and glue it with your custom <code class="doc b-inline-code">MyUploadAdapter</code>.</p>
+<div class="c-code-switcher" data-storage-switcher-key="cke5-code-switcher"><div class="c-tabs js-tabs" aria-label="Tabbed content"><ol class="c-tabs__list b-reset-list c-tabs__list--left doc" role="tablist"><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="NPM - Show import snippets for npm and ZIP setups." aria-selected="true" data-tab-id="npm"><span class="doc b-text">NPM</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for npm and ZIP setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for npm and ZIP setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="CDN - Show import snippets for CDN setups." aria-selected="false" data-tab-id="cdn"><span class="doc b-text">CDN</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for CDN setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for CDN setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li></ol><div class="c-tabs__panel is-active" role="tabpanel" aria-hidden="false" data-tab-id="npm" data-tab-label="NPM"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } from 'ckeditor5';
+
+class MyUploadAdapter {
+	// MyUploadAdapter class definition.
+	// ...
+}
+
+function MyCustomUploadAdapterPlugin( editor ) {
+	editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) =&amp;gt; {
+		// Configure the URL to the upload script in your backend here!
+		return new MyUploadAdapter( loader );
+	};
+}"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// MyUploadAdapter class definition.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> MyCustomUploadAdapterPlugin</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'FileRepository'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">createUploadAdapter</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		// Configure the URL to the upload script in your backend here!</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E">( loader );</span></span>
+<span class="line"><span style="color:#24292E">	};</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div><div class="c-tabs__panel is-hidden" role="tabpanel" aria-hidden="true" data-tab-id="cdn" data-tab-label="CDN"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="const { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } = CKEDITOR;
+
+class MyUploadAdapter {
+	// MyUploadAdapter class definition.
+	// ...
+}
+
+function MyCustomUploadAdapterPlugin( editor ) {
+	editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) =&amp;gt; {
+		// Configure the URL to the upload script in your backend here!
+		return new MyUploadAdapter( loader );
+	};
+}"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#005CC5">ClassicEditor</span><span style="color:#24292E">, </span><span style="color:#005CC5">Essentials</span><span style="color:#24292E">, </span><span style="color:#005CC5">Paragraph</span><span style="color:#24292E">, </span><span style="color:#005CC5">Image</span><span style="color:#24292E">, </span><span style="color:#005CC5">ImageUpload</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> CKEDITOR</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">	// MyUploadAdapter class definition.</span></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> MyCustomUploadAdapterPlugin</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'FileRepository'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">createUploadAdapter</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		// Configure the URL to the upload script in your backend here!</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E">( loader );</span></span>
+<span class="line"><span style="color:#24292E">	};</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div></div></div>
+<p class="doc b-paragraph">Enable the <code class="doc b-inline-code">MyCustomUploadAdapterPlugin</code> in the editor by using the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-extraPlugins class="doc b-link"><code class="doc b-inline-code">config.extraPlugins</code></a> option:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="ClassicEditor
+    .create( {
+        plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, /* ... */ ],
+        // More configuration options.
+        // ...
+    } )
+    .catch( error => {
+        console.log( error );
+    } );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#6A737D">		// More configuration options.</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">( error );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Run the editor and see if your implementation works. Drop an image into the WYSIWYG editor content and it should be uploaded to the server thanks to the <code class="doc b-inline-code">MyUploadAdapter</code>.</p>
+<div class="doc b-heading"><h3 id="the-complete-implementation" class="doc b-h3">The complete implementation</h3><a class="b-link c-heading-link js-heading-link doc" href="#the-complete-implementation" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Here is what the complete implementation of an <code class="doc b-inline-code">XMLHttpRequest</code>–based upload adapter looks like. You can use this code as a foundation to build custom upload adapters for your applications.</p>
+<div class="c-code-switcher" data-storage-switcher-key="cke5-code-switcher"><div class="c-tabs js-tabs" aria-label="Tabbed content"><ol class="c-tabs__list b-reset-list c-tabs__list--left doc" role="tablist"><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="NPM - Show import snippets for npm and ZIP setups." aria-selected="true" data-tab-id="npm"><span class="doc b-text">NPM</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for npm and ZIP setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for npm and ZIP setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="CDN - Show import snippets for CDN setups." aria-selected="false" data-tab-id="cdn"><span class="doc b-text">CDN</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for CDN setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for CDN setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li></ol><div class="c-tabs__panel is-active" role="tabpanel" aria-hidden="false" data-tab-id="npm" data-tab-label="NPM"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } from 'ckeditor5';
+
+class MyUploadAdapter {
+	constructor( loader ) {
+		// The file loader instance to use during the upload.
+		this.loader = loader;
+	}
+
+	// Starts the upload process.
+	upload() {
+		return this.loader.file
+			.then( file =&amp;gt; new Promise( ( resolve, reject ) =&amp;gt; {
+				this._initRequest();
+				this._initListeners( resolve, reject, file );
+				this._sendRequest( file );
+			} ) );
+	}
+
+	// Aborts the upload process.
+	abort() {
+		if ( this.xhr ) {
+			this.xhr.abort();
+		}
+	}
+
+	// Initializes the XMLHttpRequest object using the URL passed to the constructor.
+	_initRequest() {
+		const xhr = this.xhr = new XMLHttpRequest();
+
+		// Note that your request may look different. It is up to you and your editor
+		// integration to choose the right communication channel. This example uses
+		// a POST request with JSON as a data structure but your configuration
+		// could be different.
+		xhr.open( 'POST', 'http://example.com/image/upload/path', true );
+		xhr.responseType = 'json';
+	}
+
+	// Initializes XMLHttpRequest listeners.
+	_initListeners( resolve, reject, file ) {
+		const xhr = this.xhr;
+		const loader = this.loader;
+		const genericErrorText = `Couldn't upload file: ${ file.name }.`;
+
+		xhr.addEventListener( 'error', () =&amp;gt; reject( genericErrorText ) );
+		xhr.addEventListener( 'abort', () =&amp;gt; reject() );
+		xhr.addEventListener( 'load', () =&amp;gt; {
+			const response = xhr.response;
+
+			// This example assumes the XHR server's &quot;response&quot; object will come with
+			// an &quot;error&quot; which has its own &quot;message&quot; that can be passed to reject()
+			// in the upload promise.
+			//
+			// Your integration may handle upload errors in a different way so make sure
+			// it is done properly. The reject() function must be called when the upload fails.
+			if ( !response || response.error ) {
+				return reject( response &amp;&amp; response.error ? response.error.message : genericErrorText );
+			}
+
+			// If the upload is successful, resolve the upload promise with an object containing
+			// at least the &quot;default&quot; URL, pointing to the image on the server.
+			// This URL will be used to display the image in the content. Learn more in the
+			// UploadAdapter#upload documentation.
+			resolve( {
+				default: response.url
+			} );
+		} );
+
+		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded
+		// properties which are used e.g. to display the upload progress bar in the editor
+		// user interface.
+		if ( xhr.upload ) {
+			xhr.upload.addEventListener( 'progress', evt =&amp;gt; {
+				if ( evt.lengthComputable ) {
+					loader.uploadTotal = evt.total;
+					loader.uploaded = evt.loaded;
+				}
+			} );
+		}
+	}
+
+	// Prepares the data and sends the request.
+	_sendRequest( file ) {
+		// Prepare the form data.
+		const data = new FormData();
+
+		data.append( 'upload', file );
+
+		// Important note: This is the right place to implement security mechanisms
+		// like authentication and CSRF protection. For instance, you can use
+		// XMLHttpRequest.setRequestHeader() to set the request headers containing
+		// the CSRF token generated earlier by your application.
+
+		// Send the request.
+		this.xhr.send( data );
+	}
+}
+
+function MyCustomUploadAdapterPlugin( editor ) {
+	editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) =&amp;gt; {
+		// Configure the URL to the upload script in your back-end here!
+		return new MyUploadAdapter( loader );
+	};
+}
+
+ClassicEditor
+	.create( {
+		plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, /* ... */ ],
+		// More configuration options.
+		// ...
+	} )
+	.catch( error =&amp;gt; {
+		console.log( error );
+	} );"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// The file loader instance to use during the upload.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.loader </span><span style="color:#D73A49">=</span><span style="color:#24292E"> loader;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Starts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	upload</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader.file</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#D73A49"> =></span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> Promise</span><span style="color:#24292E">( ( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initListeners</span><span style="color:#24292E">( resolve, reject, file );</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_sendRequest</span><span style="color:#24292E">( file );</span></span>
+<span class="line"><span style="color:#24292E">			} ) );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Aborts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	abort</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( </span><span style="color:#005CC5">this</span><span style="color:#24292E">.xhr ) {</span></span>
+<span class="line"><span style="color:#005CC5">			this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">abort</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes the XMLHttpRequest object using the URL passed to the constructor.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initRequest</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> XMLHttpRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Note that your request may look different. It is up to you and your editor</span></span>
+<span class="line"><span style="color:#6A737D">		// integration to choose the right communication channel. This example uses</span></span>
+<span class="line"><span style="color:#6A737D">		// a POST request with JSON as a data structure but your configuration</span></span>
+<span class="line"><span style="color:#6A737D">		// could be different.</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">open</span><span style="color:#24292E">( </span><span style="color:#032F62">'POST'</span><span style="color:#24292E">, </span><span style="color:#032F62">'http://example.com/image/upload/path'</span><span style="color:#24292E">, </span><span style="color:#005CC5">true</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.responseType </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'json'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes XMLHttpRequest listeners.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initListeners</span><span style="color:#24292E">( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E">, </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> loader</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> genericErrorText</span><span style="color:#D73A49"> =</span><span style="color:#032F62"> `Couldn't upload file: ${</span><span style="color:#24292E"> file</span><span style="color:#032F62">.</span><span style="color:#24292E">name</span><span style="color:#032F62"> }.`</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'error'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( genericErrorText ) );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'abort'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'load'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> xhr.response;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// This example assumes the XHR server's "response" object will come with</span></span>
+<span class="line"><span style="color:#6A737D">			// an "error" which has its own "message" that can be passed to reject()</span></span>
+<span class="line"><span style="color:#6A737D">			// in the upload promise.</span></span>
+<span class="line"><span style="color:#6A737D">			//</span></span>
+<span class="line"><span style="color:#6A737D">			// Your integration may handle upload errors in a different way so make sure</span></span>
+<span class="line"><span style="color:#6A737D">			// it is done properly. The reject() function must be called when the upload fails.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">response </span><span style="color:#D73A49">||</span><span style="color:#24292E"> response.error ) {</span></span>
+<span class="line"><span style="color:#D73A49">				return</span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( response </span><span style="color:#D73A49">&#x26;&#x26;</span><span style="color:#24292E"> response.error </span><span style="color:#D73A49">?</span><span style="color:#24292E"> response.error.message </span><span style="color:#D73A49">:</span><span style="color:#24292E"> genericErrorText );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// If the upload is successful, resolve the upload promise with an object containing</span></span>
+<span class="line"><span style="color:#6A737D">			// at least the "default" URL, pointing to the image on the server.</span></span>
+<span class="line"><span style="color:#6A737D">			// This URL will be used to display the image in the content. Learn more in the</span></span>
+<span class="line"><span style="color:#6A737D">			// UploadAdapter#upload documentation.</span></span>
+<span class="line"><span style="color:#6F42C1">			resolve</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">				default: response.url</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded</span></span>
+<span class="line"><span style="color:#6A737D">		// properties which are used e.g. to display the upload progress bar in the editor</span></span>
+<span class="line"><span style="color:#6A737D">		// user interface.</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( xhr.upload ) {</span></span>
+<span class="line"><span style="color:#24292E">			xhr.upload.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'progress'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">				if</span><span style="color:#24292E"> ( evt.lengthComputable ) {</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploadTotal </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.total;</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploaded </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.loaded;</span></span>
+<span class="line"><span style="color:#24292E">				}</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Prepares the data and sends the request.</span></span>
+<span class="line"><span style="color:#6F42C1">	_sendRequest</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// Prepare the form data.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> FormData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		data.</span><span style="color:#6F42C1">append</span><span style="color:#24292E">( </span><span style="color:#032F62">'upload'</span><span style="color:#24292E">, file );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Important note: This is the right place to implement security mechanisms</span></span>
+<span class="line"><span style="color:#6A737D">		// like authentication and CSRF protection. For instance, you can use</span></span>
+<span class="line"><span style="color:#6A737D">		// XMLHttpRequest.setRequestHeader() to set the request headers containing</span></span>
+<span class="line"><span style="color:#6A737D">		// the CSRF token generated earlier by your application.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Send the request.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">send</span><span style="color:#24292E">( data );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> MyCustomUploadAdapterPlugin</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'FileRepository'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">createUploadAdapter</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		// Configure the URL to the upload script in your back-end here!</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E">( loader );</span></span>
+<span class="line"><span style="color:#24292E">	};</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#6A737D">		// More configuration options.</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">( error );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div><div class="c-tabs__panel is-hidden" role="tabpanel" aria-hidden="true" data-tab-id="cdn" data-tab-label="CDN"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="const { ClassicEditor, Essentials, Paragraph, Image, ImageUpload } = CKEDITOR;
+
+class MyUploadAdapter {
+	constructor( loader ) {
+		// The file loader instance to use during the upload.
+		this.loader = loader;
+	}
+
+	// Starts the upload process.
+	upload() {
+		return this.loader.file
+			.then( file =&amp;gt; new Promise( ( resolve, reject ) =&amp;gt; {
+				this._initRequest();
+				this._initListeners( resolve, reject, file );
+				this._sendRequest( file );
+			} ) );
+	}
+
+	// Aborts the upload process.
+	abort() {
+		if ( this.xhr ) {
+			this.xhr.abort();
+		}
+	}
+
+	// Initializes the XMLHttpRequest object using the URL passed to the constructor.
+	_initRequest() {
+		const xhr = this.xhr = new XMLHttpRequest();
+
+		// Note that your request may look different. It is up to you and your editor
+		// integration to choose the right communication channel. This example uses
+		// a POST request with JSON as a data structure but your configuration
+		// could be different.
+		xhr.open( 'POST', 'http://example.com/image/upload/path', true );
+		xhr.responseType = 'json';
+	}
+
+	// Initializes XMLHttpRequest listeners.
+	_initListeners( resolve, reject, file ) {
+		const xhr = this.xhr;
+		const loader = this.loader;
+		const genericErrorText = `Couldn't upload file: ${ file.name }.`;
+
+		xhr.addEventListener( 'error', () =&amp;gt; reject( genericErrorText ) );
+		xhr.addEventListener( 'abort', () =&amp;gt; reject() );
+		xhr.addEventListener( 'load', () =&amp;gt; {
+			const response = xhr.response;
+
+			// This example assumes the XHR server's &quot;response&quot; object will come with
+			// an &quot;error&quot; which has its own &quot;message&quot; that can be passed to reject()
+			// in the upload promise.
+			//
+			// Your integration may handle upload errors in a different way so make sure
+			// it is done properly. The reject() function must be called when the upload fails.
+			if ( !response || response.error ) {
+				return reject( response &amp;&amp; response.error ? response.error.message : genericErrorText );
+			}
+
+			// If the upload is successful, resolve the upload promise with an object containing
+			// at least the &quot;default&quot; URL, pointing to the image on the server.
+			// This URL will be used to display the image in the content. Learn more in the
+			// UploadAdapter#upload documentation.
+			resolve( {
+				default: response.url
+			} );
+		} );
+
+		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded
+		// properties which are used e.g. to display the upload progress bar in the editor
+		// user interface.
+		if ( xhr.upload ) {
+			xhr.upload.addEventListener( 'progress', evt =&amp;gt; {
+				if ( evt.lengthComputable ) {
+					loader.uploadTotal = evt.total;
+					loader.uploaded = evt.loaded;
+				}
+			} );
+		}
+	}
+
+	// Prepares the data and sends the request.
+	_sendRequest( file ) {
+		// Prepare the form data.
+		const data = new FormData();
+
+		data.append( 'upload', file );
+
+		// Important note: This is the right place to implement security mechanisms
+		// like authentication and CSRF protection. For instance, you can use
+		// XMLHttpRequest.setRequestHeader() to set the request headers containing
+		// the CSRF token generated earlier by your application.
+
+		// Send the request.
+		this.xhr.send( data );
+	}
+}
+
+function MyCustomUploadAdapterPlugin( editor ) {
+	editor.plugins.get( 'FileRepository' ).createUploadAdapter = ( loader ) =&amp;gt; {
+		// Configure the URL to the upload script in your back-end here!
+		return new MyUploadAdapter( loader );
+	};
+}
+
+ClassicEditor
+	.create( {
+		plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, /* ... */ ],
+		// More configuration options.
+		// ...
+	} )
+	.catch( error =&amp;gt; {
+		console.log( error );
+	} );"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#005CC5">ClassicEditor</span><span style="color:#24292E">, </span><span style="color:#005CC5">Essentials</span><span style="color:#24292E">, </span><span style="color:#005CC5">Paragraph</span><span style="color:#24292E">, </span><span style="color:#005CC5">Image</span><span style="color:#24292E">, </span><span style="color:#005CC5">ImageUpload</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> CKEDITOR</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// The file loader instance to use during the upload.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.loader </span><span style="color:#D73A49">=</span><span style="color:#24292E"> loader;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Starts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	upload</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader.file</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#D73A49"> =></span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> Promise</span><span style="color:#24292E">( ( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_initListeners</span><span style="color:#24292E">( resolve, reject, file );</span></span>
+<span class="line"><span style="color:#005CC5">				this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_sendRequest</span><span style="color:#24292E">( file );</span></span>
+<span class="line"><span style="color:#24292E">			} ) );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Aborts the upload process.</span></span>
+<span class="line"><span style="color:#6F42C1">	abort</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( </span><span style="color:#005CC5">this</span><span style="color:#24292E">.xhr ) {</span></span>
+<span class="line"><span style="color:#005CC5">			this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">abort</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes the XMLHttpRequest object using the URL passed to the constructor.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initRequest</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> XMLHttpRequest</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Note that your request may look different. It is up to you and your editor</span></span>
+<span class="line"><span style="color:#6A737D">		// integration to choose the right communication channel. This example uses</span></span>
+<span class="line"><span style="color:#6A737D">		// a POST request with JSON as a data structure but your configuration</span></span>
+<span class="line"><span style="color:#6A737D">		// could be different.</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">open</span><span style="color:#24292E">( </span><span style="color:#032F62">'POST'</span><span style="color:#24292E">, </span><span style="color:#032F62">'http://example.com/image/upload/path'</span><span style="color:#24292E">, </span><span style="color:#005CC5">true</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.responseType </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'json'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Initializes XMLHttpRequest listeners.</span></span>
+<span class="line"><span style="color:#6F42C1">	_initListeners</span><span style="color:#24292E">( </span><span style="color:#E36209">resolve</span><span style="color:#24292E">, </span><span style="color:#E36209">reject</span><span style="color:#24292E">, </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> xhr</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.xhr;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> loader</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.loader;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> genericErrorText</span><span style="color:#D73A49"> =</span><span style="color:#032F62"> `Couldn't upload file: ${</span><span style="color:#24292E"> file</span><span style="color:#032F62">.</span><span style="color:#24292E">name</span><span style="color:#032F62"> }.`</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'error'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( genericErrorText ) );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'abort'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">		xhr.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'load'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> response</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> xhr.response;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// This example assumes the XHR server's "response" object will come with</span></span>
+<span class="line"><span style="color:#6A737D">			// an "error" which has its own "message" that can be passed to reject()</span></span>
+<span class="line"><span style="color:#6A737D">			// in the upload promise.</span></span>
+<span class="line"><span style="color:#6A737D">			//</span></span>
+<span class="line"><span style="color:#6A737D">			// Your integration may handle upload errors in a different way so make sure</span></span>
+<span class="line"><span style="color:#6A737D">			// it is done properly. The reject() function must be called when the upload fails.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">response </span><span style="color:#D73A49">||</span><span style="color:#24292E"> response.error ) {</span></span>
+<span class="line"><span style="color:#D73A49">				return</span><span style="color:#6F42C1"> reject</span><span style="color:#24292E">( response </span><span style="color:#D73A49">&#x26;&#x26;</span><span style="color:#24292E"> response.error </span><span style="color:#D73A49">?</span><span style="color:#24292E"> response.error.message </span><span style="color:#D73A49">:</span><span style="color:#24292E"> genericErrorText );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// If the upload is successful, resolve the upload promise with an object containing</span></span>
+<span class="line"><span style="color:#6A737D">			// at least the "default" URL, pointing to the image on the server.</span></span>
+<span class="line"><span style="color:#6A737D">			// This URL will be used to display the image in the content. Learn more in the</span></span>
+<span class="line"><span style="color:#6A737D">			// UploadAdapter#upload documentation.</span></span>
+<span class="line"><span style="color:#6F42C1">			resolve</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">				default: response.url</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Upload progress when it is supported. The file loader has the #uploadTotal and #uploaded</span></span>
+<span class="line"><span style="color:#6A737D">		// properties which are used e.g. to display the upload progress bar in the editor</span></span>
+<span class="line"><span style="color:#6A737D">		// user interface.</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( xhr.upload ) {</span></span>
+<span class="line"><span style="color:#24292E">			xhr.upload.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'progress'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">				if</span><span style="color:#24292E"> ( evt.lengthComputable ) {</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploadTotal </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.total;</span></span>
+<span class="line"><span style="color:#24292E">					loader.uploaded </span><span style="color:#D73A49">=</span><span style="color:#24292E"> evt.loaded;</span></span>
+<span class="line"><span style="color:#24292E">				}</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Prepares the data and sends the request.</span></span>
+<span class="line"><span style="color:#6F42C1">	_sendRequest</span><span style="color:#24292E">( </span><span style="color:#E36209">file</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// Prepare the form data.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> FormData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		data.</span><span style="color:#6F42C1">append</span><span style="color:#24292E">( </span><span style="color:#032F62">'upload'</span><span style="color:#24292E">, file );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Important note: This is the right place to implement security mechanisms</span></span>
+<span class="line"><span style="color:#6A737D">		// like authentication and CSRF protection. For instance, you can use</span></span>
+<span class="line"><span style="color:#6A737D">		// XMLHttpRequest.setRequestHeader() to set the request headers containing</span></span>
+<span class="line"><span style="color:#6A737D">		// the CSRF token generated earlier by your application.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Send the request.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.xhr.</span><span style="color:#6F42C1">send</span><span style="color:#24292E">( data );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> MyCustomUploadAdapterPlugin</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'FileRepository'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">createUploadAdapter</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> ( </span><span style="color:#E36209">loader</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		// Configure the URL to the upload script in your back-end here!</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> MyUploadAdapter</span><span style="color:#24292E">( loader );</span></span>
+<span class="line"><span style="color:#24292E">	};</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [ MyCustomUploadAdapterPlugin, Essentials, Paragraph, Image, ImageUpload, </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#6A737D">		// More configuration options.</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">( error );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div></div></div>
+<div class="doc b-heading"><h2 id="whats-next" class="doc b-h2">What’s next</h2><a class="b-link c-heading-link js-heading-link doc" href="#whats-next" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Check out the comprehensive <a href=../../features/images/image-upload/image-upload.html class="doc b-link">image upload overview</a> guide to learn more about different ways of uploading images in CKEditor 5. See the <a href=../../features/images/images-overview.html class="doc b-link">image feature</a> guide to find out more about handling images in CKEditor 5.</p>
+<style>
+.custom-adapter td:first-child {
+	white-space: nowrap;
+}
+</style>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22framework%2Fdeep-dive%2Fupload-adapter.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div><aside class="c-toc js-toc" id="page-toc"><button class="a11y-focusable c-toc__hide-button js-toc-hide-btn" type="button" aria-label="Hide the table of contents.">Hide</button><nav class="c-toc__secondary-navigation"><h3>Table of contents</h3><ol><li><a class="a11y-focusable" href="#glossary-of-terms" title="Glossary of terms">Glossary of terms</a></li><li><a class="a11y-focusable" href="#how-does-the-image-upload-work" title="How does the image upload work?">How does the image upload work?</a></li><li><a class="a11y-focusable" href="#the-anatomy-of-the-adapter" title="The anatomy of the adapter">The anatomy of the adapter</a></li><li><a class="a11y-focusable" href="#implementing-a-custom-upload-adapter" title="Implementing a custom upload adapter">Implementing a custom upload adapter</a><ol><li><a class="a11y-focusable" href="#using-xmlhttprequest-in-an-adapter" title="Using XMLHttpRequest in an adapter">Using XMLHttpRequest in an adapter</a></li><li><a class="a11y-focusable" href="#responsive-images-and-srcset-attribute" title="Responsive images and srcset attribute">Responsive images and srcset attribute</a></li><li><a class="a11y-focusable" href="#passing-additional-data-to-the-response" title="Passing additional data to the response">Passing additional data to the response</a></li><li><a class="a11y-focusable" href="#activating-a-custom-upload-adapter" title="Activating a custom upload adapter">Activating a custom upload adapter</a></li><li><a class="a11y-focusable" href="#the-complete-implementation" title="The complete implementation">The complete implementation</a></li></ol></li><li><a class="a11y-focusable" href="#whats-next" title="What’s next">What’s next</a></li></ol></nav></aside></div></body></html>

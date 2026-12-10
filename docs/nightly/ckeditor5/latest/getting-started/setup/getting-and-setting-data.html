@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting and setting data | CKEditor 5 Documentation</title><meta name="description" content="Deep-dive into handling data with CKEditor 5."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Getting and setting data | CKEditor 5 Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/getting-and-setting-data.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Getting and setting data | CKEditor 5 Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/getting-and-setting-data.html"><script type="importmap">{"imports":{"ckeditor5":"../../assets/ckeditor5/ckeditor5.js","ckeditor5/":"../../assets/ckeditor5/","ckeditor5-premium-features":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","ckeditor5-premium-features/":"../../assets/ckeditor5-premium-features/","ckbox":"../../assets/ckbox/ckbox.js","@ckbox/uploader":"../../assets/ckbox/ckboxWidget.js","@ckeditor/ckeditor5-adapter-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ai":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-ai/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js"}}</script><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><link rel="preload" href="../../assets/ckeditor5/ckeditor5.css" as="style">
+<link rel="preload" href="../../assets/ckbox/ckbox.css" as="style">
+<link rel="preload" href="../../assets/global.css" as="style">
+<link rel="modulepreload" href="../../assets/ckeditor5/ckeditor5.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckbox.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckboxWidget.js">
+<link rel="modulepreload" href="../../assets/ckbox/chunk-BYAQ5SV6.js">
+<link rel="preload" href="../../assets/global.js" as="script">
+<script src="../../assets/snippet-config.js"></script>
+<script src="../../assets/global.js"></script>
+<script type="module">import * as CKBox from 'ckbox';import * as CKBoxUploader from '@ckbox/uploader'; window.CKBox = Object.assign( {}, CKBox, CKBoxUploader );</script>
+<style>@import '../../assets/ckeditor5/ckeditor5.css' layer(editor);
+@import '../../assets/ckbox/ckbox.css' layer(editor);
+@import '../../assets/global.css' layer(editor);</style>
+<script type="module" src="../../snippets/installation/getting-and-setting-data/manualsave/snippet.js"></script><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/getting-and-setting-data.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../examples/index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../framework/index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="getting-started-categories" data-active-group-id="getting-started" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Quick start"><span class="c-nav-tree__guide-title">Quick start</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../ai-coding-agents.html" title="Build with AI ✨"><span class="c-nav-tree__guide-title">Build with AI ✨</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Installation"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Installation</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="installation" style="--level:1;"><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Cloud (CDN)"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Cloud (CDN)</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="cloud" style="--level:2;"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/quick-start.html" title="Vanilla JS"><span class="c-nav-tree__guide-title">Vanilla JS</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse React"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">React</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="react-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/react/react-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/react/react-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Angular"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Angular</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="angular-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/angular/angular-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/angular/angular-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/next-js.html" title="Next.js"><span class="c-nav-tree__guide-title">Next.js</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/nuxt.html" title="Nuxt"><span class="c-nav-tree__guide-title">Nuxt</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vuejs-v2.html" title="Vue.js 2.x"><span class="c-nav-tree__guide-title">Vue.js 2.x</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Vue.js 3+"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Vue.js 3+</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="vuejs-v3-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vue/vue-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vue/vue-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/laravel.html" title="Laravel"><span class="c-nav-tree__guide-title">Laravel</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/dotnet.html" title=".NET"><span class="c-nav-tree__guide-title">.NET</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/salesforce.html" title="Salesforce"><span class="c-nav-tree__guide-title">Salesforce</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/svelte.html" title="Svelte"><span class="c-nav-tree__guide-title">Svelte</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/spring-boot.html" title="Spring Boot"><span class="c-nav-tree__guide-title">Spring Boot</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/electron.html" title="Electron"><span class="c-nav-tree__guide-title">Electron</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/jquery.html" title="jQuery"><span class="c-nav-tree__guide-title">jQuery</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Self-hosted (npm/ZIP)"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Self-hosted (npm/ZIP)</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="self-hosted" style="--level:2;"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/quick-start.html" title="Vanilla JS"><span class="c-nav-tree__guide-title">Vanilla JS</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse React"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">React</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="react-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/react/react-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/react/react-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Angular"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Angular</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="angular-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/angular/angular-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/angular/angular-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/next-js.html" title="Next.js"><span class="c-nav-tree__guide-title">Next.js</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/nuxt.html" title="Nuxt"><span class="c-nav-tree__guide-title">Nuxt</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vuejs-v2.html" title="Vue.js 2.x"><span class="c-nav-tree__guide-title">Vue.js 2.x</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Vue.js 3+"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Vue.js 3+</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="vuejs-v3-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vue/vue-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vue/vue-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/laravel.html" title="Laravel"><span class="c-nav-tree__guide-title">Laravel</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/dotnet.html" title=".NET"><span class="c-nav-tree__guide-title">.NET</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/salesforce.html" title="Salesforce"><span class="c-nav-tree__guide-title">Salesforce</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/svelte.html" title="Svelte"><span class="c-nav-tree__guide-title">Svelte</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/sharepoint.html" title="SharePoint (SPFx)"><span class="c-nav-tree__guide-title">SharePoint (SPFx)</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/spring-boot.html" title="Spring Boot"><span class="c-nav-tree__guide-title">Spring Boot</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/electron.html" title="Electron"><span class="c-nav-tree__guide-title">Electron</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/jquery.html" title="jQuery"><span class="c-nav-tree__guide-title">jQuery</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/css.html" title="CSS frameworks"><span class="c-nav-tree__guide-title">CSS frameworks</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/drupal-real-time-collaboration.html" title="Drupal"><span class="c-nav-tree__guide-title">Drupal</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Setup"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Setup</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="setup" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Getting and setting data"><span class="c-nav-tree__guide-title">Getting and setting data</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-lifecycle.html" title="Editor lifecycle"><span class="c-nav-tree__guide-title">Editor lifecycle</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="error-handling.html" title="Error handling"><span class="c-nav-tree__guide-title">Error handling</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-types.html" title="Editor types"><span class="c-nav-tree__guide-title">Editor types</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="root-types.html" title="Root types"><span class="c-nav-tree__guide-title">Root types</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="configuration.html" title="Configuring features"><span class="c-nav-tree__guide-title">Configuring features</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="toolbar.html" title="Editor toolbar"><span class="c-nav-tree__guide-title">Editor toolbar</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="menubar.html" title="Menu bar"><span class="c-nav-tree__guide-title">Menu bar</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui-language.html" title="UI language"><span class="c-nav-tree__guide-title">UI language</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="content-styles.html" title="Content styles"><span class="c-nav-tree__guide-title">Content styles</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-styles.html" title="Editor styles"><span class="c-nav-tree__guide-title">Editor styles</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="customizing-icons.html" title="Customizing icons"><span class="c-nav-tree__guide-title">Customizing icons</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="shadow-dom.html" title="Shadow DOM"><span class="c-nav-tree__guide-title">Shadow DOM</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="native-dialog.html" title="Native HTML dialog"><span class="c-nav-tree__guide-title">Native HTML dialog</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="csp.html" title="Content Security Policy (CSP)"><span class="c-nav-tree__guide-title">Content Security Policy (CSP)</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="optimizing-build-size.html" title="Optimizing build size"><span class="c-nav-tree__guide-title">Optimizing build size</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="loading-cdn-resources.html" title="Loading CDN resources"><span class="c-nav-tree__guide-title">Loading CDN resources</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="using-lts-edition.html" title="Using LTS Edition"><span class="c-nav-tree__guide-title">Using LTS Edition</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--premium" role="status" aria-label="Premium feature"><i class="c-icon c-icon--premium badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Premium feature</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Licensing"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Licensing</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="licensing" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../licensing/license-key-and-activation.html" title="License key and activation"><span class="c-nav-tree__guide-title">License key and activation</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/usage-based-billing.html" title="Usage-based billing"><span class="c-nav-tree__guide-title">Usage-based billing</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/license-and-legal.html" title="Editor license"><span class="c-nav-tree__guide-title">Editor license</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/managing-ckeditor-logo.html" title="Whitelabelling the editor"><span class="c-nav-tree__guide-title">Whitelabelling the editor</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Getting started</a></li><li class="c-breadcrumbs__list-item">Setup</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Getting and setting data</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://ckeditor.com/docs/ckeditor5/latest/getting-started/index.html"},{"@type":"ListItem","position":3,"name":"Getting and setting data","item":"https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/getting-and-setting-data.html"}]}</script><main class="c-main"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Getting and setting data</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/setup/getting-and-setting-data.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span><button class="c-button c-button--toolbar c-button--base c-button--square c-toc__show-button js-toc-show-btn js-toc-btn-sticky" id="page-toc-toggle" type="button" aria-labelledby="page-toc-toggle-tooltip" aria-controls="page-toc" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--unordered-list" aria-hidden="true"><svg role="img" viewBox="0 0 14 14"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-unordered-list" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></button><span class="c-tooltip-popover js-tooltip-popover" id="page-toc-toggle-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Show the table of contents</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">You get the editor’s content with <code class="doc b-inline-code">editor.getData()</code> and replace it with <code class="doc b-inline-code">editor.setData()</code>. You can provide initial content either from the element the editor is created on or through the <code class="doc b-inline-code">root.initialData</code> configuration, and save changes automatically with the <a href=../../features/autosave.html class="doc b-link">autosave</a> feature.</p>
+<div class="doc b-heading"><h2 id="autosaving" class="doc b-h2">Autosaving</h2><a class="b-link c-heading-link js-heading-link doc" href="#autosaving" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">One of the best ways to improve the user experience is to automatically save editor data as it changes. This ensures that users do not have to remember to save their data and prevents work loss.</p>
+<p class="doc b-paragraph">We provide and autosave feature that automatically saves the data (for example sends it to the server) when needed. Please refer to the <a href=../../features/autosave.html class="doc b-link">Autosave</a> guide for details.</p>
+<div class="doc b-heading"><h2 id="initializing-the-editor-with-data" class="doc b-h2">Initializing the editor with data</h2><a class="b-link c-heading-link js-heading-link doc" href="#initializing-the-editor-with-data" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">By default, the editor has the content of the DOM element on which it was initialized on.</p>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<div id=&quot;editor&quot;>
+    <!-- This content will appear in the editor if you initialize with this element. -->
+    <p>Hello, world!</p>
+</div>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6A737D">	&#x3C;!-- This content will appear in the editor if you initialize with this element. --></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>Hello, world!&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">However, if you cannot alter the HTML or you load the data asynchronously using JavaScript, you can use the <code class="doc b-inline-code">root.initialData</code> configuration property to set the initial state of the editor.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="ClassicEditor
+    .create( {
+        attachTo: document.querySelector( '#editor' ),
+        licenseKey: '<YOUR_LICENSE_KEY>', // Or 'GPL'.
+        plugins: [ /* ... */ ],
+        toolbar: [ /* ... */ ],
+        root: {
+            initialData: '<p>Hello, world!</p>'
+        }
+    } )
+    .then( /* ... */ )
+    .catch( /* ... */ );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">		licenseKey: </span><span style="color:#032F62">'&#x3C;YOUR_LICENSE_KEY>'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Or 'GPL'.</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [ </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: [ </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#24292E">		root: {</span></span>
+<span class="line"><span style="color:#24292E">			initialData: </span><span style="color:#032F62">'&#x3C;p>Hello, world!&#x3C;/p>'</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">The <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-initialData class="doc b-link"><code class="doc b-inline-code">root.initialData</code></a> property will initialize the editor with the provided data, overriding the content provided at the HTML level.</p>
+<p class="doc b-paragraph">If you are setting up the editor with integrations like <a href=../installation/self-hosted/react/react-default-npm.html class="doc b-link">React</a>, consult the documentation for additional properties provided to initialize the data.</p>
+<div class="doc b-heading"><h2 id="getting-the-editor-data-with-getdata" class="doc b-h2">Getting the editor data with <code class="doc b-inline-code">getData()</code></h2><a class="b-link c-heading-link js-heading-link doc" href="#getting-the-editor-data-with-getdata" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">You can use the <code class="doc b-inline-code">getData()</code> method, if you need to get the editor content on demand, such as for sending it to the server using JavaScript APIs.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="const data = editor.getData();
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">();</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">For that, you need to store the reference to the <code class="doc b-inline-code">editor</code> because there is no global property. You can do that in multiple ways, for example by assigning the <code class="doc b-inline-code">editor</code> to a variable defined outside the <code class="doc b-inline-code">then()</code>'s callback:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="let editor;
+
+ClassicEditor
+    .create( {
+        licenseKey: '<YOUR_LICENSE_KEY>', // Or 'GPL'.
+        plugins: [ /* ... */ ],
+        toolbar: [ /* ... */ ]
+    } )
+    .then( newEditor => {
+        editor = newEditor;
+    } )
+    .catch( error => {
+        console.error( error );
+    } );
+
+// Assuming there is a <button id=&quot;submit&quot;>Submit</button> in your application.
+document.querySelector( '#submit' ).addEventListener( 'click', () => {
+    const editorData = editor.getData();
+
+    // ...
+} );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		licenseKey: </span><span style="color:#032F62">'&#x3C;YOUR_LICENSE_KEY>'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Or 'GPL'.</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [ </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ],</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: [ </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> ]</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">newEditor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> newEditor;</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( error );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Assuming there is a &#x3C;button id="submit">Submit&#x3C;/button> in your application.</span></span>
+<span class="line"><span style="color:#24292E">document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#submit'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'click'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> editorData</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// ...</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">The <a href=../../api/module_core_editor_editor-Editor.html#function-getData class="doc b-link">getData()</a> method may accept options that alter the returned content.</p>
+<div class="doc b-heading"><h2 id="replacing-the-editor-data-with-setdata" class="doc b-h2">Replacing the editor data with <code class="doc b-inline-code">setData()</code></h2><a class="b-link c-heading-link js-heading-link doc" href="#replacing-the-editor-data-with-setdata" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">In some scenarios you may wish to replace the editor content on demand with new data. For this operation use the <code class="doc b-inline-code">setData()</code> method:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="editor.setData( '<p>Some text.</p>' );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">( </span><span style="color:#032F62">'&#x3C;p>Some text.&#x3C;/p>'</span><span style="color:#24292E"> );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">As with getting data, you will need access to the editor’s instance. Refer to the previous section for an example of how to save the instance.</p>
+<div class="doc b-heading"><h2 id="automatic-integration-with-html-forms" class="doc b-h2">Automatic integration with HTML forms</h2><a class="b-link c-heading-link js-heading-link doc" href="#automatic-integration-with-html-forms" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">This is the classic way of integrating the editor. It is typically used in simpler CMSes, forums, comment sections, etc.</p>
+<p class="doc b-paragraph">This approach is <strong class="doc b-bold">only available in the Classic editor</strong>, and only if the editor was used to replace a <code class="doc b-inline-code">&lt;textarea&gt;</code> element:</p>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+    <meta charset=&quot;utf-8&quot;>
+    <title>CKEditor 5 - Classic editor</title>
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdn.ckeditor.com/ckeditor5/49.2.0/ckeditor5.css&quot; />
+    <script src=&quot;https://cdn.ckeditor.com/ckeditor5/49.2.0/ckeditor5.umd.js&quot;></script>
+</head>
+<body>
+    <h1>Classic editor</h1>
+    <form action=&quot;[URL]&quot; method=&quot;post&quot;>
+        <textarea name=&quot;content&quot; id=&quot;editor&quot;>
+            &amp;lt;p&amp;gt;This is some sample content.&amp;lt;/p&amp;gt;
+        </textarea>
+        <p><input type=&quot;submit&quot; value=&quot;Submit&quot;></p>
+    </form>
+    <script>
+      	const {
+            ClassicEditor,
+            Essentials,
+            Paragraph,
+            Bold,
+            Italic
+        } = CKEDITOR;
+
+        ClassicEditor
+            .create( {
+                attachTo: document.querySelector( '#editor' ),
+                licenseKey: '<YOUR_LICENSE_KEY>', // Or 'GPL'.
+                plugins: [ Essentials, Paragraph, Bold, Italic ],
+                toolbar: [ 'bold', 'italic' ]
+            } )
+            .catch( error => {
+                console.error( error );
+            } );
+    </script>
+</body>
+</html>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;!</span><span style="color:#22863A">DOCTYPE</span><span style="color:#6F42C1"> html</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">html</span><span style="color:#6F42C1"> lang</span><span style="color:#24292E">=</span><span style="color:#032F62">"en"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">head</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">meta</span><span style="color:#6F42C1"> charset</span><span style="color:#24292E">=</span><span style="color:#032F62">"utf-8"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">title</span><span style="color:#24292E">>CKEditor 5 - Classic editor&#x3C;/</span><span style="color:#22863A">title</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">link</span><span style="color:#6F42C1"> rel</span><span style="color:#24292E">=</span><span style="color:#032F62">"stylesheet"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://cdn.ckeditor.com/ckeditor5/49.2.0/ckeditor5.css"</span><span style="color:#24292E"> /></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">script</span><span style="color:#6F42C1"> src</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://cdn.ckeditor.com/ckeditor5/49.2.0/ckeditor5.umd.js"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">head</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">body</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">h1</span><span style="color:#24292E">>Classic editor&#x3C;/</span><span style="color:#22863A">h1</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">form</span><span style="color:#6F42C1"> action</span><span style="color:#24292E">=</span><span style="color:#032F62">"[URL]"</span><span style="color:#6F42C1"> method</span><span style="color:#24292E">=</span><span style="color:#032F62">"post"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">textarea</span><span style="color:#6F42C1"> name</span><span style="color:#24292E">=</span><span style="color:#032F62">"content"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>This is some sample content.&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">textarea</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>&#x3C;</span><span style="color:#22863A">input</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"submit"</span><span style="color:#6F42C1"> value</span><span style="color:#24292E">=</span><span style="color:#032F62">"Submit"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">form</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#D73A49">	  	const</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">			ClassicEditor</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">			Essentials</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">			Paragraph</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">			Bold</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">			Italic</span></span>
+<span class="line"><span style="color:#24292E">		} </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> CKEDITOR</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">				attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">				licenseKey: </span><span style="color:#032F62">'&#x3C;YOUR_LICENSE_KEY>'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Or 'GPL'.</span></span>
+<span class="line"><span style="color:#24292E">				plugins: [ Essentials, Paragraph, Bold, Italic ],</span></span>
+<span class="line"><span style="color:#24292E">				toolbar: [ </span><span style="color:#032F62">'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E"> ]</span></span>
+<span class="line"><span style="color:#24292E">			} )</span></span>
+<span class="line"><span style="color:#24292E">			.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">				console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( error );</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">script</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">body</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">html</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Classic editor will automatically update the value of the <code class="doc b-inline-code">&lt;textarea&gt;</code> element once the user submits the form. You do not need any additional JavaScript code to send the editor data to the server.</p>
+<p class="doc b-paragraph">In your HTTP server, you can now read the editor data from the <code class="doc b-inline-code">content</code> variable of the POST request. For instance, in PHP, you can get it in this way:</p>
+<div class="c-code-block c-code-block--php" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<?php
+    $editor_data = $_POST[ 'content' ];
+?>
+"><pre class="shiki php github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="php"><span class="line"><span style="color:#D73A49">&#x3C;?</span><span style="color:#005CC5">php</span></span>
+<span class="line"><span style="color:#24292E">	$editor_data </span><span style="color:#D73A49">=</span><span style="color:#24292E"> $_POST[ </span><span style="color:#032F62">'content'</span><span style="color:#24292E"> ];</span></span>
+<span class="line"><span style="color:#D73A49">?></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Please note that the replaced <code class="doc b-inline-code">&lt;textarea&gt;</code> element is updated automatically by CKEditor straight before the submission. If you need to access the <code class="doc b-inline-code">&lt;textarea&gt;</code> value programmatically with JavaScript (e.g. in the <code class="doc b-inline-code">onsubmit</code> handler to validate the entered data), there is a chance that the <code class="doc b-inline-code">&lt;textarea&gt;</code> element would still store the original data. In order to update the value of the replaced <code class="doc b-inline-code">&lt;textarea&gt;</code>, use the <a href=../../api/module_editor-classic_classiceditor-ClassicEditor.html#function-updateSourceElement class="doc b-link"><code class="doc b-inline-code">editor.updateSourceElement()</code></a> method.</p>
+<p class="doc b-paragraph">If you need to get the actual data from CKEditor at any moment using JavaScript, use the <a href=../../api/module_editor-classic_classiceditor-ClassicEditor.html#function-getData class="doc b-link"><code class="doc b-inline-code">editor.getData()</code></a> method as described in the next section.</p></div></div>
+<p class="doc b-paragraph">When you print the data from the database to a <code class="doc b-inline-code">&lt;textarea&gt;</code> element in an HTML page, you need to encode it correctly. For instance, if you use PHP then a minimal solution would look like this:</p>
+<div class="c-code-block c-code-block--php" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<?php
+    $data = htmlspecialchars(&quot;<p>Hello, world!</p>&quot;, ENT_QUOTES, 'UTF-8');
+?>
+
+<textarea name=&quot;content&quot; id=&quot;editor&quot;><?= $data ?></textarea>
+"><pre class="shiki php github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="php"><span class="line"><span style="color:#D73A49">&#x3C;?</span><span style="color:#005CC5">php</span></span>
+<span class="line"><span style="color:#24292E">	$data </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> htmlspecialchars</span><span style="color:#24292E">(</span><span style="color:#032F62">"&#x3C;p>Hello, world!&#x3C;/p>"</span><span style="color:#24292E">, </span><span style="color:#005CC5">ENT_QUOTES</span><span style="color:#24292E">, </span><span style="color:#032F62">'UTF-8'</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#D73A49">?></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">&#x3C;</span><span style="color:#005CC5">textarea</span><span style="color:#005CC5"> name</span><span style="color:#D73A49">=</span><span style="color:#032F62">"content"</span><span style="color:#005CC5"> id</span><span style="color:#D73A49">=</span><span style="color:#032F62">"editor"</span><span style="color:#D73A49">>&#x3C;?=</span><span style="color:#24292E"> $data </span><span style="color:#D73A49">?>&#x3C;/</span><span style="color:#005CC5">textarea</span><span style="color:#D73A49">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Thanks to that, the <code class="doc b-inline-code">&lt;textarea&gt;</code> will be printed out like this:</p>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<textarea>&amp;lt;p&amp;gt;Hello, world!&amp;lt;/p&amp;gt;</textarea>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">textarea</span><span style="color:#24292E">>&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>Hello, world!&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">textarea</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Instead of being printed like this:</p>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<textarea><p>Hello, world!</p></textarea>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">textarea</span><span style="color:#24292E">>&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>Hello, world!&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">textarea</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">While simple content like that mentioned above does not itself require to be encoded, encoding the data will prevent losing text like <code class="doc b-inline-code">&lt;</code> or <code class="doc b-inline-code">&lt;IMPORTANT&gt;</code>.</p>
+<div class="doc b-heading"><h2 id="updating-the-source-element" class="doc b-h2">Updating the source element</h2><a class="b-link c-heading-link js-heading-link doc" href="#updating-the-source-element" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">If the source element is not <code class="doc b-inline-code">&lt;textarea&gt;</code>, CKEditor 5 clears its content after the editor is destroyed. However, if you would like to enable updating the source element with the output coming from the data pipeline, you can use the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-updateSourceElementOnDestroy class="doc b-link"><code class="doc b-inline-code">updateSourceElementOnDestroy</code></a> configuration option.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="ClassicEditor
+    .create( {
+        // ...
+        updateSourceElementOnDestroy: true
+    } );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">		updateSourceElementOnDestroy: </span><span style="color:#005CC5">true</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="c-callout c-callout--warning" role="alert" aria-label="Warning"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--exclamation-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Warning</span></span><div class="c-callout__content"><p class="doc b-paragraph">Enabling the <code class="doc b-inline-code">updateSourceElementOnDestroy</code> option in your configuration might have some security implications, depending on the plugins you use. While the editing view is secured, there might be some unsafe content in the data output, so enable this option only if you know what you are doing. Be especially careful when using the Markdown, General HTML Support, and HTML embed features.</p></div></div>
+<div class="doc b-heading"><h2 id="alerting-users-exiting-the-page" class="doc b-h2">Alerting users exiting the page</h2><a class="b-link c-heading-link js-heading-link doc" href="#alerting-users-exiting-the-page" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">An additional concern when integrating the editor into your website is that the user may mistakenly leave before saving the data. This problem is automatically handled by the <a href=../../features/autosave.html class="doc b-link">autosave feature</a>, but if you do not use it and instead choose different integration methods, you should consider handling these two scenarios:</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">The user leaves the page before saving the data (e.g. mistakenly closes a tab or clicks some link).</li>
+<li class="doc b-list__item">The user saved the data, but there are some pending actions like an image upload.</li>
+</ul>
+<p class="doc b-paragraph">To handle the former situation you can listen to the native <a href="https://developer.mozilla.org/en-US/docs/Web/Events/beforeunload" class="doc b-link"><code class="doc b-inline-code">window#beforeunload</code></a> event. The latter situation can be handled by using the CKEditor 5 <a href=../../api/module_core_pendingactions-PendingActions.html class="doc b-link"><code class="doc b-inline-code">PendingActions</code></a> plugin.</p>
+<div class="doc b-heading"><h3 id="demo" class="doc b-h3">Demo</h3><a class="b-link c-heading-link js-heading-link doc" href="#demo" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">The example below shows how all these mechanisms can be used together to enable or disable a “Save” button and block the user from leaving the page without saving the data.</p>
+<div class="c-code-switcher" data-storage-switcher-key="cke5-code-switcher"><div class="c-tabs js-tabs" aria-label="Tabbed content"><ol class="c-tabs__list b-reset-list c-tabs__list--left doc" role="tablist"><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="NPM - Show import snippets for npm and ZIP setups." aria-selected="true" data-tab-id="npm"><span class="doc b-text">NPM</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for npm and ZIP setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for npm and ZIP setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="CDN - Show import snippets for CDN setups." aria-selected="false" data-tab-id="cdn"><span class="doc b-text">CDN</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for CDN setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for CDN setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li></ol><div class="c-tabs__panel is-active" role="tabpanel" aria-hidden="false" data-tab-id="npm" data-tab-label="NPM"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import { ClassicEditor, PendingActions } from 'ckeditor5';
+
+let isDirty = false;
+
+ClassicEditor
+	.create( {
+		attachTo: document.querySelector( '#editor' ),
+		plugins: [
+			PendingActions,
+
+			// ... other plugins
+		]
+	} )
+	.then( editor =&amp;gt; {
+		window.editor = editor;
+
+		handleStatusChanges( editor );
+		handleSaveButton( editor );
+		handleBeforeunload( editor );
+	} )
+	.catch( err =&amp;gt; {
+		console.error( err.stack );
+	} );
+
+// Handle clicking the &quot;Save&quot; button by sending the data to a
+// fake HTTP server (emulated here with setTimeout()).
+function handleSaveButton( editor ) {
+	const saveButton = document.querySelector( '#save' );
+	const pendingActions = editor.plugins.get( 'PendingActions' );
+
+	saveButton.addEventListener( 'click', evt =&amp;gt; {
+		const data = editor.getData();
+
+		// Register the action of saving the data as a &quot;pending action&quot;.
+		// All asynchronous actions related to the editor are tracked like this,
+		// so later on you only need to check `pendingActions.hasAny` to check
+		// whether the editor is busy or not.
+		const action = pendingActions.add( 'Saving changes' );
+
+		evt.preventDefault();
+
+		// Save the data to a fake HTTP server.
+		setTimeout( () =&amp;gt; {
+			pendingActions.remove( action );
+
+			// Reset isDirty only if the data did not change in the meantime.
+			if ( data == editor.getData() ) {
+				isDirty = false;
+			}
+
+			updateStatus( editor );
+		}, HTTP_SERVER_LAG );
+	} );
+}
+
+// Listen to new changes (to enable the &quot;Save&quot; button) and to
+// pending actions (to show the spinner animation when the editor is busy).
+function handleStatusChanges( editor ) {
+	editor.plugins.get( 'PendingActions' ).on(
+		'change:hasAny', () =&amp;gt; updateStatus( editor )
+	);
+
+	editor.model.document.on( 'change:data', () =&amp;gt; {
+		isDirty = true;
+
+		updateStatus( editor );
+	} );
+}
+
+// If the user tries to leave the page before the data is saved, ask
+// them whether they are sure they want to proceed.
+function handleBeforeunload( editor ) {
+	const pendingActions = editor.plugins.get( 'PendingActions' );
+
+	window.addEventListener( 'beforeunload', evt =&amp;gt; {
+		if ( pendingActions.hasAny ) {
+			evt.preventDefault();
+		}
+	} );
+}
+
+function updateStatus( editor ) {
+	const saveButton = document.querySelector( '#save' );
+
+	// Disables the &quot;Save&quot; button when the data on the server is up to date.
+	if ( isDirty ) {
+		saveButton.classList.add( 'active' );
+	} else {
+		saveButton.classList.remove( 'active' );
+	}
+
+	// Shows the spinner animation.
+	if ( editor.plugins.get( 'PendingActions' ).hasAny ) {
+		saveButton.classList.add( 'saving' );
+	} else {
+		saveButton.classList.remove( 'saving' );
+	}
+}"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { ClassicEditor, PendingActions } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [</span></span>
+<span class="line"><span style="color:#24292E">			PendingActions,</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// ... other plugins</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		window.editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		handleStatusChanges</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#6F42C1">		handleSaveButton</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#6F42C1">		handleBeforeunload</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">err</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( err.stack );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Handle clicking the "Save" button by sending the data to a</span></span>
+<span class="line"><span style="color:#6A737D">// fake HTTP server (emulated here with setTimeout()).</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleSaveButton</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> saveButton</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#save'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> pendingActions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	saveButton.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'click'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Register the action of saving the data as a "pending action".</span></span>
+<span class="line"><span style="color:#6A737D">		// All asynchronous actions related to the editor are tracked like this,</span></span>
+<span class="line"><span style="color:#6A737D">		// so later on you only need to check `pendingActions.hasAny` to check</span></span>
+<span class="line"><span style="color:#6A737D">		// whether the editor is busy or not.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> action</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> pendingActions.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'Saving changes'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		evt.</span><span style="color:#6F42C1">preventDefault</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Save the data to a fake HTTP server.</span></span>
+<span class="line"><span style="color:#6F42C1">		setTimeout</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">			pendingActions.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( action );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// Reset isDirty only if the data did not change in the meantime.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( data </span><span style="color:#D73A49">==</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">() ) {</span></span>
+<span class="line"><span style="color:#24292E">				isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">			updateStatus</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">		}, </span><span style="color:#005CC5">HTTP_SERVER_LAG</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Listen to new changes (to enable the "Save" button) and to</span></span>
+<span class="line"><span style="color:#6A737D">// pending actions (to show the spinner animation when the editor is busy).</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleStatusChanges</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#032F62">		'change:hasAny'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> updateStatus</span><span style="color:#24292E">( editor )</span></span>
+<span class="line"><span style="color:#24292E">	);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	editor.model.document.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:data'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> true</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		updateStatus</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// If the user tries to leave the page before the data is saved, ask</span></span>
+<span class="line"><span style="color:#6A737D">// them whether they are sure they want to proceed.</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleBeforeunload</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> pendingActions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	window.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'beforeunload'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( pendingActions.hasAny ) {</span></span>
+<span class="line"><span style="color:#24292E">			evt.</span><span style="color:#6F42C1">preventDefault</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> updateStatus</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> saveButton</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#save'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Disables the "Save" button when the data on the server is up to date.</span></span>
+<span class="line"><span style="color:#D73A49">	if</span><span style="color:#24292E"> ( isDirty ) {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Shows the spinner animation.</span></span>
+<span class="line"><span style="color:#D73A49">	if</span><span style="color:#24292E"> ( editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> ).hasAny ) {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'saving'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( </span><span style="color:#032F62">'saving'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div><div class="c-tabs__panel is-hidden" role="tabpanel" aria-hidden="true" data-tab-id="cdn" data-tab-label="CDN"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="const { ClassicEditor, PendingActions } = CKEDITOR;
+
+let isDirty = false;
+
+ClassicEditor
+	.create( {
+		attachTo: document.querySelector( '#editor' ),
+		plugins: [
+			PendingActions,
+
+			// ... other plugins
+		]
+	} )
+	.then( editor =&amp;gt; {
+		window.editor = editor;
+
+		handleStatusChanges( editor );
+		handleSaveButton( editor );
+		handleBeforeunload( editor );
+	} )
+	.catch( err =&amp;gt; {
+		console.error( err.stack );
+	} );
+
+// Handle clicking the &quot;Save&quot; button by sending the data to a
+// fake HTTP server (emulated here with setTimeout()).
+function handleSaveButton( editor ) {
+	const saveButton = document.querySelector( '#save' );
+	const pendingActions = editor.plugins.get( 'PendingActions' );
+
+	saveButton.addEventListener( 'click', evt =&amp;gt; {
+		const data = editor.getData();
+
+		// Register the action of saving the data as a &quot;pending action&quot;.
+		// All asynchronous actions related to the editor are tracked like this,
+		// so later on you only need to check `pendingActions.hasAny` to check
+		// whether the editor is busy or not.
+		const action = pendingActions.add( 'Saving changes' );
+
+		evt.preventDefault();
+
+		// Save the data to a fake HTTP server.
+		setTimeout( () =&amp;gt; {
+			pendingActions.remove( action );
+
+			// Reset isDirty only if the data did not change in the meantime.
+			if ( data == editor.getData() ) {
+				isDirty = false;
+			}
+
+			updateStatus( editor );
+		}, HTTP_SERVER_LAG );
+	} );
+}
+
+// Listen to new changes (to enable the &quot;Save&quot; button) and to
+// pending actions (to show the spinner animation when the editor is busy).
+function handleStatusChanges( editor ) {
+	editor.plugins.get( 'PendingActions' ).on(
+		'change:hasAny', () =&amp;gt; updateStatus( editor )
+	);
+
+	editor.model.document.on( 'change:data', () =&amp;gt; {
+		isDirty = true;
+
+		updateStatus( editor );
+	} );
+}
+
+// If the user tries to leave the page before the data is saved, ask
+// them whether they are sure they want to proceed.
+function handleBeforeunload( editor ) {
+	const pendingActions = editor.plugins.get( 'PendingActions' );
+
+	window.addEventListener( 'beforeunload', evt =&amp;gt; {
+		if ( pendingActions.hasAny ) {
+			evt.preventDefault();
+		}
+	} );
+}
+
+function updateStatus( editor ) {
+	const saveButton = document.querySelector( '#save' );
+
+	// Disables the &quot;Save&quot; button when the data on the server is up to date.
+	if ( isDirty ) {
+		saveButton.classList.add( 'active' );
+	} else {
+		saveButton.classList.remove( 'active' );
+	}
+
+	// Shows the spinner animation.
+	if ( editor.plugins.get( 'PendingActions' ).hasAny ) {
+		saveButton.classList.add( 'saving' );
+	} else {
+		saveButton.classList.remove( 'saving' );
+	}
+}"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> { </span><span style="color:#005CC5">ClassicEditor</span><span style="color:#24292E">, </span><span style="color:#005CC5">PendingActions</span><span style="color:#24292E"> } </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> CKEDITOR</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">let</span><span style="color:#24292E"> isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [</span></span>
+<span class="line"><span style="color:#24292E">			PendingActions,</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// ... other plugins</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		window.editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		handleStatusChanges</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#6F42C1">		handleSaveButton</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#6F42C1">		handleBeforeunload</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">err</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( err.stack );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Handle clicking the "Save" button by sending the data to a</span></span>
+<span class="line"><span style="color:#6A737D">// fake HTTP server (emulated here with setTimeout()).</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleSaveButton</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> saveButton</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#save'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> pendingActions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	saveButton.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'click'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> data</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Register the action of saving the data as a "pending action".</span></span>
+<span class="line"><span style="color:#6A737D">		// All asynchronous actions related to the editor are tracked like this,</span></span>
+<span class="line"><span style="color:#6A737D">		// so later on you only need to check `pendingActions.hasAny` to check</span></span>
+<span class="line"><span style="color:#6A737D">		// whether the editor is busy or not.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> action</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> pendingActions.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'Saving changes'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		evt.</span><span style="color:#6F42C1">preventDefault</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Save the data to a fake HTTP server.</span></span>
+<span class="line"><span style="color:#6F42C1">		setTimeout</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">			pendingActions.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( action );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// Reset isDirty only if the data did not change in the meantime.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( data </span><span style="color:#D73A49">==</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">() ) {</span></span>
+<span class="line"><span style="color:#24292E">				isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> false</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">			updateStatus</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">		}, </span><span style="color:#005CC5">HTTP_SERVER_LAG</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Listen to new changes (to enable the "Save" button) and to</span></span>
+<span class="line"><span style="color:#6A737D">// pending actions (to show the spinner animation when the editor is busy).</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleStatusChanges</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">	editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">on</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#032F62">		'change:hasAny'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#6F42C1"> updateStatus</span><span style="color:#24292E">( editor )</span></span>
+<span class="line"><span style="color:#24292E">	);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	editor.model.document.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:data'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		isDirty </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> true</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		updateStatus</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// If the user tries to leave the page before the data is saved, ask</span></span>
+<span class="line"><span style="color:#6A737D">// them whether they are sure they want to proceed.</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> handleBeforeunload</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> pendingActions</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	window.</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'beforeunload'</span><span style="color:#24292E">, </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( pendingActions.hasAny ) {</span></span>
+<span class="line"><span style="color:#24292E">			evt.</span><span style="color:#6F42C1">preventDefault</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> updateStatus</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> saveButton</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#save'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Disables the "Save" button when the data on the server is up to date.</span></span>
+<span class="line"><span style="color:#D73A49">	if</span><span style="color:#24292E"> ( isDirty ) {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Shows the spinner animation.</span></span>
+<span class="line"><span style="color:#D73A49">	if</span><span style="color:#24292E"> ( editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'PendingActions'</span><span style="color:#24292E"> ).hasAny ) {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'saving'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		saveButton.classList.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( </span><span style="color:#032F62">'saving'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div></div></div>
+<p class="doc b-paragraph">How to understand this demo:</p>
+<ul class="doc b-list b-list--unordered">
+<li class="doc b-list__item">The button changes to “Saving…” when the data is being sent to the server or there are any other pending actions (e.g. an image being uploaded).</li>
+<li class="doc b-list__item">You will be asked whether you want to leave the page if an image is being uploaded or the data has not been saved successfully yet. You can test that by dropping a big image into the editor or changing the “HTTP server lag” to a high value (e.g. 9000ms) and clicking the “Save” button. These actions will make the editor “busy” for a longer time – try leaving the page then.</li>
+</ul>
+<div class="doc live-snippet live-snippet--normal"><div id="snippet-manualsave">
+	<p>Change the content of this editor, then save it on the server.</p>
+</div>
+
+<div id="snippet-manualsave-header">
+	<div id="snippet-manualsave-server">
+		<div id="snippet-manualsave-server_label">HTTP server lag (ms):</div>
+		<input id="snippet-manualsave-lag" type="number" value="500" step="100" min="0" max="9000">
+	</div>
+	<div id="snippet-manualsave-container">
+		<span id="snippet-manualsave-spinner"></span>
+		<input id="snippet-manualsave-save" type="submit" value="Save">
+	</div>
+</div>
+
+<style>
+	@layer snippets {
+		#snippet-manualsave-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			background: var(--color-gray-200);
+			border: 1px solid var(--color-gray-400);
+			padding: var(--spacing-3);
+			border-radius: var(--spacing-0-5);
+			margin-top: var(--spacing-0);
+			margin-bottom: var(--spacing-4);
+		}
+
+		#snippet-manualsave-server,
+		#snippet-manualsave-submit {
+			display: flex;
+			align-items: center;
+		}
+
+		#snippet-manualsave-server_label,
+		#snippet-manualsave-status_label {
+			font-weight: bold;
+			margin-right: var(--spacing-4);
+		}
+
+		#snippet-manual + .ck.ck-editor .ck-editor__editable {
+			border-bottom-right-radius: var(--spacing-0);
+			border-bottom-left-radius: var(--spacing-0);
+		}
+
+		#snippet-manualsave-lag {
+			padding: var(--spacing-1);
+		}
+
+		#snippet-manualsave-save {
+			color: var(--color-text-contrast);
+			background: var(--color-primary-500);
+			opacity: 0.5;
+			padding: var(--spacing-1) var(--spacing-5);
+			display: inline-block;
+			border: 0;
+			border-radius: var(--spacing-0-5);
+			font-weight: bold;
+			outline: none;
+			transition: 300ms ease background;
+		}
+
+		#snippet-manualsave-save:hover {
+			background: var(--color-primary-600);
+		}
+
+		#snippet-manualsave-save:active,
+		#snippet-manualsave-save:focus {
+			box-shadow: 0 1px 0 var(--color-primary-600);
+		}
+
+		#snippet-manualsave-container.active #snippet-manualsave-save {
+			cursor: pointer;
+			opacity: 1;
+		}
+
+		#snippet-manualsave-container.saving #snippet-manualsave-save {
+			background: var(--color-primary-500);
+		}
+
+		#snippet-manualsave-console {
+			transition: background-color 500ms;
+		}
+
+		#snippet-manualsave-spinner {
+			display: none;
+		}
+
+		#snippet-manualsave-container.saving #snippet-manualsave-spinner {
+			display: inline-block;
+			vertical-align: middle;
+			margin-right: var(--spacing-4);
+			width: var(--spacing-4);
+			height: var(--spacing-4);
+			border-radius: 50%;
+			border-top: var(--spacing-1) solid var(--color-primary-500);
+			border-right: var(--spacing-0-5) solid transparent;
+			animation: manualsave-spinner 1s linear infinite;
+		}
+
+		@keyframes manualsave-spinner {
+			to { transform: rotate( 360deg ); }
+		}
+	}
+</style>
+</div>
+<script>
+(function() {
+  const snippet = document.currentScript.previousElementSibling;
+  snippet.dispatchEvent( new CustomEvent( "ck:snippet-transform", { bubbles: true, detail: { snippet } } ) );
+})();
+</script>
+<p class="doc b-paragraph"><strong class="doc b-bold">Server data:</strong></p>
+<div class="c-code-block c-code-block--plain" id="snippet-manualsave-console" data-copyable="false" data-highlight-on-mount="true" data-status="loading"><pre class="c-code-block__pre doc"><code class="plain doc"></code></pre><div class="c-code-block__skeleton c-skeleton-lines"><div class="c-skeleton c-skeleton--line" style="width: 70%"></div></div><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22getting-started%2Fsetup%2Fgetting-and-setting-data.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div><aside class="c-toc js-toc" id="page-toc"><button class="a11y-focusable c-toc__hide-button js-toc-hide-btn" type="button" aria-label="Hide the table of contents.">Hide</button><nav class="c-toc__secondary-navigation"><h3>Table of contents</h3><ol><li><a class="a11y-focusable" href="#autosaving" title="Autosaving">Autosaving</a></li><li><a class="a11y-focusable" href="#initializing-the-editor-with-data" title="Initializing the editor with data">Initializing the editor with data</a></li><li><a class="a11y-focusable" href="#getting-the-editor-data-with-getdata" title="Getting the editor data with getData()">Getting the editor data with getData()</a></li><li><a class="a11y-focusable" href="#replacing-the-editor-data-with-setdata" title="Replacing the editor data with setData()">Replacing the editor data with setData()</a></li><li><a class="a11y-focusable" href="#automatic-integration-with-html-forms" title="Automatic integration with HTML forms">Automatic integration with HTML forms</a></li><li><a class="a11y-focusable" href="#updating-the-source-element" title="Updating the source element">Updating the source element</a></li><li><a class="a11y-focusable" href="#alerting-users-exiting-the-page" title="Alerting users exiting the page">Alerting users exiting the page</a><ol><li><a class="a11y-focusable" href="#demo" title="Demo">Demo</a></li></ol></li></ol></nav></aside></div></body></html>

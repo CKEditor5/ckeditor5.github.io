@@ -1,0 +1,1 @@
+import{ButtonView as a,ToolbarSeparatorView as n,ToolbarView as r,Locale as i}from"ckeditor5";var s=new i;function o(){let e=new a;return e.set({label:"Button",withText:!0}),e}var c=new n,d=[o(),c,o()],t=new r(s);d.forEach(e=>t.items.add(e));t.render();document.querySelector(".ui-toolbar-separator").append(t.element);

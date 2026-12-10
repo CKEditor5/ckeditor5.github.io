@@ -1,0 +1,876 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Migration from CKEditor 4 - Configuration options compatibility | CKEditor 5 Documentation</title><meta name="description" content="Learn about the CKEditor 4 configuration options and their equivalent in CKEditor 5."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Migration from CKEditor 4 - Configuration options compatibility | CKEditor 5 Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/updating/ckeditor4/ckeditor4-configuration-compatibility.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Migration from CKEditor 4 - Configuration options compatibility | CKEditor 5 Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/updating/ckeditor4/ckeditor4-configuration-compatibility.html"><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/updating/ckeditor4/ckeditor4-configuration-compatibility.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;updating&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;updating&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../getting-started/index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../examples/index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../framework/index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="updating-categories" data-active-group-id="updating" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Migrations from npm to CDN"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Migrations from npm to CDN</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="migrations" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../migrations/vanilla-js.html" title="Vanilla JS"><span class="c-nav-tree__guide-title">Vanilla JS</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../migrations/testing-suite.html" title="Vanilla JS testing suite"><span class="c-nav-tree__guide-title">Vanilla JS testing suite</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../migrations/react.html" title="React"><span class="c-nav-tree__guide-title">React</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../migrations/vuejs-v3.html" title="Vue.js 3+"><span class="c-nav-tree__guide-title">Vue.js 3+</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../migrations/angular.html" title="Angular"><span class="c-nav-tree__guide-title">Angular</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse New installation methods"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">New installation methods</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="nim-migration" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/migration-to-new-installation-methods.html" title="Migrating to new installation methods"><span class="c-nav-tree__guide-title">Migrating to new installation methods</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/predefined-builds.html" title="Migrating from predefined builds"><span class="c-nav-tree__guide-title">Migrating from predefined builds</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/online-builder.html" title="Migrating from legacy Online Builder"><span class="c-nav-tree__guide-title">Migrating from legacy Online Builder</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/customized-builds.html" title="Migrating from customized builds"><span class="c-nav-tree__guide-title">Migrating from customized builds</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/dll-builds.html" title="Migrating from DLL builds"><span class="c-nav-tree__guide-title">Migrating from DLL builds</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/custom-plugins.html" title="Migrating custom plugins"><span class="c-nav-tree__guide-title">Migrating custom plugins</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../nim-migration/migrating-imports.html" title="Migrating imports"><span class="c-nav-tree__guide-title">Migrating imports</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse CKEditor 4 migration"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">CKEditor 4 migration</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="ckeditor4-migration" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="migration-from-ckeditor-4.html" title="Migration from CKEditor 4"><span class="c-nav-tree__guide-title">Migration from CKEditor 4</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ckeditor4-plugin-compatibility.html" title="Plugin equivalents"><span class="c-nav-tree__guide-title">Plugin equivalents</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Configuration options compatibility"><span class="c-nav-tree__guide-title">Configuration options compatibility</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ckeditor4-troubleshooting.html" title="Troubleshooting"><span class="c-nav-tree__guide-title">Troubleshooting</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../maintaining.html" title="Maintaining your editor"><span class="c-nav-tree__guide-title">Maintaining your editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../versioning-policy.html" title="Versioning policy"><span class="c-nav-tree__guide-title">Versioning policy</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../technology-upgrades-policy.html" title="Technology upgrades policy"><span class="c-nav-tree__guide-title">Technology upgrades policy</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Update guides"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Update guides</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="update-guides" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../guides/updating-ckeditor-5.html" title="Updating CKEditor 5"><span class="c-nav-tree__guide-title">Updating CKEditor 5</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/changelog.html" title="Changelog"><span class="c-nav-tree__guide-title">Changelog</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-49.html" title="Update to v49.x"><span class="c-nav-tree__guide-title">Update to v49.x</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/migration-from-watchdog.html" title="Migrating from the Watchdog"><span class="c-nav-tree__guide-title">Migrating from the Watchdog</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/migration-to-refreshed-theme.html" title="Migration to refreshed theme"><span class="c-nav-tree__guide-title">Migration to refreshed theme</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-48.html" title="Update to v48.x"><span class="c-nav-tree__guide-title">Update to v48.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-47.html" title="Update to v47.x"><span class="c-nav-tree__guide-title">Update to v47.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-46.html" title="Update to v46.x"><span class="c-nav-tree__guide-title">Update to v46.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-45.html" title="Update to v45.x"><span class="c-nav-tree__guide-title">Update to v45.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-44.html" title="Update to v44.x"><span class="c-nav-tree__guide-title">Update to v44.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-43.html" title="Update to v43.x"><span class="c-nav-tree__guide-title">Update to v43.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/update-to-42.html" title="Update to v42.x"><span class="c-nav-tree__guide-title">Update to v42.x</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../guides/updating-from-older-versions.html" title="Updating from older versions"><span class="c-nav-tree__guide-title">Updating from older versions</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Updating</a></li><li class="c-breadcrumbs__list-item">CKEditor 4 migration</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Configuration options compatibility</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Updating","item":"https://ckeditor.com/docs/ckeditor5/latest/updating/index.html"},{"@type":"ListItem","position":3,"name":"Configuration options compatibility","item":"https://ckeditor.com/docs/ckeditor5/latest/updating/ckeditor4/ckeditor4-configuration-compatibility.html"}]}</script><main class="c-main"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">CKEditor 4 configuration options compatibility</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/docs/updating/ckeditor4-configuration-compatibility.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span><button class="c-button c-button--toolbar c-button--base c-button--square c-toc__show-button js-toc-show-btn js-toc-btn-sticky" id="page-toc-toggle" type="button" aria-labelledby="page-toc-toggle-tooltip" aria-controls="page-toc" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--unordered-list" aria-hidden="true"><svg role="img" viewBox="0 0 14 14"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-unordered-list" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></button><span class="c-tooltip-popover js-tooltip-popover" id="page-toc-toggle-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Show the table of contents</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">The following table presents CKEditor 4 configuration options and, if available, their equivalent in CKEditor 5.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">In CKEditor 5, the number of options was reduced on purpose. Configuring CKEditor 4 was too troublesome due to the number of available configuration options (around 300). This is why when designing CKEditor 5 from scratch, we decided to come up with a simplified editor, with well-thought default behavior, based on the results of the <a href="http://ckeditor.github.io/editor-recommendations/" class="doc b-link">Editor Recommendations</a> project.</p></div></div>
+<style>
+.doc.b-table {
+	table-layout: fixed;
+}
+
+.doc.b-table th .b-inline-code,
+.doc.b-table td .b-inline-code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+</style>
+<figure class="doc b-table-wrapper"><table class="doc b-table b-table--striped">
+	<thead class="doc b-table__header">
+		<tr class="doc b-table__row">
+			<th class="doc b-table__cell b-table__cell-header">CKEditor 4</th>
+			<th class="doc b-table__cell b-table__cell-header">CKEditor&nbsp;5</th>
+		</tr>
+	</thead>
+	<tbody class="doc b-table__body">
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><span id="allowedContent" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-allowedContent" class="doc b-link"><code class="doc b-inline-code">allowedContent</code></a></span></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">You can extend the list of HTML tags or attributes that CKEditor&nbsp;5 should support via the <a href=../../features/html/general-html-support.html class="doc b-link">GHS (General HTML Support) feature</a>. The GHS allows adding HTML markup not yet covered by official CKEditor&nbsp;5 features into the editor's content. Such elements can be loaded, pasted, or output. It does not, however, provide a dedicated UI for the extended HTML markup.</p>
+				<p class="doc b-paragraph">You can get full-fledged HTML support by writing a plugin that (ideally) provides also means to control (insert, edit, delete) such markup. For more information on how to create plugins check the <a href=../../framework/tutorials/creating-simple-plugin-timestamp.html class="doc b-link">Creating a basic plugin</a> article. Looking at the source code of CKEditor&nbsp;5 plugins may also give you a lot of inspiration.</p>
+				<p class="doc b-paragraph">CKEditor&nbsp;5 will only preserve content that is explicitly converted between the model and the view by the editor plugins. Check the <a href=../../framework/deep-dive/conversion/intro.html class="doc b-link">conversion documentation</a> to learn how to extend the conversion rules.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-applicationTitle" class="doc b-link"><code class="doc b-inline-code">applicationTitle</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not label the surrounding application region, but you can name the editing area itself. See <a href="#title" class="doc b-link"><code class="doc b-inline-code">config.title</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoEmbed_widget" class="doc b-link"><code class="doc b-inline-code">autoEmbed_widget</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/media-embed/media-embed.html class="doc b-link">Media embed</a> feature guide to learn more about media embedding in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoGrow_bottomSpace" class="doc b-link"><code class="doc b-inline-code">autoGrow_bottomSpace</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoGrow_maxHeight" class="doc b-link"><code class="doc b-inline-code">autoGrow_maxHeight</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoGrow_minHeight" class="doc b-link"><code class="doc b-inline-code">autoGrow_minHeight</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoGrow_onStartup" class="doc b-link"><code class="doc b-inline-code">autoGrow_onStartup</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">These settings are no longer needed as CKEditor&nbsp;5 automatically grows with content by default.</p>
+				<p class="doc b-paragraph"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>. This means that you can control the height (and similar options) of the editing area with CSS. For example, you can set the <code class="doc b-inline-code">minHeight</code> and <code class="doc b-inline-code">maxHeight</code> options with the following code:</p>
+				<div class="c-code-block c-code-block--css" id="gen-code-block-f3caj" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready">
+				<pre class="shiki css github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="css"><span class="line"><span style="color:#6F42C1">.ck.ck-content:not</span><span style="color:#24292E">(</span><span style="color:#6F42C1">.ck-comment__input</span><span style="color:#22863A"> *</span><span style="color:#24292E">) {</span></span>
+<span class="line"><span style="color:#6A737D">	/* Note: You can use min-height and max-height instead here. */</span></span>
+<span class="line"><span style="color:#005CC5">	height</span><span style="color:#24292E">: </span><span style="color:#005CC5">300</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	overflow-y</span><span style="color:#24292E">: </span><span style="color:#005CC5">auto</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre></div>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autoUpdateElement" class="doc b-link"><code class="doc b-inline-code">autoUpdateElement</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 always updates the replaced element. This behavior cannot be disabled.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autocomplete_commitKeystrokes" class="doc b-link"><code class="doc b-inline-code">autocomplete_commitKeystrokes</code></a></td>
+			<td class="doc b-table__cell">The <a href=../../features/mentions.html class="doc b-link">Mentions</a> feature provides autocompletion in CKEditor&nbsp;5. Use the <a href=../../api/module_mention_mentionconfig-MentionConfig.html#member-commitKeys class="doc b-link"><code class="doc b-inline-code">config.mention.commitKeys</code></a> option to choose the keys that accept the highlighted item.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autolink_commitKeystrokes" class="doc b-link"><code class="doc b-inline-code">autolink_commitKeystrokes</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autolink_emailRegex" class="doc b-link"><code class="doc b-inline-code">autolink_emailRegex</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-autolink_urlRegex" class="doc b-link"><code class="doc b-inline-code">autolink_urlRegex</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/link.html#autolink-feature class="doc b-link">Autolink section</a> of the Link guide to learn more about support for automatic linking in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-baseFloatZIndex" class="doc b-link"><code class="doc b-inline-code">baseFloatZIndex</code></a></td>
+			<td class="doc b-table__cell">N/A. There is a dedicated <a href="https://github.com/ckeditor/ckeditor5/issues/5352" target="_blank" rel="noopener" class="doc b-link">issue about z-index management</a> and making it more open for developers.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-baseHref" class="doc b-link"><code class="doc b-inline-code">baseHref</code></a></td>
+			<td class="doc b-table__cell">Not supported yet, see <a href="https://github.com/ckeditor/ckeditor5/issues/665" target="_blank" rel="noopener" class="doc b-link">the relevant GitHub issue</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-basicEntities" class="doc b-link"><code class="doc b-inline-code">basicEntities</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-blockedKeystrokes" class="doc b-link"><code class="doc b-inline-code">blockedKeystrokes</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-bodyClass" class="doc b-link"><code class="doc b-inline-code">bodyClass</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>, so this setting is no longer needed. Wrap the editor with a <code class="doc b-inline-code">&lt;div class=&quot;...&quot;&gt;</code> to achieve a similar result. When using <a href=../../examples/builds/balloon-editor.html class="doc b-link">balloon</a>, <a href=../../examples/builds/balloon-block-editor.html class="doc b-link">balloon block</a>, <a href=../../examples/builds/inline-editor.html class="doc b-link">inline</a>, or <a href=../../examples/builds/document-editor.html class="doc b-link">decoupled</a> editor, you may add a class to the element on which the editor is initialized.</p>
+				<p class="doc b-paragraph">You can also declare the CSS classes in the configuration. Pass an element definition to the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-element class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a> option and list them in its <code class="doc b-inline-code">classes</code> field. This works in all editor types, including classic, where the definition describes the editable element that the editor creates inside its UI box. Refer to the <a href=../../getting-started/setup/root-types.html#applying-classes-and-styles class="doc b-link">Root types</a> guide for an example.</p>
+				<p class="doc b-paragraph">Additionally, all editor types use <code class="doc b-inline-code">.ck-content</code> on their main root editable elements. This class can thus also be used to write style sheet rules for the editor content.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-bodyId" class="doc b-link"><code class="doc b-inline-code">bodyId</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>, so this setting is no longer needed. Wrap the editor with a <code class="doc b-inline-code">&lt;div id=&quot;...&quot;&gt;</code> to achieve a similar result. When using <a href=../../examples/builds/balloon-editor.html class="doc b-link">balloon</a>, <a href=../../examples/builds/balloon-block-editor.html class="doc b-link">balloon block</a>, <a href=../../examples/builds/inline-editor.html class="doc b-link">inline</a>, or <a href=../../examples/builds/document-editor.html class="doc b-link">decoupled</a> editor, you may add a class to the element on which the editor is initialized.</p>
+				<p class="doc b-paragraph">You can also set an <code class="doc b-inline-code">id</code> in the configuration. Pass an element definition to the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-element class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a> option and declare it in the <code class="doc b-inline-code">attributes</code> field. This works in all editor types, including classic.</p>
+				<p class="doc b-paragraph">Additionally, all editor types use <code class="doc b-inline-code">.ck-content</code> on their main root editable elements. This class can thus also be used to write style sheet rules for the editor content.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-browserContextMenuOnCtrl" class="doc b-link"><code class="doc b-inline-code">browserContextMenuOnCtrl</code></a></td>
+			<td class="doc b-table__cell">No longer needed as CKEditor&nbsp;5 does not have a context menu and does not block the native browser context menu.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-clipboard_defaultContentType" class="doc b-link"><code class="doc b-inline-code">clipboard_defaultContentType</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-clipboard_handleImages" class="doc b-link"><code class="doc b-inline-code">clipboard_handleImages</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-clipboard_notificationDuration" class="doc b-link"><code class="doc b-inline-code">clipboard_notificationDuration</code></a></td>
+			<td class="doc b-table__cell">N/A for the content type and notification options. To turn pasted and dropped images into base64 strings, as <code class="doc b-inline-code">clipboard_handleImages</code> did, use the <a href=../../features/images/image-upload/base64-upload-adapter.html class="doc b-link">Base64 upload adapter</a>. Refer to the <a href=../../features/images/image-upload/image-upload.html class="doc b-link">Image upload</a> guide for the other available strategies.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-cloudServices_tokenUrl" class="doc b-link"><code class="doc b-inline-code">cloudServices_tokenUrl</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_cloud-services_cloudservicesconfig-CloudServicesConfig.html#member-tokenUrl class="doc b-link"><code class="doc b-inline-code">config.cloudServices.tokenUrl</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-cloudServices_uploadUrl" class="doc b-link"><code class="doc b-inline-code">cloudServices_uploadUrl</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_cloud-services_cloudservicesconfig-CloudServicesConfig.html#member-uploadUrl class="doc b-link"><code class="doc b-inline-code">config.cloudServices.uploadUrl</code></a>. Check out the comprehensive <a href=../../features/images/image-upload/image-upload.html class="doc b-link">Image upload</a> guide to learn more.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-codeSnippetGeshi_url" class="doc b-link"><code class="doc b-inline-code">codeSnippetGeshi_url</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-codeSnippet_codeClass" class="doc b-link"><code class="doc b-inline-code">codeSnippet_codeClass</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-codeSnippet_languages" class="doc b-link"><code class="doc b-inline-code">codeSnippet_languages</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-codeSnippet_theme" class="doc b-link"><code class="doc b-inline-code">codeSnippet_theme</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">Refer to the <a href=../../features/code-blocks.html class="doc b-link">Code block</a> feature guide to learn more about support for blocks of pre-formatted code in CKEditor&nbsp;5.</p>
+				<p class="doc b-paragraph">A plugin adding support for the inline <code class="doc b-inline-code">&lt;code&gt;</code> element is included in the <a href=../../features/basic-styles.html class="doc b-link">Basic styles</a> package.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_backStyle" class="doc b-link"><code class="doc b-inline-code">colorButton_backStyle</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_colors" class="doc b-link"><code class="doc b-inline-code">colorButton_colors</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_colorsPerRow" class="doc b-link"><code class="doc b-inline-code">colorButton_colorsPerRow</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_contentsCss" class="doc b-link"><code class="doc b-inline-code">colorButton_contentsCss</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_enableAutomatic" class="doc b-link"><code class="doc b-inline-code">colorButton_enableAutomatic</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_enableMore" class="doc b-link"><code class="doc b-inline-code">colorButton_enableMore</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_foreStyle" class="doc b-link"><code class="doc b-inline-code">colorButton_foreStyle</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_historyRowLimit" class="doc b-link"><code class="doc b-inline-code">colorButton_historyRowLimit</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_normalizeBackground" class="doc b-link"><code class="doc b-inline-code">colorButton_normalizeBackground</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-colorButton_renderContentColors" class="doc b-link"><code class="doc b-inline-code">config.colorButton_renderContentColors</code></a>
+			</p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">Refer to the <a href=../../features/font.html#configuring-the-font-color-and-font-background-color-features class="doc b-link">Font family, size, and color</a> feature guide to learn more about configuring font and background color in CKEditor&nbsp;5.</p>
+				<p class="doc b-paragraph">CKEditor&nbsp;5 also provides a new highlight plugin. It allows for highlighting parts of the text with the <code class="doc b-inline-code">&lt;mark&gt;</code> element with different CSS classes that can be styled. See the <a href=../../features/highlight.html class="doc b-link">Highlight</a> feature guide for more information.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-contentsCss" class="doc b-link"><code class="doc b-inline-code">contentsCss</code></a></td>
+			<td class="doc b-table__cell"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>, so such file and configuration setting is no longer needed. If for some reason you need to style the contents of the editing area differently, use the <code class="doc b-inline-code">.ck-content</code> selector.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-contentsLangDirection" class="doc b-link"><code class="doc b-inline-code">contentsLangDirection</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../getting-started/setup/ui-language.html#setting-the-language-of-the-content class="doc b-link">Setting the language of the content</a> guide to learn how to set the content direction using the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-language class="doc b-link"><code class="doc b-inline-code">config.language</code></a> configuration option.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-contentsLanguage" class="doc b-link"><code class="doc b-inline-code">contentsLanguage</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../getting-started/setup/ui-language.html#setting-the-language-of-the-content class="doc b-link">Setting the language of the content</a> guide to learn how to set the content language using the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-language class="doc b-link"><code class="doc b-inline-code">config.language</code></a> configuration option.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-contextmenu_contentsCss" class="doc b-link"><code class="doc b-inline-code">contextmenu_contentsCss</code></a></td>
+			<td class="doc b-table__cell">No longer needed as CKEditor&nbsp;5 does not have a context menu.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_allowRules" class="doc b-link"><code class="doc b-inline-code">copyFormatting_allowRules</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_allowedContexts" class="doc b-link"><code class="doc b-inline-code">copyFormatting_allowedContexts</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_disallowRules" class="doc b-link"><code class="doc b-inline-code">copyFormatting_disallowRules</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_keystrokeCopy" class="doc b-link"><code class="doc b-inline-code">copyFormatting_keystrokeCopy</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_keystrokePaste" class="doc b-link"><code class="doc b-inline-code">copyFormatting_keystrokePaste</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-copyFormatting_outerCursor" class="doc b-link"><code class="doc b-inline-code">copyFormatting_outerCursor</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/format-painter.html class="doc b-link">Format painter</a> guide to learn how the copy formatting functionality works in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_bold" class="doc b-link"><code class="doc b-inline-code">coreStyles_bold</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;strong&gt;</code> element, see <a href="https://ckeditor.github.io/editor-recommendations/features/bold.html" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Bold</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_italic" class="doc b-link"><code class="doc b-inline-code">coreStyles_italic</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;i&gt;</code> element, see <a href="https://ckeditor.github.io/editor-recommendations/features/italic.html" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Italic</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_strike" class="doc b-link"><code class="doc b-inline-code">coreStyles_strike</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;s&gt;</code> element, see <a href="https://ckeditor.github.io/editor-recommendations/features/strikethrough.html" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Strikethrough</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_subscript" class="doc b-link"><code class="doc b-inline-code">coreStyles_subscript</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;sub&gt;</code> element.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_superscript" class="doc b-link"><code class="doc b-inline-code">coreStyles_superscript</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;sup&gt;</code> element.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_toggleSubSup" class="doc b-link"><code class="doc b-inline-code">coreStyles_toggleSubSup</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">In CKEditor&nbsp;5 it is possible to apply subscript and superscript to the same element.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-coreStyles_underline" class="doc b-link"><code class="doc b-inline-code">coreStyles_underline</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">CKEditor&nbsp;5 uses the <code class="doc b-inline-code">&lt;u&gt;</code> element, see <a href="https://github.com/ckeditor/editor-recommendations/issues/4" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Underline</a>.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-customConfig" class="doc b-link"><code class="doc b-inline-code">customConfig</code></a></td>
+			<td class="doc b-table__cell">For performance reasons, CKEditor&nbsp;5 no longer loads a separate configuration file. Passing configuration options inline reduces the number of HTTP requests.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dataIndentationChars" class="doc b-link"><code class="doc b-inline-code">dataIndentationChars</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><span id="defaultLanguage" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-defaultLanguage" class="doc b-link"><code class="doc b-inline-code">defaultLanguage</code></a></span></td>
+			<td class="doc b-table__cell">The support for multiple translations is handled by the translations service. See the <a href=../../getting-started/setup/ui-language.html class="doc b-link">UI language</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-delayIfDetached" class="doc b-link"><code class="doc b-inline-code">delayIfDetached</code></a> <br>
+			<a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-delayIfDetached_callback" class="doc b-link"><code class="doc b-inline-code">delayIfDetached_callback</code></a> <br>
+			<a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-delayIfDetached_interval" class="doc b-link"><code class="doc b-inline-code">delayIfDetached_interval</code></a> <br></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-devtools_styles" class="doc b-link"><code class="doc b-inline-code">devtools_styles</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-devtools_textCallback" class="doc b-link"><code class="doc b-inline-code">devtools_textCallback</code></a></td>
+			<td class="doc b-table__cell">The old CKEditor 4 Developer Tools plugin is not available for CKEditor&nbsp;5. However, check out the new <a href=../../framework/development-tools/inspector.html class="doc b-link">CKEditor&nbsp;5 inspector</a>. It is a far more advanced tool that will give you tons of useful information about the state of the editor such as internal data structures, selection, commands, and many more.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_backgroundCoverColor" class="doc b-link"><code class="doc b-inline-code">dialog_backgroundCoverColor</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_backgroundCoverOpacity" class="doc b-link"><code class="doc b-inline-code">dialog_backgroundCoverOpacity</code></a></td>
+			<td class="doc b-table__cell">The use of configuration options to style selected parts of the editor was dropped in favor of much more powerful <a href=../../framework/deep-dive/ui/theme-customization.html class="doc b-link">theme customization</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_buttonsOrder" class="doc b-link"><code class="doc b-inline-code">dialog_buttonsOrder</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_magnetDistance" class="doc b-link"><code class="doc b-inline-code">dialog_magnetDistance</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_noConfirmCancel" class="doc b-link"><code class="doc b-inline-code">dialog_noConfirmCancel</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-dialog_startupFocusTab" class="doc b-link"><code class="doc b-inline-code">dialog_startupFocusTab</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-disableNativeSpellChecker" class="doc b-link"><code class="doc b-inline-code">disableNativeSpellChecker</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">Note: An official integration of the spell and grammar checking functionality for CKEditor&nbsp;5 is provided by a partner solution, <a href=../../features/spelling-and-grammar-checking.html class="doc b-link">WProofreader</a>.</p>
+				<p class="doc b-paragraph">A dedicated configuration option to disable the native browser spell checker is unavailable. However, in case of inline, balloon, and balloon block editors it can be done by setting the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck" target="_blank" rel="noopener" class="doc b-link"><code class="doc b-inline-code">spellcheck</code></a> attribute directly on the element where CKEditor should be enabled.</p>
+				<p class="doc b-paragraph">Additionally, for all types of editors, including the classic and decoupled ones, you can also call:</p>
+				<div class="c-code-block c-code-block--css" id="gen-code-block-f3cah" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready">
+				<pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.editing.view.</span><span style="color:#6F42C1">change</span><span style="color:#24292E">( </span><span style="color:#E36209">writer</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	writer.</span><span style="color:#6F42C1">setAttribute</span><span style="color:#24292E">( </span><span style="color:#032F62">'spellcheck'</span><span style="color:#24292E">, </span><span style="color:#032F62">'false'</span><span style="color:#24292E">, editor.editing.view.document.</span><span style="color:#6F42C1">getRoot</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre></div>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-disableNativeTableHandles" class="doc b-link"><code class="doc b-inline-code">disableNativeTableHandles</code></a></td>
+			<td class="doc b-table__cell">No longer needed. CKEditor&nbsp;5 does not expose native browser table handles. Column resizing is opt-in instead, so it stays unavailable unless you load <a href=../../features/tables/tables-resize.html class="doc b-link"><code class="doc b-inline-code">TableColumnResize</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-disableObjectResizing" class="doc b-link"><code class="doc b-inline-code">disableObjectResizing</code></a></td>
+			<td class="doc b-table__cell">No configuration needed. Resizing is opt-in in CKEditor&nbsp;5, so it stays unavailable unless you load the plugin that provides it, such as <a href=../../features/images/images-resizing.html class="doc b-link"><code class="doc b-inline-code">ImageResize</code></a> for images or <a href=../../features/tables/tables-resize.html class="doc b-link"><code class="doc b-inline-code">TableColumnResize</code></a> for table columns.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-disableReadonlyStyling" class="doc b-link"><code class="doc b-inline-code">disableReadonlyStyling</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-disallowedContent" class="doc b-link"><code class="doc b-inline-code">disallowedContent</code></a></td>
+			<td class="doc b-table__cell">See <a href="#allowedContent" class="doc b-link"><code class="doc b-inline-code">config.allowedContent</code></a>. No longer needed as CKEditor&nbsp;5 removes all unwanted markup that cannot be edited with the editor. You can control this by adding plugins to the editor or via the <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support feature</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-div_wrapTable" class="doc b-link"><code class="doc b-inline-code">div_wrapTable</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-docType" class="doc b-link"><code class="doc b-inline-code">docType</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>, so the editor is using the same DOCTYPE as the page where it operates.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-easyimage_class" class="doc b-link"><code class="doc b-inline-code">easyimage_class</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-easyimage_defaultStyle" class="doc b-link"><code class="doc b-inline-code">easyimage_defaultStyle</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-easyimage_styles" class="doc b-link"><code class="doc b-inline-code">easyimage_styles</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-easyimage_toolbar" class="doc b-link"><code class="doc b-inline-code">easyimage_toolbar</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/images/images-overview.html class="doc b-link">Images</a> feature guides to learn more about image-related features in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-editorplaceholder" class="doc b-link"><code class="doc b-inline-code">editorplaceholder</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-editorplaceholder_delay" class="doc b-link"><code class="doc b-inline-code">editorplaceholder_delay</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/editor-placeholder.html class="doc b-link">Editor placeholder</a> feature guide to learn more about configuring this feature in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-emailProtection" class="doc b-link"><code class="doc b-inline-code">emailProtection</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-embed_provider" class="doc b-link"><code class="doc b-inline-code">embed_provider</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/media-embed/media-embed.html class="doc b-link">Media embed</a> feature guide to learn more about media embedding in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><span id="emoji" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-emoji_emojiListUrl" class="doc b-link"><code class="doc b-inline-code">emoji_emojiListUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-emoji_followingSpace" class="doc b-link"><code class="doc b-inline-code">emoji_followingSpace</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-emoji_minChars" class="doc b-link"><code class="doc b-inline-code">emoji_minChars</code></a></span></td>
+			<td class="doc b-table__cell">You can paste emoji into CKEditor&nbsp;5 as Unicode content. You can also use the emoji picker of your operating system to insert emoji characters. Use the <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Ctrl</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Cmd</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Space</kbd> keyboard shortcut (macOS) or <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Win</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">.</kbd> (Windows) or the relevant emoji key on the touch keyboard of your device to open the picker. You can configure the <a href=../../features/text-transformation.html class="doc b-link">automatic text transformation feature</a> to deliver emojis with shortcodes, too.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-enableContextMenu" class="doc b-link"><code class="doc b-inline-code">enableContextMenu</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not come with a context menu. A configurable contextual inline toolbar is preferred instead to offer contextual actions for features such as <a href=../../features/tables/tables.html#table-contextual-toolbar class="doc b-link">tables</a> or <a href=../../features/images/images-overview.html#image-contextual-toolbar class="doc b-link">images</a>. See also <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-toolbar class="doc b-link"><code class="doc b-inline-code">toolbar</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-enableTabKeyTools" class="doc b-link"><code class="doc b-inline-code">enableTabKeyTools</code></a></td>
+			<td class="doc b-table__cell">No configuration needed. CKEditor&nbsp;5 moves the selection between table cells with <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Tab</kbd> and <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Shift</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Tab</kbd> out of the box, and pressing <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Tab</kbd> in the last cell adds a new row, just like in CKEditor 4. Refer to the <a href=../../features/accessibility.html#keystrokes-that-can-be-used-in-a-table-cell class="doc b-link">Accessibility support</a> guide for the full list of table keystrokes.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><span id="enterMode" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-enterMode" class="doc b-link"><code class="doc b-inline-code">enterMode</code></a></span></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">N/A. CKEditor&nbsp;5 always creates a new paragraph (<code class="doc b-inline-code">&lt;p&gt;</code> element) as specified by <a href="http://ckeditor.github.io/editor-recommendations/usability/enter-key.html" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Enter key</a>.</p>
+				<p class="doc b-paragraph">You can use <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Shift</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Enter</kbd> for creating soft line breaks.</p>
+				<p class="doc b-paragraph">If you used this option to build a single-line field, such as a document title or a label, set <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-modelElement class="doc b-link"><code class="doc b-inline-code">config.root.modelElement</code></a> to <code class="doc b-inline-code">'$inlineRoot'</code>. Such a root accepts inline content only, so pressing <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Enter</kbd> does not create a new block at all. This is not a general replacement for <code class="doc b-inline-code">enterMode</code>, which chose the block element to create rather than preventing blocks. Refer to the <a href=../../getting-started/setup/root-types.html#inline-root class="doc b-link">Root types</a> guide for details.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-entities" class="doc b-link"><code class="doc b-inline-code">entities</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-entities_additional" class="doc b-link"><code class="doc b-inline-code">entities_additional</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-entities_greek" class="doc b-link"><code class="doc b-inline-code">entities_greek</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-entities_latin" class="doc b-link"><code class="doc b-inline-code">entities_latin</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-entities_processNumerical" class="doc b-link"><code class="doc b-inline-code">entities_processNumerical</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+				<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-exportPdf_fileName" class="doc b-link"><code class="doc b-inline-code">exportPdf_fileName</code></a> <br><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-exportPdf_options" class="doc b-link"><code class="doc b-inline-code">exportPdf_options</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-exportPdf_service" class="doc b-link"><code class="doc b-inline-code">exportPdf_service</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-exportPdf_stylesheets" class="doc b-link"><code class="doc b-inline-code">exportPdf_stylesheets</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-exportPdf_tokenUrl" class="doc b-link"><code class="doc b-inline-code">exportPdf_tokenUrl</code></a> <br>
+			</td>
+			<td class="doc b-table__cell">
+				Refer to the <a href=../../features/converters/export-pdf.html class="doc b-link">Export to PDF feature</a> guide to learn more about configuring the HTML to PDF converter in CKEditor&nbsp;5.
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-extraAllowedContent" class="doc b-link"><code class="doc b-inline-code">extraAllowedContent</code></a></td>
+			<td class="doc b-table__cell">See <a href="#allowedContent" class="doc b-link"><code class="doc b-inline-code">config.allowedContent</code></a>. You can also achieve this via the <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support feature</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-extraPlugins" class="doc b-link"><code class="doc b-inline-code">extraPlugins</code></a></td>
+			<td class="doc b-table__cell">Learn how to <a href=../../getting-started/setup/configuration.html class="doc b-link">install plugins in CKEditor&nbsp;5</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fileTools_defaultFileName" class="doc b-link"><code class="doc b-inline-code">fileTools_defaultFileName</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fileTools_requestHeaders" class="doc b-link"><code class="doc b-inline-code">fileTools_requestHeaders</code></a></td>
+			<td class="doc b-table__cell">N/A for the default file name. Request headers are configured per upload adapter in CKEditor&nbsp;5. When using the <a href=../../features/images/image-upload/simple-upload-adapter.html class="doc b-link">Simple upload adapter</a>, set them with the <a href=../../api/module_upload_uploadconfig-SimpleUploadConfig.html#member-headers class="doc b-link"><code class="doc b-inline-code">config.simpleUpload.headers</code></a> option.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserBrowseUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserBrowseUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserFlashBrowseUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserFlashBrowseUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserFlashUploadUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserFlashUploadUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserImageBrowseLinkUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserImageBrowseLinkUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserImageBrowseUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserImageBrowseUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserImageUploadUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserImageUploadUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserUploadMethod" class="doc b-link"><code class="doc b-inline-code">filebrowserUploadMethod</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserUploadUrl" class="doc b-link"><code class="doc b-inline-code">filebrowserUploadUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserWindowFeatures" class="doc b-link"><code class="doc b-inline-code">filebrowserWindowFeatures</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserWindowHeight" class="doc b-link"><code class="doc b-inline-code">filebrowserWindowHeight</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-filebrowserWindowWidth" class="doc b-link"><code class="doc b-inline-code">filebrowserWindowWidth</code></a></td>
+			<td class="doc b-table__cell">There is no equivalent of the file browser plugin in CKEditor&nbsp;5 yet. See also <a href="#uploadUrl" class="doc b-link"><code class="doc b-inline-code">config.uploadUrl</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fillEmptyBlocks" class="doc b-link"><code class="doc b-inline-code">fillEmptyBlocks</code></a></td>
+			<td class="doc b-table__cell">Blocks are always filled in CKEditor&nbsp;5 because this preserves the intention of the content author (who left such empty lines) in the output data.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-find_highlight" class="doc b-link"><code class="doc b-inline-code">find_highlight</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/find-and-replace.html class="doc b-link">Find and replace</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-flashAddEmbedTag" class="doc b-link"><code class="doc b-inline-code">flashAddEmbedTag</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-flashConvertOnEdit" class="doc b-link"><code class="doc b-inline-code">flashConvertOnEdit</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-flashEmbedTagOnly" class="doc b-link"><code class="doc b-inline-code">flashEmbedTagOnly</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-floatSpaceDockedOffsetX" class="doc b-link"><code class="doc b-inline-code">floatSpaceDockedOffsetX</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-floatSpaceDockedOffsetY" class="doc b-link"><code class="doc b-inline-code">floatSpaceDockedOffsetY</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-floatSpacePinnedOffsetX" class="doc b-link"><code class="doc b-inline-code">floatSpacePinnedOffsetX</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-floatSpacePinnedOffsetY" class="doc b-link"><code class="doc b-inline-code">floatSpacePinnedOffsetY</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-floatSpacePreferRight" class="doc b-link"><code class="doc b-inline-code">floatSpacePreferRight</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fontSize_defaultLabel" class="doc b-link"><code class="doc b-inline-code">fontSize_defaultLabel</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fontSize_sizes" class="doc b-link"><code class="doc b-inline-code">fontSize_sizes</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fontSize_style" class="doc b-link"><code class="doc b-inline-code">fontSize_style</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-font_defaultLabel" class="doc b-link"><code class="doc b-inline-code">font_defaultLabel</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-font_names" class="doc b-link"><code class="doc b-inline-code">font_names</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-font_style" class="doc b-link"><code class="doc b-inline-code">font_style</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/font.html class="doc b-link">Font family, size, and color</a> feature guide to learn more about font size, family, and color support in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-forceEnterMode" class="doc b-link"><code class="doc b-inline-code">forceEnterMode</code></a></td>
+			<td class="doc b-table__cell">N/A. See also <a href="#enterMode" class="doc b-link"><code class="doc b-inline-code">config.enterMode</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-forcePasteAsPlainText" class="doc b-link"><code class="doc b-inline-code">forcePasteAsPlainText</code></a></td>
+			<td class="doc b-table__cell">N/A. By default, CKEditor&nbsp;5 removes markup that cannot be edited with the enabled editor plugins. To preserve additional markup, use the <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support</a> feature.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-forceSimpleAmpersand" class="doc b-link"><code class="doc b-inline-code">forceSimpleAmpersand</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_address" class="doc b-link"><code class="doc b-inline-code">format_address</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_div" class="doc b-link"><code class="doc b-inline-code">format_div</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_p" class="doc b-link"><code class="doc b-inline-code">format_p</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_pre" class="doc b-link"><code class="doc b-inline-code">format_pre</code></a></td>
+			<td class="doc b-table__cell">The <a href=../../features/headings.html class="doc b-link">Headings</a> feature defines the available block formats through the <a href=../../api/module_heading_headingconfig-HeadingConfig.html#member-options class="doc b-link"><code class="doc b-inline-code">config.heading.options</code></a> option, which covers paragraphs and headings. Preformatted text comes from the <a href=../../features/code-blocks.html class="doc b-link">Code blocks</a> feature instead. There are no equivalents for the <code class="doc b-inline-code">&lt;address&gt;</code> and <code class="doc b-inline-code">&lt;div&gt;</code> formats, so use <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support</a> to keep them in legacy content.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h1" class="doc b-link"><code class="doc b-inline-code">format_h1</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h2" class="doc b-link"><code class="doc b-inline-code">format_h2</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h3" class="doc b-link"><code class="doc b-inline-code">format_h3</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h4" class="doc b-link"><code class="doc b-inline-code">format_h4</code></a> <br>  <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h5" class="doc b-link"><code class="doc b-inline-code">format_h5</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_h6" class="doc b-link"><code class="doc b-inline-code">format_h6</code></a></td>
+			<td class="doc b-table__cell">All headings are configurable via <a href=../../api/module_heading_headingconfig-HeadingConfig.html#member-options class="doc b-link"><code class="doc b-inline-code">config.heading.options</code></a>. See also the <a href=../../features/headings.html class="doc b-link">Headings</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-format_tags" class="doc b-link"><code class="doc b-inline-code">format_tags</code></a></td>
+			<td class="doc b-table__cell">To enable additional block tags in CKEditor&nbsp;5, you may use the <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support feature</a>. Alternatively, you must provide a dedicated plugin. See also <a href="#allowedContent" class="doc b-link"><code class="doc b-inline-code">config.allowedContent</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-fullPage" class="doc b-link"><code class="doc b-inline-code">fullPage</code></a></td>
+			<td class="doc b-table__cell">Available through the <a href=../../api/module_html-support_fullpage-FullPage.html class="doc b-link"><code class="doc b-inline-code">FullPage</code></a> API.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-grayt_autoStartup" class="doc b-link"><code class="doc b-inline-code">grayt_autoStartup</code></a></td>
+			<td class="doc b-table__cell">An official integration of the spell and grammar checking functionality for CKEditor&nbsp;5 is provided by a partner solution, <a href=../../features/spelling-and-grammar-checking.html class="doc b-link">WProofreader</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-height" class="doc b-link"><code class="doc b-inline-code">height</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>. This means that you can control the height (and similar options) of the editing area with CSS. For example, you can set the height with <code class="doc b-inline-code">.ck-editor__editable_inline { height:400px; }</code>.</p>
+				<p class="doc b-paragraph">To set the height dynamically (from JavaScript), use the view writer:</p>
+				<div class="c-code-block c-code-block--css" id="gen-code-block-f3cag" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="editor.editing.view.change( writer => {
+    writer.setStyle( 'height', '400px', editor.editing.view.document.getRoot() );
+} );">
+				<pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.editing.view.</span><span style="color:#6F42C1">change</span><span style="color:#24292E">( </span><span style="color:#E36209">writer</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	writer.</span><span style="color:#6F42C1">setStyle</span><span style="color:#24292E">( </span><span style="color:#032F62">'height'</span><span style="color:#24292E">, </span><span style="color:#032F62">'400px'</span><span style="color:#24292E">, editor.editing.view.document.</span><span style="color:#6F42C1">getRoot</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre></div>
+				<p class="doc b-paragraph">You can also set the height in the configuration. Pass an element definition to the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-element class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a> option and declare <code class="doc b-inline-code">height</code>, <code class="doc b-inline-code">min-height</code>, or <code class="doc b-inline-code">max-height</code> in its <code class="doc b-inline-code">styles</code> field. Refer to the <a href=../../getting-started/setup/root-types.html#applying-classes-and-styles class="doc b-link">Root types</a> guide for an example.</p>
+				<p class="doc b-paragraph">See also <a href="https://stackoverflow.com/questions/46559354/how-to-set-the-height-of-ckeditor-5-classic-editor" target="_blank" rel="noopener" class="doc b-link">How to set the height of CKEditor&nbsp;5 (Classic editor)</a>.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-htmlEncodeOutput" class="doc b-link"><code class="doc b-inline-code">htmlEncodeOutput</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 outputs HTML markup. See also <a href="https://stackoverflow.com/questions/47555667/ckeditor-5-htmlencodeoutput-doesnt-work" target="_blank" rel="noopener" class="doc b-link">this StackOverflow question</a> and a <a href="https://github.com/ckeditor/ckeditor5/issues/698" target="_blank" rel="noopener" class="doc b-link">dedicated issue</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-ignoreEmptyParagraph" class="doc b-link"><code class="doc b-inline-code">ignoreEmptyParagraph</code></a></td>
+			<td class="doc b-table__cell">This is the default behavior in CKEditor&nbsp;5: <code class="doc b-inline-code">editor.getData()</code> returns an empty string when the content holds nothing but an empty paragraph. To get the markup of the empty paragraph instead, call <code class="doc b-inline-code">editor.getData( { trim: 'none' } )</code>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_alignClasses" class="doc b-link"><code class="doc b-inline-code">image2_alignClasses</code></a></td>
+			<td class="doc b-table__cell">Available via more powerful <a href=../../api/module_image_imageconfig-ImageConfig.html#member-styles class="doc b-link"><code class="doc b-inline-code">config.image.styles</code></a>. This also allows for using custom style definitions, not just left, right, and center alignment. See the <a href=../../features/images/images-styles.html class="doc b-link">Image styles</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_altRequired" class="doc b-link"><code class="doc b-inline-code">image2_altRequired</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_captionedClass" class="doc b-link"><code class="doc b-inline-code">image2_captionedClass</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_defaultLockRatio" class="doc b-link"><code class="doc b-inline-code">image2_defaultLockRatio</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_disableResizer" class="doc b-link"><code class="doc b-inline-code">image2_disableResizer</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_maxSize" class="doc b-link"><code class="doc b-inline-code">image2_maxSize</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image2_prefillDimensions" class="doc b-link"><code class="doc b-inline-code">image2_prefillDimensions</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/images/images-overview.html class="doc b-link">Image</a> feature guide to learn more about image-related features and customization options in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-imageUploadUrl" class="doc b-link"><code class="doc b-inline-code">imageUploadUrl</code></a></td>
+			<td class="doc b-table__cell">See <a href="#uploadUrl" class="doc b-link"><code class="doc b-inline-code">config.uploadUrl</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image_prefillDimensions" class="doc b-link"><code class="doc b-inline-code">image_prefillDimensions</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image_previewText" class="doc b-link"><code class="doc b-inline-code">image_previewText</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-image_removeLinkByEmptyURL" class="doc b-link"><code class="doc b-inline-code">image_removeLinkByEmptyURL</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/images/images-overview.html class="doc b-link">Image</a> feature guide to learn more about image-related features and customization options in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-indentClasses" class="doc b-link"><code class="doc b-inline-code">indentClasses</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-indentOffset" class="doc b-link"><code class="doc b-inline-code">indentOffset</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-indentUnit" class="doc b-link"><code class="doc b-inline-code">indentUnit</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/indent.html#configuring-the-block-indentation-feature class="doc b-link">Configuring the block indentation</a> feature guide to learn how to customize the indentation behavior using offsets, units, or classes.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-jqueryOverrideVal" class="doc b-link"><code class="doc b-inline-code">jqueryOverrideVal</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-justifyClasses" class="doc b-link"><code class="doc b-inline-code">justifyClasses</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/text-alignment.html class="doc b-link">Text alignment</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-keystrokes" class="doc b-link"><code class="doc b-inline-code">keystrokes</code></a></td>
+			<td class="doc b-table__cell">You can register keystroke handlers using <a href=../../api/module_core_editingkeystrokehandler-EditingKeystrokeHandler.html class="doc b-link"><code class="doc b-inline-code">EditingKeystrokeHandler</code></a>. You can find more information and examples in a dedicated <a href=../../framework/architecture/ui-library.html#keystrokes-and-focus-management class="doc b-link">Keystrokes and focus management</a> section.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-language" class="doc b-link"><code class="doc b-inline-code">language</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-language_list" class="doc b-link"><code class="doc b-inline-code">language_list</code></a></td>
+			<td class="doc b-table__cell">The support for many translations is handled by the translations service. See the <a href=../../getting-started/setup/ui-language.html class="doc b-link">UI language</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkDefaultProtocol" class="doc b-link"><code class="doc b-inline-code">linkDefaultProtocol</code></a></td>
+			<td class="doc b-table__cell"><a href=../../api/module_link_linkconfig-LinkConfig.html#member-defaultProtocol class="doc b-link"><code class="doc b-inline-code">config.link.defaultProtocol</code></a></td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkJavaScriptLinksAllowed" class="doc b-link"><code class="doc b-inline-code">linkJavaScriptLinksAllowed</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not filter link addresses in the data, so an <code class="doc b-inline-code">href</code> that you load or type is preserved and returned by <code class="doc b-inline-code">editor.getData()</code>, including a <code class="doc b-inline-code">javascript:</code> one. What the editor does is replace unsafe addresses with <code class="doc b-inline-code">#</code> in the editing view and in the link preview button. The protocols treated as safe are listed in the <a href=../../api/module_link_linkconfig-LinkConfig.html#member-allowedProtocols class="doc b-link"><code class="doc b-inline-code">config.link.allowedProtocols</code></a> option and cover <code class="doc b-inline-code">http</code>, <code class="doc b-inline-code">https</code>, <code class="doc b-inline-code">ftp</code>, <code class="doc b-inline-code">ftps</code>, and <code class="doc b-inline-code">mailto</code> by default. Keep sanitizing link addresses in your own pipeline if the output has to be safe.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkPhoneMsg" class="doc b-link"><code class="doc b-inline-code">linkPhoneMsg</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkPhoneRegExp" class="doc b-link"><code class="doc b-inline-code">linkPhoneRegExp</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not validate phone numbers. Note that <code class="doc b-inline-code">tel</code> is not among the protocols treated as safe by default, so phone links are shown as <code class="doc b-inline-code">#</code> in the editing view unless you add it to the <a href=../../api/module_link_linkconfig-LinkConfig.html#member-allowedProtocols class="doc b-link"><code class="doc b-inline-code">config.link.allowedProtocols</code></a> option. The address itself is kept in the data either way.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkShowAdvancedTab" class="doc b-link"><code class="doc b-inline-code">linkShowAdvancedTab</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/link.html class="doc b-link">Link</a> feature guide to read about setting custom link attributes.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-linkShowTargetTab" class="doc b-link"><code class="doc b-inline-code">linkShowTargetTab</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_link_linkconfig-LinkConfig.html#member-addTargetToExternalLinks class="doc b-link"><code class="doc b-inline-code">config.link.addTargetToExternalLinks</code></a></td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_color" class="doc b-link"><code class="doc b-inline-code">magicline_color</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_everywhere" class="doc b-link"><code class="doc b-inline-code">magicline_everywhere</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_holdDistance" class="doc b-link"><code class="doc b-inline-code">magicline_holdDistance</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_keystrokeNext" class="doc b-link"><code class="doc b-inline-code">magicline_keystrokeNext</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_keystrokePrevious" class="doc b-link"><code class="doc b-inline-code">magicline_keystrokePrevious</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_tabuList" class="doc b-link"><code class="doc b-inline-code">magicline_tabuList</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-magicline_triggerOffset" class="doc b-link"><code class="doc b-inline-code">magicline_triggerOffset</code></a></td>
+            <td class="doc b-table__cell">This functionality is covered by the <a href=../../api/module_widget_widgettypearound_widgettypearound-WidgetTypeAround.html class="doc b-link"><code class="doc b-inline-code">WidgetTypeAround</code></a> plugin. It allows users to type around widgets where normally it is impossible to place the caret due to limitations of web browsers.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-mathJaxClass" class="doc b-link"><code class="doc b-inline-code">mathJaxClass</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-mathJaxLib" class="doc b-link"><code class="doc b-inline-code">mathJaxLib</code></a></td>
+			<td class="doc b-table__cell">N/A. Math equation functionality for CKEditor&nbsp;5 is provided by a partner solution, <a href=../../features/math-equations.html class="doc b-link">MathType</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-maximize_historyIntegration" class="doc b-link"><code class="doc b-inline-code">maximize_historyIntegration</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-mentions" class="doc b-link"><code class="doc b-inline-code">mentions</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/mentions.html class="doc b-link">Mentions</a> feature guide to learn more about smart autocompletion based on user input in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-menu_groups" class="doc b-link"><code class="doc b-inline-code">menu_groups</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-menu_subMenuDelay" class="doc b-link"><code class="doc b-inline-code">menu_subMenuDelay</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 does not come with a context menu. A configurable contextual inline toolbar is preferred instead to offer contextual actions for features such as <a href=../../features/tables/tables.html#table-contextual-toolbar class="doc b-link">tables</a> or <a href=../../features/images/images-overview.html#image-contextual-toolbar class="doc b-link">images</a>. See also <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-toolbar class="doc b-link"><code class="doc b-inline-code">toolbar</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-newpage_html" class="doc b-link"><code class="doc b-inline-code">newpage_html</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-notification_duration" class="doc b-link"><code class="doc b-inline-code">notification_duration</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-observableParent" class="doc b-link"><code class="doc b-inline-code">observableParent</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-on" class="doc b-link"><code class="doc b-inline-code">on</code></a></p></td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">Using the configuration file or setting to define event listeners was a bad practice so support for it was dropped.</p>
+				<p class="doc b-paragraph">When creating an editor, a <code class="doc b-inline-code">Promise</code> is returned. Use <code class="doc b-inline-code">then/catch()</code> to define a callback when the editor is initialized or fails to start. The promise returns the created editor instance, for example, <a href=../../api/module_editor-classic_classiceditor-ClassicEditor.html class="doc b-link"><code class="doc b-inline-code">ClassicEditor</code></a>, on which you can listen to its events.</p>
+				<p class="doc b-paragraph">Note: The editor instance is not the only object on which events are fired. You can also listen to, for example, <a href=../../api/module_engine_model_document-ModelDocument.html class="doc b-link"><code class="doc b-inline-code">Document</code></a> events.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFilter" class="doc b-link"><code class="doc b-inline-code">pasteFilter</code></a></td>
+			<td class="doc b-table__cell">Not needed as CKEditor&nbsp;5 always trims the pasted content to match what the available plugins can handle. If you would like to filter the pasted content even further, <a href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Afeature&template=2-feature-request.md" target="_blank" rel="noopener" class="doc b-link">report a ticket</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWordCleanupFile" class="doc b-link"><code class="doc b-inline-code">pasteFromWordCleanupFile</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWordNumberedHeadingToList" class="doc b-link"><code class="doc b-inline-code">pasteFromWordNumberedHeadingToList</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWordPromptCleanup" class="doc b-link"><code class="doc b-inline-code">pasteFromWordPromptCleanup</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWordRemoveStyles" class="doc b-link"><code class="doc b-inline-code">pasteFromWordRemoveStyles</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWord_heuristicsEdgeList" class="doc b-link"><code class="doc b-inline-code">pasteFromWord_heuristicsEdgeList</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteFromWord_inlineImages" class="doc b-link"><code class="doc b-inline-code">pasteFromWord_inlineImages</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/pasting/paste-from-office.html class="doc b-link">Paste from Office</a> feature guide to learn more about support for pasting from Microsoft Word in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-pasteTools_keepZeroMargins" class="doc b-link"><code class="doc b-inline-code">pasteTools_keepZeroMargins</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/pasting/paste-from-office.html class="doc b-link">Paste from Office</a> and <a href=../../features/pasting/paste-from-google-docs.html class="doc b-link">Paste from Google Docs</a> feature guides to learn more about support for pasting from external applications in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-plugins" class="doc b-link"><code class="doc b-inline-code">plugins</code></a></td>
+			<td class="doc b-table__cell">See the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-plugins class="doc b-link"><code class="doc b-inline-code">plugins</code></a> configuration option. The way how plugins are enabled in CKEditor&nbsp;5 has changed in general. Check the articles about <a href=../../framework/architecture/plugins.html class="doc b-link">plugins</a> for more information.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-protectedSource" class="doc b-link"><code class="doc b-inline-code">protectedSource</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not protect content by matching regular expressions. To keep markup that no feature handles, allow it with the <a href=../../features/html/general-html-support.html class="doc b-link">General HTML Support</a> feature instead. For <code class="doc b-inline-code">&lt;script&gt;</code> tags in legacy content, see the <a href=../../features/html/general-html-support.html#enabling-script-tags-for-legacy-use-cases class="doc b-link">Enabling script tags for legacy use cases</a> section.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-readOnly" class="doc b-link"><code class="doc b-inline-code">readOnly</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_core_editor_editor-Editor.html#member-isReadOnly class="doc b-link"><code class="doc b-inline-code">editor.isReadOnly</code></a> and refer to the <a href=../../features/read-only.html class="doc b-link">Read-only</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-removeButtons" class="doc b-link"><code class="doc b-inline-code">removeButtons</code></a></td>
+			<td class="doc b-table__cell">N/A. You can achieve a similar effect by setting the <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-toolbar class="doc b-link"><code class="doc b-inline-code">toolbar</code></a> option with fewer buttons.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-removeDialogTabs" class="doc b-link"><code class="doc b-inline-code">removeDialogTabs</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-removeFormatAttributes" class="doc b-link"><code class="doc b-inline-code">removeFormatAttributes</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-removeFormatTags" class="doc b-link"><code class="doc b-inline-code">removeFormatTags</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/remove-format.html class="doc b-link">Remove formatting</a> feature guide to learn how to remove any text formatting applied with inline HTML elements and CSS styles in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-removePlugins" class="doc b-link"><code class="doc b-inline-code">removePlugins</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-removePlugins class="doc b-link"><code class="doc b-inline-code">config.removePlugins</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_dir" class="doc b-link"><code class="doc b-inline-code">resize_dir</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_enabled" class="doc b-link"><code class="doc b-inline-code">resize_enabled</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_maxHeight" class="doc b-link"><code class="doc b-inline-code">resize_maxHeight</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_maxWidth" class="doc b-link"><code class="doc b-inline-code">resize_maxWidth</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_minHeight" class="doc b-link"><code class="doc b-inline-code">resize_minHeight</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-resize_minWidth" class="doc b-link"><code class="doc b-inline-code">resize_minWidth</code></a></td>
+			<td class="doc b-table__cell">No longer needed. The editor automatically grows with content. You can also limit its height with <code class="doc b-inline-code">min-height</code> and <code class="doc b-inline-code">max-height</code> or set it with <code class="doc b-inline-code">height</code> if you need. If you want to allow the users to manually resize the editor, you need to implement this behavior by yourself.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_autoStartup" class="doc b-link"><code class="doc b-inline-code">scayt_autoStartup</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_contextCommands" class="doc b-link"><code class="doc b-inline-code">scayt_contextCommands</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_contextMenuItemsOrder" class="doc b-link"><code class="doc b-inline-code">scayt_contextMenuItemsOrder</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_customDictionaryIds" class="doc b-link"><code class="doc b-inline-code">scayt_customDictionaryIds</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_customPunctuation" class="doc b-link"><code class="doc b-inline-code">scayt_customPunctuation</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_customerId" class="doc b-link"><code class="doc b-inline-code">scayt_customerId</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_disableOptionsStorage" class="doc b-link"><code class="doc b-inline-code">scayt_disableOptionsStorage</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_elementsToIgnore" class="doc b-link"><code class="doc b-inline-code">scayt_elementsToIgnore</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_handleCheckDirty" class="doc b-link"><code class="doc b-inline-code">scayt_handleCheckDirty</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_handleUndoRedo" class="doc b-link"><code class="doc b-inline-code">scayt_handleUndoRedo</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_ignoreAllCapsWords" class="doc b-link"><code class="doc b-inline-code">scayt_ignoreAllCapsWords</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_ignoreDomainNames" class="doc b-link"><code class="doc b-inline-code">scayt_ignoreDomainNames</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_ignoreWordsWithMixedCases" class="doc b-link"><code class="doc b-inline-code">scayt_ignoreWordsWithMixedCases</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_ignoreWordsWithNumbers" class="doc b-link"><code class="doc b-inline-code">scayt_ignoreWordsWithNumbers</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_inlineModeImmediateMarkup" class="doc b-link"><code class="doc b-inline-code">scayt_inlineModeImmediateMarkup</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_maxSuggestions" class="doc b-link"><code class="doc b-inline-code">scayt_maxSuggestions</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_minWordLength" class="doc b-link"><code class="doc b-inline-code">scayt_minWordLength</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_moreSuggestions" class="doc b-link"><code class="doc b-inline-code">scayt_moreSuggestions</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_sLang" class="doc b-link"><code class="doc b-inline-code">scayt_sLang</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_serviceHost" class="doc b-link"><code class="doc b-inline-code">scayt_serviceHost</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_servicePath" class="doc b-link"><code class="doc b-inline-code">scayt_servicePath</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_servicePort" class="doc b-link"><code class="doc b-inline-code">scayt_servicePort</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_serviceProtocol" class="doc b-link"><code class="doc b-inline-code">scayt_serviceProtocol</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_srcUrl" class="doc b-link"><code class="doc b-inline-code">scayt_srcUrl</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_uiTabs" class="doc b-link"><code class="doc b-inline-code">scayt_uiTabs</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-scayt_userDictionaryName" class="doc b-link"><code class="doc b-inline-code">scayt_userDictionaryName</code></a></td>
+			<td class="doc b-table__cell">The spell and grammar checking functionality for CKEditor&nbsp;5 is provided by a partner solution, <a href=../../features/spelling-and-grammar-checking.html class="doc b-link">WProofreader</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-sharedSpaces" class="doc b-link"><code class="doc b-inline-code">sharedSpaces</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">N/A.</p>
+				<p class="doc b-paragraph">The <a href=../../api/module_editor-decoupled_decouplededitor-DecoupledEditor.html class="doc b-link">decoupled editor</a> allows configuring where to insert the toolbar and the editable element.</p>
+				<p class="doc b-paragraph">In addition to that, CKEditor&nbsp;5 Framework architecture allows for writing a custom editor that contains many editable elements (document roots). See the <a href=../../examples/builds/multi-root-editor.html class="doc b-link">multi-root editor example</a>.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-shiftEnterMode" class="doc b-link"><code class="doc b-inline-code">shiftEnterMode</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">N/A. CKEditor&nbsp;5 always creates a new paragraph (<code class="doc b-inline-code">&lt;p&gt;</code> element) as specified by <a href="http://ckeditor.github.io/editor-recommendations/usability/enter-key.html" target="_blank" rel="noopener" class="doc b-link">Editor Recommendations - Enter key</a>.</p>
+				<p class="doc b-paragraph">You can use <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Shift</kbd>+<kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Enter</kbd> for creating soft line breaks.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-shiftLineBreaks" class="doc b-link"><code class="doc b-inline-code">shiftLineBreaks</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">N/A. CKEditor&nbsp;5 always moves line breaks (<code class="doc b-inline-code">&lt;br&gt;</code> elements) outside inline elements.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-skin" class="doc b-link"><code class="doc b-inline-code">skin</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">In CKEditor&nbsp;5 you can make lots of changes to the interface by changing the default CKEditor theme. See the <a href=../../framework/deep-dive/ui/theme-customization.html class="doc b-link">Theme customization</a> guide.</p>
+				<p class="doc b-paragraph">For heavy UI modifications, like integrating CKEditor with a custom UI framework, you need to build a custom editor. See the <a href=../../framework/deep-dive/ui/external-ui.html class="doc b-link">Third-party UI</a> guide.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-smiley_columns" class="doc b-link"><code class="doc b-inline-code">smiley_columns</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-smiley_descriptions" class="doc b-link"><code class="doc b-inline-code">smiley_descriptions</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-smiley_images" class="doc b-link"><code class="doc b-inline-code">smiley_images</code></a> <br>  <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-smiley_path" class="doc b-link"><code class="doc b-inline-code">smiley_path</code></a></td>
+			<td class="doc b-table__cell">There is no dedicated smiley plugin in CKEditor&nbsp;5. However, you can paste the <a href="#emoji" class="doc b-link">emoji</a> into the rich-text editor as Unicode content. You can also configure the <a href=../../features/text-transformation.html class="doc b-link">automatic text transformation feature</a> to deliver Unicode emojis with shortcodes. You can use the <a href=../../features/special-characters.html class="doc b-link">special characters</a> feature to input emojis as well.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-sourceAreaTabSize" class="doc b-link"><code class="doc b-inline-code">sourceAreaTabSize</code></a></td>
+			<td class="doc b-table__cell">There is no configuration option, but the <a href=../../features/source-editing/source-editing.html class="doc b-link">Source editing</a> area can be styled with CSS. Set the <code class="doc b-inline-code">tab-size</code> property on the <code class="doc b-inline-code">.ck-source-editing-area</code> selector.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-specialChars" class="doc b-link"><code class="doc b-inline-code">specialChars</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/special-characters.html class="doc b-link">Special characters</a> feature guide to learn more about support for inserting special characters in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-startupFocus" class="doc b-link"><code class="doc b-inline-code">startupFocus</code></a></td>
+			<td class="doc b-table__cell">There is no configuration option. Call the <a href=../../api/module_core_editor_editor-Editor.html#function-focus class="doc b-link"><code class="doc b-inline-code">editor.focus()</code></a> method once the editor is ready, for example in the <code class="doc b-inline-code">then()</code> callback of <a href=../../api/module_core_editor_editor-Editor.html#static-function-create class="doc b-link"><code class="doc b-inline-code">Editor.create()</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-startupMode" class="doc b-link"><code class="doc b-inline-code">startupMode</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 offers the <a href=../../features/source-editing/source-editing.html class="doc b-link">Source editing</a> feature, which lets users switch to the HTML source of the document. There is no option to open the editor in that mode, so to start in source editing, execute the <code class="doc b-inline-code">sourceEditing</code> command after the editor is ready.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-startupOutlineBlocks" class="doc b-link"><code class="doc b-inline-code">startupOutlineBlocks</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 offers the <a href=../../features/show-blocks.html class="doc b-link">Show blocks</a> feature, which outlines block elements in the editing area. It is toggled with the <code class="doc b-inline-code">showBlocks</code> command, so to turn it on when the editor starts, execute that command after the editor is ready.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-startupShowBorders" class="doc b-link"><code class="doc b-inline-code">startupShowBorders</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 renders dashed helper borders for tables and cells whose borders are removed, either with <code class="doc b-inline-code">border: none</code> or with a zero border width. Tables that CKEditor 4 stored with <code class="doc b-inline-code">border="0"</code> are therefore covered as well. The helper borders appear only in the editing view and do not change the output data. The behavior is enabled by default and controlled by the <a href=../../api/module_table_tableconfig-TableConfig.html#member-showHiddenBorders class="doc b-link"><code class="doc b-inline-code">config.table.showHiddenBorders</code></a> option. Refer to the <a href=../../features/tables/tables-styling.html#helper-lines-when-border-style-is-set-to-none class="doc b-link">Table and cell styling</a> feature guide for details.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-stylesSet" class="doc b-link"><code class="doc b-inline-code">stylesSet</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/style.html class="doc b-link">Styles</a> feature guide to learn more about applying styles to the editor content.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-stylesheetParser_skipSelectors" class="doc b-link"><code class="doc b-inline-code">stylesheetParser_skipSelectors</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-stylesheetParser_validSelectors" class="doc b-link"><code class="doc b-inline-code">stylesheetParser_validSelectors</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not build the list of styles by parsing a style sheet. Declare the available styles explicitly instead, as described in the <a href=../../features/style.html class="doc b-link">Styles</a> feature guide.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-tabIndex" class="doc b-link"><code class="doc b-inline-code">tabIndex</code></a></td>
+			<td class="doc b-table__cell">Pass an element definition to the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-element class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a> option and declare <code class="doc b-inline-code">tabindex</code> in its <code class="doc b-inline-code">attributes</code> field.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-tabletools_scopedHeaders" class="doc b-link"><code class="doc b-inline-code">tabletools_scopedHeaders</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 assigns the <code class="doc b-inline-code">scope</code> attribute to header cells automatically based on their position, and users can override it in the cell properties balloon. To disable this behavior, set the <a href=../../api/module_table_tableconfig-TableCellPropertiesConfig.html#member-scopedHeaders class="doc b-link"><code class="doc b-inline-code">config.table.tableCellProperties.scopedHeaders</code></a> option to <code class="doc b-inline-code">false</code>. Refer to the <a href=../../features/tables/tables.html#table-cell-scope class="doc b-link">Tables</a> feature guide for details.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-tabSpaces" class="doc b-link"><code class="doc b-inline-code">tabSpaces</code></a></td>
+			<td class="doc b-table__cell">N/A. CKEditor&nbsp;5 does not insert spaces on <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Tab</kbd>. The key moves the selection or the focus instead, which matches the default CKEditor 4 behavior of <code class="doc b-inline-code">tabSpaces = 0</code>. Refer to the <a href=../../features/accessibility.html#user-interface-and-content-navigation-keystrokes class="doc b-link">Accessibility support</a> guide for the keystrokes involved.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-templates" class="doc b-link"><code class="doc b-inline-code">templates</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-templates_files" class="doc b-link"><code class="doc b-inline-code">templates_files</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-templates_replaceContent" class="doc b-link"><code class="doc b-inline-code">templates_replaceContent</code></a></td>
+			<td class="doc b-table__cell">Refer to the <a href=../../features/template.html class="doc b-link">Templates</a> guide to learn about support for templates in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><span id="title" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-title" class="doc b-link"><code class="doc b-inline-code">title</code></a></span></td>
+			<td class="doc b-table__cell">Use the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-label class="doc b-link"><code class="doc b-inline-code">config.root.label</code></a> option, which sets the <code class="doc b-inline-code">aria-label</code> attribute of the editing area and helps assistive technologies tell apart multiple editor instances on a page. In multi-root editors, set it per root with <code class="doc b-inline-code">config.roots.&lt;rootName&gt;.label</code>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbar" class="doc b-link"><code class="doc b-inline-code">toolbar</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">See <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-toolbar class="doc b-link"><code class="doc b-inline-code">config.toolbar</code></a>. Refer to the <a href=../../getting-started/setup/toolbar.html class="doc b-link">toolbar</a> feature guide to learn more about managing toolbars in CKEditor&nbsp;5.</p>
+				<p class="doc b-paragraph">See also <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-balloonToolbar class="doc b-link"><code class="doc b-inline-code">config.balloonToolbar</code></a> to define the toolbar of a balloon editor and the <a href=../../getting-started/setup/toolbar.html#block-toolbar class="doc b-link">block toolbar</a> feature.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><span id="toolbarCanCollapse" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbarCanCollapse" class="doc b-link"><code class="doc b-inline-code">toolbarCanCollapse</code></a></span></td>
+			<td class="doc b-table__cell">N/A. The user cannot collapse the toolbar manually. For distraction-free editing with the toolbar appearing when you need it, use <a href=../../examples/builds/inline-editor.html class="doc b-link">inline</a>, <a href=../../examples/builds/balloon-editor.html class="doc b-link">balloon</a>, or <a href=../../examples/builds/balloon-block-editor.html class="doc b-link">balloon block</a> editor.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbarGroupCycling" class="doc b-link"><code class="doc b-inline-code">toolbarGroupCycling</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbarGroups" class="doc b-link"><code class="doc b-inline-code">toolbarGroups</code></a></td>
+			<td class="doc b-table__cell">N/A. <a href=../../api/module_core_editor_editorconfig-EditorConfig.html#member-toolbar class="doc b-link">The toolbar buttons can be grouped</a> by using <code class="doc b-inline-code">'|'</code> as a separator or divided into lines by using <code class="doc b-inline-code">'-'</code>. Refer to the <a href=../../getting-started/setup/toolbar.html class="doc b-link">toolbar</a> guide to learn more about managing toolbar items behavior in CKEditor&nbsp;5.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbarLocation" class="doc b-link"><code class="doc b-inline-code">toolbarLocation</code></a></td>
+			<td class="doc b-table__cell">N/A. You can achieve this by using the <a href=../../api/module_editor-decoupled_decouplededitor-DecoupledEditor.html class="doc b-link">decoupled editor</a> or writing an editor with a customized UI view, like in this <a href=../../examples/framework/bottom-toolbar-editor.html class="doc b-link">editor with bottom toolbar</a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-toolbarStartupExpanded" class="doc b-link"><code class="doc b-inline-code">toolbarStartupExpanded</code></a></td>
+			<td class="doc b-table__cell">N/A. The toolbar cannot be collapsed in CKEditor&nbsp;5, so it has no collapsed startup state either. See <a href="#toolbarCanCollapse" class="doc b-link"><code class="doc b-inline-code">config.toolbarCanCollapse</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-uiColor" class="doc b-link"><code class="doc b-inline-code">uiColor</code></a></td>
+			<td class="doc b-table__cell">CKEditor&nbsp;5 comes with an idea of much more powerful themes, where you can style almost every aspect of the UI. See the <a href=../../framework/deep-dive/ui/theme-customization.html class="doc b-link">Theme customization</a> guide and <a href=../../examples/framework/theme-customization.html class="doc b-link">Theme customization example</a>. Thanks to <a href=../../framework/deep-dive/ui/theme-customization.html#working-with-the-token-layers class="doc b-link">CSS variables</a> rebuilding the editor is not needed to change its styles.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-undoStackSize" class="doc b-link"><code class="doc b-inline-code">undoStackSize</code></a></td>
+			<td class="doc b-table__cell">See <a href=../../api/module_typing_typingconfig-TypingConfig.html#member-undoStep class="doc b-link"><code class="doc b-inline-code">config.typing.undoStep</code></a>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><span id="uploadUrl" class="doc b-text"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-uploadUrl" class="doc b-link"><code class="doc b-inline-code">uploadUrl</code></a></span></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph">There are several image upload strategies supported by CKEditor&nbsp;5. Check out the <a href=../../features/images/image-upload/image-upload.html class="doc b-link">Image upload</a> guide to learn more.</p>
+			</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-useComputedState" class="doc b-link"><code class="doc b-inline-code">useComputedState</code></a></td>
+			<td class="doc b-table__cell">N/A</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-widget_keystrokeInsertLineAfter" class="doc b-link"><code class="doc b-inline-code">widget_keystrokeInsertLineAfter</code></a> <br> <a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-widget_keystrokeInsertLineBefore" class="doc b-link"><code class="doc b-inline-code">widget_keystrokeInsertLineBefore</code></a></td>
+			<td class="doc b-table__cell">In CKEditor&nbsp;5 you can insert a new paragraph directly after a widget with <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Enter</kbd> and directly before a widget &ndash; with <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Shift</kbd> + <kbd class="doc c-keyboard-shortcut c-keyboard-shortcut--raised">Enter</kbd>.</td>
+		</tr>
+		<tr class="doc b-table__row">
+			<td class="doc b-table__cell">
+			<p class="doc b-paragraph"><a href="/docs/ckeditor4/latest/api/CKEDITOR_config.html#cfg-width" class="doc b-link"><code class="doc b-inline-code">width</code></a></p>
+			</td>
+			<td class="doc b-table__cell">
+				<p class="doc b-paragraph"><a href=../../examples/builds/classic-editor.html class="doc b-link">Classic editor</a> in CKEditor&nbsp;5 no longer encapsulates the editing area in an <code class="doc b-inline-code">&lt;iframe&gt;</code>. This means that you can control the width (and similar options) of the editing area with CSS. For instance, to set the width of any of the editor types, use <code class="doc b-inline-code">.ck-editor__editable_inline { width:400px; }</code>.</p>
+				<p class="doc b-paragraph">To set the width dynamically (from JavaScript), use the view writer:</p>
+				<div class="c-code-block c-code-block--css" id="gen-code-block-f3caf" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="editor.editing.view.change( writer => {
+    writer.setStyle( 'width', '400px', editor.editing.view.document.getRoot() );
+} );">
+				<pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.editing.view.</span><span style="color:#6F42C1">change</span><span style="color:#24292E">( </span><span style="color:#E36209">writer</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	writer.</span><span style="color:#6F42C1">setStyle</span><span style="color:#24292E">( </span><span style="color:#032F62">'width'</span><span style="color:#24292E">, </span><span style="color:#032F62">'400px'</span><span style="color:#24292E">, editor.editing.view.document.</span><span style="color:#6F42C1">getRoot</span><span style="color:#24292E">() );</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre></div>
+				<p class="doc b-paragraph">You can also set the width in the configuration. Pass an element definition to the <a href=../../api/module_core_editor_editorconfig-RootConfig.html#member-element class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a> option and declare <code class="doc b-inline-code">width</code> in its <code class="doc b-inline-code">styles</code> field.</p>
+				<p class="doc b-paragraph">See also <a href="https://stackoverflow.com/questions/46559354/how-to-set-the-height-of-ckeditor-5-classic-editor" target="_blank" rel="noopener" class="doc b-link">How to set the height of CKEditor&nbsp;5 (Classic editor)</a>.</p>
+			</td>
+		</tr>
+	</tbody>
+</table></figure>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22updating%2Fckeditor4%2Fckeditor4-configuration-compatibility.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div><aside class="c-toc js-toc" id="page-toc"><button class="a11y-focusable c-toc__hide-button js-toc-hide-btn" type="button" aria-label="Hide the table of contents.">Hide</button></aside></div></body></html>

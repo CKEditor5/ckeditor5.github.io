@@ -1,0 +1,1 @@
+import{LabeledFieldView as a,createLabeledInputNumber as i,createLabeledInputText as r,Locale as s}from"ckeditor5";var n=new s,e=new a(n,r);e.set({label:"Text input",value:"Value of the input"});e.render();var t=new a(n,i);t.set({label:"Number input",value:"Value of the input"});t.render();var d=[e,t];document.querySelector(".ui-input").append(...d.map(o=>o.element));

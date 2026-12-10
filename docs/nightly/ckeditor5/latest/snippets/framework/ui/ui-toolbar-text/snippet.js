@@ -1,0 +1,1 @@
+import{ToolbarView as a,View as o,Locale as n}from"ckeditor5";var i=new n,e=new o;e.element=document.createElement("span");e.element.innerHTML="Toolbar text";var t=new a(i);t.items.add(e);t.render();document.querySelector(".ui-toolbar-text").append(t.element);

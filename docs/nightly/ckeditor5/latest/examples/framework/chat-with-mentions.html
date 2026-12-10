@@ -1,0 +1,1120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chat with mentions | CKEditor 5 Documentation</title><meta name="description" content="Build a chat interface with user tagging in CKEditor 5 to create interactive messaging experiences using the &quot;mentions&quot; feature."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Chat with mentions | CKEditor 5 Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/examples/framework/chat-with-mentions.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Chat with mentions | CKEditor 5 Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/examples/framework/chat-with-mentions.html"><script type="importmap">{"imports":{"ckeditor5":"../../assets/ckeditor5/ckeditor5.js","ckeditor5/":"../../assets/ckeditor5/","ckeditor5-premium-features":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","ckeditor5-premium-features/":"../../assets/ckeditor5-premium-features/","ckbox":"../../assets/ckbox/ckbox.js","@ckbox/uploader":"../../assets/ckbox/ckboxWidget.js","@ckeditor/ckeditor5-adapter-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ai":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-ai/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js"}}</script><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><link rel="preload" href="../../assets/ckeditor5/ckeditor5.css" as="style">
+<link rel="preload" href="../../assets/ckbox/ckbox.css" as="style">
+<link rel="preload" href="../../assets/global.css" as="style">
+<link rel="modulepreload" href="../../assets/ckeditor5/ckeditor5.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckbox.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckboxWidget.js">
+<link rel="modulepreload" href="../../assets/ckbox/chunk-BYAQ5SV6.js">
+<link rel="preload" href="../../assets/global.js" as="script">
+<script src="../../assets/snippet-config.js"></script>
+<script src="../../assets/global.js"></script>
+<script type="module">import * as CKBox from 'ckbox';import * as CKBoxUploader from '@ckbox/uploader'; window.CKBox = Object.assign( {}, CKBox, CKBoxUploader );</script>
+<style>@import '../../assets/ckeditor5/ckeditor5.css' layer(editor);
+@import '../../assets/ckbox/ckbox.css' layer(editor);
+@import '../../assets/global.css' layer(editor);</style>
+<script type="module" src="../../snippets/examples/chat-with-mentions/snippet.js"></script><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/examples/framework/chat-with-mentions.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;examples&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;examples&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../getting-started/index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../framework/index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="examples-categories" data-active-group-id="examples" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Editor types"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Editor types</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-builds" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../builds/classic-editor.html" title="Classic editor"><span class="c-nav-tree__guide-title">Classic editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds/inline-editor.html" title="Inline editor"><span class="c-nav-tree__guide-title">Inline editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds/balloon-editor.html" title="Balloon editor"><span class="c-nav-tree__guide-title">Balloon editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds/balloon-block-editor.html" title="Balloon block editor"><span class="c-nav-tree__guide-title">Balloon block editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds/document-editor.html" title="Document editor"><span class="c-nav-tree__guide-title">Document editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds/multi-root-editor.html" title="Multi-root editor"><span class="c-nav-tree__guide-title">Multi-root editor</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--premium" role="status" aria-label="Premium feature"><i class="c-icon c-icon--premium badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Premium feature</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Presets"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Presets</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-builds-custom" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../builds-custom/full-featured-editor.html" title="Feature-rich editor"><span class="c-nav-tree__guide-title">Feature-rich editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds-custom/collaborative-document-editor.html" title="Collaborative document editor"><span class="c-nav-tree__guide-title">Collaborative document editor</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Advanced configurations"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Advanced configurations</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-framework" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="bottom-toolbar-editor.html" title="Bottom toolbar with button grouping"><span class="c-nav-tree__guide-title">Bottom toolbar with button grouping</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Chat with mentions"><span class="c-nav-tree__guide-title">Chat with mentions</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="theme-customization.html" title="Theme customization"><span class="c-nav-tree__guide-title">Theme customization</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="custom-ui.html" title="Custom UI (with Bootstrap)"><span class="c-nav-tree__guide-title">Custom UI (with Bootstrap)</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main l-layout__main--no-toc"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Examples</a></li><li class="c-breadcrumbs__list-item">Advanced configurations</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Chat with mentions</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://ckeditor.com/docs/ckeditor5/latest/examples/index.html"},{"@type":"ListItem","position":3,"name":"Chat with mentions","item":"https://ckeditor.com/docs/ckeditor5/latest/examples/framework/chat-with-mentions.html"}]}</script><main class="c-main main__content--no-toc"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Chat with mentions</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/packages/ckeditor5-mention/docs/examples/chat-with-mentions.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">The <a href=../../features/mentions.html class="doc b-link">mention</a> feature allows developing rich–text applications (like chats) with autocomplete suggestions displayed in a dedicated panel as the user types a pre-configured marker. For instance, in the editor below, type <strong class="doc b-bold">“@”</strong> to mention users and <strong class="doc b-bold">“#”</strong> to select from the list of available tags.</p>
+<div class="doc live-snippet live-snippet--normal"><div class="chat">
+	<ul class="chat__posts">
+		<li>
+			<img src="../../assets/img/m_1.jpg" alt="avatar" class="photo">
+			<div class="chat__posts__post__message">
+				<strong>Charles Flores</strong>
+				<a class="chat__posts__post__mailto-user" href="mailto:cflores@example.com">@cflores</a>
+				<span class="chat__posts__post__time">2 hours ago</span>
+				<p class="chat__posts__post__content">
+					Thanks for another <a class="mention" data-mention="#yummy" href="https://example.com/social/yummy">#yummy</a> recipe,
+					<a class="mention" data-mention="@dwilliams" href="mailto:dwilliams@example.com">@dwilliams</a>!
+					Makes me <a class="mention" data-mention="#hungry" href="https://example.com/social/hungry">#hungry</a>
+					just looking at the photos 😋. Definitely adding it to my TODO list for our next
+					<a class="mention" data-mention="#mediterranean" href="https://example.com/social/mediterranean">#mediterranean</a> potluck.
+				</p>
+			</div>
+		</li>
+		<li>
+			<img src="../../assets/img/w_1.jpg" alt="avatar" class="photo">
+			<div class="chat__posts__post__message">
+				<strong>Mildred Wilson</strong>
+				<a class="chat__posts__post__mailto-user" href="mailto:mwilson@example.com">@mwilson</a>
+				<span class="chat__posts__post__time">4 hours ago</span>
+				<p class="chat__posts__post__content">
+					Really appreciate the <a class="mention" data-mention="#vegetarian" href="https://example.com/social/vegetarian">#vegetarian</a>
+					and <a class="mention" data-mention="#vegan" href="https://example.com/social/vegan">#vegan</a> variations of your recipes.
+					So thoughtful of you! 🌱
+				</p>
+			</div>
+		</li>
+	</ul>
+	<div class="chat__editor">
+		<p>
+			I agree with <a href="mailto:mwilson@example.com" class="mention" data-mention="@mwilson">@mwilson</a> 👍.
+			It’s so nice of you to always be providing a few options to try! I love
+			<a href="https://example.com/social/greek" class="mention" data-mention="#greek">#greek</a> cuisine with a modern twist,
+			this one will be perfect to try.
+		</p>
+	</div>
+
+	<button class="chat-send c-button c-button--primary c-button--base" type="button">Send</button>
+</div>
+
+<style>
+	/* ---- General layout ---------------------------------------------------------------------- */
+
+	.chat {
+		margin-bottom: 1em
+	}
+
+	/* ---- Chat posts -------------------------------------------------------------------------- */
+
+	.chat ul.chat__posts {
+		border: 1px solid var(--ck-color-border-container);
+		border-top-left-radius: var(--ck-border-radius-surface);
+		border-top-right-radius: var(--ck-border-radius-surface);
+		border-bottom: none;
+		margin: 1em 0 0;
+		padding: 1em;
+		list-style-position: inside;
+	}
+
+	.chat ul.chat__posts li {
+		display: flex;
+	}
+
+	.chat ul.chat__posts li.new-post {
+		/* Highlight a new post in the chat. */
+		animation: highlight 600ms ease-out;
+	}
+
+	.chat ul.chat__posts li + li {
+		margin-top: 1em;
+	}
+
+	.chat .chat__posts li .photo {
+		border-radius: 100%;
+		height: 40px;
+		margin-right: 1.5em;
+	}
+
+	.chat .chat__posts li .time {
+		color: hsl(0, 0%, 72%);
+		font-size: .9em;
+	}
+
+	.chat .chat__posts .chat__posts__post__message > strong::after,
+	.chat__posts__post__mailto-user::after {
+		content: "•";
+		padding-left: 5px;
+		padding-right: 5px;
+		color: hsl(0, 0%, 72%);
+	}
+
+	@keyframes highlight {
+		0% {
+			background-color: yellow;
+		}
+
+		100% {
+			background-color: white;
+		}
+	}
+
+	/* ---- Chat editor ------------------------------------------------------------------------- */
+
+	.chat .chat__editor {
+		/* Anti–FOUC (flash of unstyled content). */
+		padding: 1em;
+		border: 1px solid var(--ck-color-border-container);
+	}
+
+	.chat .chat__editor + .ck.ck-editor {
+		margin-top: 0;
+
+		/* The editor sits under the chat posts list, which carries the rounded top corners. */
+		--ck-editor-sticky-panel-border-radius: 0;
+	}
+
+	.chat .chat__editor + .ck.ck-editor .ck-content.highlighted {
+		animation: highlight 600ms ease-out;
+	}
+
+	/* ---- In–editor mention list --------------------------------------------------------------- */
+
+	/*
+	 * A custom `itemRenderer` returns a plain element, so it does not pick up the list item button
+	 * styles of the editor UI. Reproduce them from the theme tokens, so the list follows the theme
+	 * and the focus ring follows the rounded corners.
+	 */
+	.ck-mentions .mention__item {
+		display: flex;
+		align-items: center;
+		gap: var(--ck-spacing-gap-compact);
+		padding: var(--ck-list-item-button-padding);
+		border: var(--ck-button-border);
+		border-radius: var(--ck-list-item-button-border-radius);
+		color: var(--ck-color-text);
+	}
+
+	.ck-mentions .mention__item:hover,
+	.ck-mentions .mention__item.ck-on {
+		background: var(--ck-list-button-hover-background-color);
+	}
+
+	.ck-mentions .ck-mentions__item_focused .mention__item {
+		border-color: var(--ck-button-focus-border-color);
+		box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
+	}
+
+	.ck-mentions .mention__item img {
+		border-radius: 100%;
+		height: 30px;
+	}
+
+	.ck-mentions .mention__item .mention__item__full-name {
+		color: var(--ck-color-text-secondary);
+	}
+
+	/* ---- Chat editor content styles ----------------------------------------------------------- */
+
+	.chat .ck-content .mention {
+		background: unset;
+	}
+
+	.chat .ck.ck-content a,
+	.chat .chat__posts a {
+		color: hsl(231, 89%, 53%);
+	}
+</style>
+</div>
+<script>
+(function() {
+  const snippet = document.currentScript.previousElementSibling;
+  snippet.dispatchEvent( new CustomEvent( "ck:snippet-transform", { bubbles: true, detail: { snippet } } ) );
+})();
+</script>
+<p class="doc b-paragraph">Learn how to <a href=../../features/mentions.html#configuration class="doc b-link">configure mention feeds</a> in the dedicated guide and check out the full source code of this example below if you want to implement your own chat using CKEditor 5 WYSIWYG editor.</p>
+<div class="doc b-heading"><h2 id="editor-example-configuration" class="doc b-h2">Editor example configuration</h2><a class="b-link c-heading-link js-heading-link doc" href="#editor-example-configuration" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">The following code will let you run the editor inside a chat application like in the example above.</p>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">View editor configuration script</summary>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import {
+    ClassicEditor,
+    Bold,
+    Italic,
+    Strikethrough,
+    Underline,
+    Essentials,
+    Link,
+    Mention,
+    Paragraph
+} from 'ckeditor5';
+
+ClassicEditor
+    .create( {
+        attachTo: document.querySelector( '.chat__editor' ),
+        licenseKey: 'GPL', // Or '<YOUR_LICENSE_KEY>'.
+        extraPlugins: [ Essentials, Paragraph, Mention, MentionLinks, Bold, Italic, Underline, Strikethrough, Link ],
+        toolbar: {
+            items: [
+                'undo', 'redo',
+                '|',
+                'heading',
+                '|',
+                'bold', 'italic', 'underline', 'strikethrough',
+                '|',
+                'link', 'uploadImage', 'insertTable', 'mediaEmbed',
+                '|',
+                'bulletedList', 'numberedList', 'outdent', 'indent'
+            ]
+        },
+        mention: {
+            feeds: [
+                {
+                    marker: '@',
+                    feed: [
+                        { id: '@cflores', avatar: 'm_1', name: 'Charles Flores' },
+                        { id: '@gjackson', avatar: 'm_2', name: 'Gerald Jackson' },
+                        { id: '@wreed', avatar: 'm_3', name: 'Wayne Reed' },
+                        { id: '@lgarcia', avatar: 'm_4', name: 'Louis Garcia' },
+                        { id: '@rwilson', avatar: 'm_5', name: 'Roy Wilson' },
+                        { id: '@mnelson', avatar: 'm_6', name: 'Matthew Nelson' },
+                        { id: '@rwilliams', avatar: 'm_7', name: 'Randy Williams' },
+                        { id: '@ajohnson', avatar: 'm_8', name: 'Albert Johnson' },
+                        { id: '@sroberts', avatar: 'm_9', name: 'Steve Roberts' },
+                        { id: '@kevans', avatar: 'm_10', name: 'Kevin Evans' },
+                        { id: '@mwilson', avatar: 'w_1', name: 'Mildred Wilson' },
+                        { id: '@mnelson', avatar: 'w_2', name: 'Melissa Nelson' },
+                        { id: '@kallen', avatar: 'w_3', name: 'Kathleen Allen' },
+                        { id: '@myoung', avatar: 'w_4', name: 'Mary Young' },
+                        { id: '@arogers', avatar: 'w_5', name: 'Ashley Rogers' },
+                        { id: '@dgriffin', avatar: 'w_6', name: 'Debra Griffin' },
+                        { id: '@dwilliams', avatar: 'w_7', name: 'Denise Williams' },
+                        { id: '@ajames', avatar: 'w_8', name: 'Amy James' },
+                        { id: '@randerson', avatar: 'w_9', name: 'Ruby Anderson' },
+                        { id: '@wlee', avatar: 'w_10', name: 'Wanda Lee' }
+                    ],
+                    itemRenderer: customItemRenderer
+                },
+                {
+                    marker: '#',
+                    feed: [
+                        '#american', '#asian', '#baking', '#breakfast', '#cake', '#caribbean',
+                        '#chinese', '#chocolate', '#cooking', '#dairy', '#delicious', '#delish',
+                        '#dessert', '#desserts', '#dinner', '#eat', '#eating', '#eggs', '#fish',
+                        '#food', '#foodgasm', '#foodie', '#foodporn', '#foods', '#french', '#fresh',
+                        '#fusion', '#glutenfree', '#greek', '#grilling', '#halal', '#homemade',
+                        '#hot', '#hungry', '#icecream', '#indian', '#italian', '#japanese', '#keto',
+                        '#korean', '#lactosefree', '#lunch', '#meat', '#mediterranean', '#mexican',
+                        '#moroccan', '#nom', '#nomnom', '#paleo', '#poultry', '#snack', '#spanish',
+                        '#sugarfree', '#sweet', '#sweettooth', '#tasty', '#thai', '#vegan',
+                        '#vegetarian', '#vietnamese', '#yum', '#yummy'
+                    ]
+                }
+            ]
+        }
+    } )
+    .then( editor => {
+        const editingView = editor.editing.view;
+        const rootElement = editingView.document.getRoot();
+
+        window.editor = editor;
+
+        // Clone the first message in the chat when &quot;Send&quot; is clicked, fill it with new data
+        // and append to the chat list.
+        document.querySelector( '.chat-send' ).addEventListener( 'click', () => {
+            const message = editor.getData();
+
+            if ( !message ) {
+                editingView.change( writer => {
+                    writer.addClass( 'highlighted', rootElement );
+                    editingView.focus();
+                } );
+
+                setTimeout( () => {
+                    editingView.change( writer => {
+                        writer.removeClass( 'highlighted', rootElement );
+                    } );
+                }, 650 );
+
+                return;
+            }
+
+            const clone = document.querySelector( '.chat__posts li' ).cloneNode( true );
+
+            clone.classList.add( 'new-post' );
+            clone.querySelector( 'img' ).src = 'https://ckeditor.com/docs/ckeditor5/latest/assets/img/m_0.jpg';
+            clone.querySelector( 'strong' ).textContent = 'CKEditor User';
+
+            const mailtoUser = clone.querySelector( '.chat__posts__post__mailto-user' );
+
+            mailtoUser.textContent = '@ckeditor';
+            mailtoUser.href = 'mailto:info@cksource.com';
+
+            clone.querySelector( '.chat__posts__post__time' ).textContent = 'just now';
+            clone.querySelector( '.chat__posts__post__content' ).innerHTML = message;
+
+            document.querySelector( '.chat__posts' ).appendChild( clone );
+
+            editor.setData( '' );
+            editingView.focus();
+        } );
+    } )
+    .catch( err => {
+        console.error( err.stack );
+    } );
+
+/*
+ * This plugin customizes the way mentions are handled in the editor model and data.
+ * Instead of a classic <span class=&quot;mention&quot;></span>,
+ */
+function MentionLinks( editor ) {
+    // The upcast converter will convert a view
+    //
+    //		<a href=&quot;...&quot; class=&quot;mention&quot; data-mention=&quot;...&quot;>...</a>
+    //
+    // element to the model &quot;mention&quot; text attribute.
+    editor.conversion.for( 'upcast' ).elementToAttribute( {
+        view: {
+            name: 'a',
+            key: 'data-mention',
+            classes: 'mention',
+            attributes: {
+                href: true
+            }
+        },
+        model: {
+            key: 'mention',
+            value: viewItem => editor.plugins.get( 'Mention' ).toMentionAttribute( viewItem )
+        },
+        converterPriority: 'high'
+    } );
+
+    // Downcast the model &quot;mention&quot; text attribute to a view
+    //
+    //		<a href=&quot;...&quot; class=&quot;mention&quot; data-mention=&quot;...&quot;>...</a>
+    //
+    // element.
+    editor.conversion.for( 'downcast' ).attributeToElement( {
+        model: 'mention',
+        view: ( modelAttributeValue, { writer, options } ) => {
+            // Do not convert empty attributes (lack of value means no mention).
+            if ( !modelAttributeValue ) {
+                return;
+            }
+
+            let href;
+
+            // User mentions are downcasted as mailto: links. Tags become normal URLs.
+            if ( modelAttributeValue.id[ 0 ] === '@' ) {
+                href = `mailto:${ modelAttributeValue.id.slice( 1 ) }@example.com`;
+            } else {
+                href = `https://example.com/social/${ modelAttributeValue.id.slice( 1 ) }`;
+            }
+
+            return writer.createAttributeElement( 'a', {
+                class: 'mention',
+                'data-mention': modelAttributeValue.id,
+                href,
+                // Omit `data-mention-uid` in clipboard (copy/cut) to prevent UIDs duplication.
+                ...( !options.isClipboardPipeline &amp;&amp; { 'data-mention-uid': modelAttributeValue.uid } )
+            }, {
+                // Make mention attribute to be wrapped by other attribute elements.
+                priority: 20,
+                // Prevent merging mentions together in clipboard (when `data-mention-uid` is not available).
+                id: modelAttributeValue.uid
+            } );
+        },
+        converterPriority: 'high'
+    } );
+}
+
+/*
+ * Customizes the way the list of user suggestions is displayed.
+ * Each user has an @id, a name and an avatar.
+ */
+function customItemRenderer( item ) {
+    const itemElement = document.createElement( 'span' );
+    const avatar = document.createElement( 'img' );
+    const userNameElement = document.createElement( 'span' );
+    const fullNameElement = document.createElement( 'span' );
+
+    itemElement.classList.add( 'mention__item' );
+
+    avatar.src = `https://ckeditor.com/docs/ckeditor5/latest/assets/img/${ item.avatar }.jpg`;
+
+    userNameElement.classList.add( 'mention__item__user-name' );
+    userNameElement.textContent = item.id;
+
+    fullNameElement.classList.add( 'mention__item__full-name' );
+    fullNameElement.textContent = item.name;
+
+    itemElement.appendChild( avatar );
+    itemElement.appendChild( userNameElement );
+    itemElement.appendChild( fullNameElement );
+
+    return itemElement;
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	ClassicEditor,</span></span>
+<span class="line"><span style="color:#24292E">	Bold,</span></span>
+<span class="line"><span style="color:#24292E">	Italic,</span></span>
+<span class="line"><span style="color:#24292E">	Strikethrough,</span></span>
+<span class="line"><span style="color:#24292E">	Underline,</span></span>
+<span class="line"><span style="color:#24292E">	Essentials,</span></span>
+<span class="line"><span style="color:#24292E">	Link,</span></span>
+<span class="line"><span style="color:#24292E">	Mention,</span></span>
+<span class="line"><span style="color:#24292E">	Paragraph</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">		licenseKey: </span><span style="color:#032F62">'GPL'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Or '&#x3C;YOUR_LICENSE_KEY>'.</span></span>
+<span class="line"><span style="color:#24292E">		extraPlugins: [ Essentials, Paragraph, Mention, MentionLinks, Bold, Italic, Underline, Strikethrough, Link ],</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: {</span></span>
+<span class="line"><span style="color:#24292E">			items: [</span></span>
+<span class="line"><span style="color:#032F62">				'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'heading'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E">, </span><span style="color:#032F62">'underline'</span><span style="color:#24292E">, </span><span style="color:#032F62">'strikethrough'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'link'</span><span style="color:#24292E">, </span><span style="color:#032F62">'uploadImage'</span><span style="color:#24292E">, </span><span style="color:#032F62">'insertTable'</span><span style="color:#24292E">, </span><span style="color:#032F62">'mediaEmbed'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'bulletedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'numberedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'outdent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'indent'</span></span>
+<span class="line"><span style="color:#24292E">			]</span></span>
+<span class="line"><span style="color:#24292E">		},</span></span>
+<span class="line"><span style="color:#24292E">		mention: {</span></span>
+<span class="line"><span style="color:#24292E">			feeds: [</span></span>
+<span class="line"><span style="color:#24292E">				{</span></span>
+<span class="line"><span style="color:#24292E">					marker: </span><span style="color:#032F62">'@'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					feed: [</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@cflores'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_1'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Charles Flores'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@gjackson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_2'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Gerald Jackson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@wreed'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_3'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Wayne Reed'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@lgarcia'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_4'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Louis Garcia'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@rwilson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_5'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Roy Wilson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@mnelson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_6'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Matthew Nelson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@rwilliams'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_7'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Randy Williams'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@ajohnson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_8'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Albert Johnson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@sroberts'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_9'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Steve Roberts'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@kevans'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'m_10'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Kevin Evans'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@mwilson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_1'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Mildred Wilson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@mnelson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_2'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Melissa Nelson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@kallen'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_3'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Kathleen Allen'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@myoung'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_4'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Mary Young'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@arogers'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_5'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Ashley Rogers'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@dgriffin'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_6'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Debra Griffin'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@dwilliams'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_7'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Denise Williams'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@ajames'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_8'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Amy James'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@randerson'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_9'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Ruby Anderson'</span><span style="color:#24292E"> },</span></span>
+<span class="line"><span style="color:#24292E">						{ id: </span><span style="color:#032F62">'@wlee'</span><span style="color:#24292E">, avatar: </span><span style="color:#032F62">'w_10'</span><span style="color:#24292E">, name: </span><span style="color:#032F62">'Wanda Lee'</span><span style="color:#24292E"> }</span></span>
+<span class="line"><span style="color:#24292E">					],</span></span>
+<span class="line"><span style="color:#24292E">					itemRenderer: customItemRenderer</span></span>
+<span class="line"><span style="color:#24292E">				},</span></span>
+<span class="line"><span style="color:#24292E">				{</span></span>
+<span class="line"><span style="color:#24292E">					marker: </span><span style="color:#032F62">'#'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					feed: [</span></span>
+<span class="line"><span style="color:#032F62">						'#american'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#asian'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#baking'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#breakfast'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#cake'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#caribbean'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#chinese'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#chocolate'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#cooking'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#dairy'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#delicious'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#delish'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#dessert'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#desserts'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#dinner'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#eat'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#eating'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#eggs'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#fish'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#food'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#foodgasm'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#foodie'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#foodporn'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#foods'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#french'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#fresh'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#fusion'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#glutenfree'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#greek'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#grilling'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#halal'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#homemade'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#hot'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#hungry'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#icecream'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#indian'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#italian'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#japanese'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#keto'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#korean'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#lactosefree'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#lunch'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#meat'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#mediterranean'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#mexican'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#moroccan'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#nom'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#nomnom'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#paleo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#poultry'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#snack'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#spanish'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#sugarfree'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#sweet'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#sweettooth'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#tasty'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#thai'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#vegan'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">						'#vegetarian'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#vietnamese'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#yum'</span><span style="color:#24292E">, </span><span style="color:#032F62">'#yummy'</span></span>
+<span class="line"><span style="color:#24292E">					]</span></span>
+<span class="line"><span style="color:#24292E">				}</span></span>
+<span class="line"><span style="color:#24292E">			]</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> editingView</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.editing.view;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> rootElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editingView.document.</span><span style="color:#6F42C1">getRoot</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		window.editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Clone the first message in the chat when "Send" is clicked, fill it with new data</span></span>
+<span class="line"><span style="color:#6A737D">		// and append to the chat list.</span></span>
+<span class="line"><span style="color:#24292E">		document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat-send'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">addEventListener</span><span style="color:#24292E">( </span><span style="color:#032F62">'click'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> message</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">message ) {</span></span>
+<span class="line"><span style="color:#24292E">				editingView.</span><span style="color:#6F42C1">change</span><span style="color:#24292E">( </span><span style="color:#E36209">writer</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">					writer.</span><span style="color:#6F42C1">addClass</span><span style="color:#24292E">( </span><span style="color:#032F62">'highlighted'</span><span style="color:#24292E">, rootElement );</span></span>
+<span class="line"><span style="color:#24292E">					editingView.</span><span style="color:#6F42C1">focus</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">				} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">				setTimeout</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">					editingView.</span><span style="color:#6F42C1">change</span><span style="color:#24292E">( </span><span style="color:#E36209">writer</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">						writer.</span><span style="color:#6F42C1">removeClass</span><span style="color:#24292E">( </span><span style="color:#032F62">'highlighted'</span><span style="color:#24292E">, rootElement );</span></span>
+<span class="line"><span style="color:#24292E">					} );</span></span>
+<span class="line"><span style="color:#24292E">				}, </span><span style="color:#005CC5">650</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">				return</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> clone</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__posts li'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">cloneNode</span><span style="color:#24292E">( </span><span style="color:#005CC5">true</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			clone.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'new-post'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">			clone.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'img'</span><span style="color:#24292E"> ).src </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'https://ckeditor.com/docs/ckeditor5/latest/assets/img/m_0.jpg'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			clone.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'strong'</span><span style="color:#24292E"> ).textContent </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'CKEditor User'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> mailtoUser</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> clone.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__posts__post__mailto-user'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			mailtoUser.textContent </span><span style="color:#D73A49">=</span><span style="color:#032F62"> '@ckeditor'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			mailtoUser.href </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'mailto:info@cksource.com'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			clone.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__posts__post__time'</span><span style="color:#24292E"> ).textContent </span><span style="color:#D73A49">=</span><span style="color:#032F62"> 'just now'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			clone.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__posts__post__content'</span><span style="color:#24292E"> ).innerHTML </span><span style="color:#D73A49">=</span><span style="color:#24292E"> message;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'.chat__posts'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">appendChild</span><span style="color:#24292E">( clone );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			editor.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">( </span><span style="color:#032F62">''</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">			editingView.</span><span style="color:#6F42C1">focus</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">err</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( err.stack );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*</span></span>
+<span class="line"><span style="color:#6A737D"> * This plugin customizes the way mentions are handled in the editor model and data.</span></span>
+<span class="line"><span style="color:#6A737D"> * Instead of a classic &#x3C;span class="mention">&#x3C;/span>,</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> MentionLinks</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#6A737D">	// The upcast converter will convert a view</span></span>
+<span class="line"><span style="color:#6A737D">	//</span></span>
+<span class="line"><span style="color:#6A737D">	//		&#x3C;a href="..." class="mention" data-mention="...">...&#x3C;/a></span></span>
+<span class="line"><span style="color:#6A737D">	//</span></span>
+<span class="line"><span style="color:#6A737D">	// element to the model "mention" text attribute.</span></span>
+<span class="line"><span style="color:#24292E">	editor.conversion.</span><span style="color:#6F42C1">for</span><span style="color:#24292E">( </span><span style="color:#032F62">'upcast'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">elementToAttribute</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		view: {</span></span>
+<span class="line"><span style="color:#24292E">			name: </span><span style="color:#032F62">'a'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">			key: </span><span style="color:#032F62">'data-mention'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">			classes: </span><span style="color:#032F62">'mention'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">			attributes: {</span></span>
+<span class="line"><span style="color:#24292E">				href: </span><span style="color:#005CC5">true</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"><span style="color:#24292E">		},</span></span>
+<span class="line"><span style="color:#24292E">		model: {</span></span>
+<span class="line"><span style="color:#24292E">			key: </span><span style="color:#032F62">'mention'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">			value</span><span style="color:#24292E">: </span><span style="color:#E36209">viewItem</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> editor.plugins.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'Mention'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">toMentionAttribute</span><span style="color:#24292E">( viewItem )</span></span>
+<span class="line"><span style="color:#24292E">		},</span></span>
+<span class="line"><span style="color:#24292E">		converterPriority: </span><span style="color:#032F62">'high'</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Downcast the model "mention" text attribute to a view</span></span>
+<span class="line"><span style="color:#6A737D">	//</span></span>
+<span class="line"><span style="color:#6A737D">	//		&#x3C;a href="..." class="mention" data-mention="...">...&#x3C;/a></span></span>
+<span class="line"><span style="color:#6A737D">	//</span></span>
+<span class="line"><span style="color:#6A737D">	// element.</span></span>
+<span class="line"><span style="color:#24292E">	editor.conversion.</span><span style="color:#6F42C1">for</span><span style="color:#24292E">( </span><span style="color:#032F62">'downcast'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">attributeToElement</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		model: </span><span style="color:#032F62">'mention'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">		view</span><span style="color:#24292E">: ( </span><span style="color:#E36209">modelAttributeValue</span><span style="color:#24292E">, { </span><span style="color:#E36209">writer</span><span style="color:#24292E">, </span><span style="color:#E36209">options</span><span style="color:#24292E"> } ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">			// Do not convert empty attributes (lack of value means no mention).</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">modelAttributeValue ) {</span></span>
+<span class="line"><span style="color:#D73A49">				return</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			let</span><span style="color:#24292E"> href;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">			// User mentions are downcasted as mailto: links. Tags become normal URLs.</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( modelAttributeValue.id[ </span><span style="color:#005CC5">0</span><span style="color:#24292E"> ] </span><span style="color:#D73A49">===</span><span style="color:#032F62"> '@'</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#24292E">				href </span><span style="color:#D73A49">=</span><span style="color:#032F62"> `mailto:${</span><span style="color:#24292E"> modelAttributeValue</span><span style="color:#032F62">.</span><span style="color:#24292E">id</span><span style="color:#032F62">.</span><span style="color:#6F42C1">slice</span><span style="color:#032F62">( </span><span style="color:#005CC5">1</span><span style="color:#032F62"> ) </span><span style="color:#032F62">}@example.com`</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">				href </span><span style="color:#D73A49">=</span><span style="color:#032F62"> `https://example.com/social/${</span><span style="color:#24292E"> modelAttributeValue</span><span style="color:#032F62">.</span><span style="color:#24292E">id</span><span style="color:#032F62">.</span><span style="color:#6F42C1">slice</span><span style="color:#032F62">( </span><span style="color:#005CC5">1</span><span style="color:#032F62"> ) </span><span style="color:#032F62">}`</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			return</span><span style="color:#24292E"> writer.</span><span style="color:#6F42C1">createAttributeElement</span><span style="color:#24292E">( </span><span style="color:#032F62">'a'</span><span style="color:#24292E">, {</span></span>
+<span class="line"><span style="color:#24292E">				class: </span><span style="color:#032F62">'mention'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'data-mention'</span><span style="color:#24292E">: modelAttributeValue.id,</span></span>
+<span class="line"><span style="color:#24292E">				href,</span></span>
+<span class="line"><span style="color:#6A737D">				// Omit `data-mention-uid` in clipboard (copy/cut) to prevent UIDs duplication.</span></span>
+<span class="line"><span style="color:#D73A49">				...</span><span style="color:#24292E">( </span><span style="color:#D73A49">!</span><span style="color:#24292E">options.isClipboardPipeline </span><span style="color:#D73A49">&#x26;&#x26;</span><span style="color:#24292E"> { </span><span style="color:#032F62">'data-mention-uid'</span><span style="color:#24292E">: modelAttributeValue.uid } )</span></span>
+<span class="line"><span style="color:#24292E">			}, {</span></span>
+<span class="line"><span style="color:#6A737D">				// Make mention attribute to be wrapped by other attribute elements.</span></span>
+<span class="line"><span style="color:#24292E">				priority: </span><span style="color:#005CC5">20</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">				// Prevent merging mentions together in clipboard (when `data-mention-uid` is not available).</span></span>
+<span class="line"><span style="color:#24292E">				id: modelAttributeValue.uid</span></span>
+<span class="line"><span style="color:#24292E">			} );</span></span>
+<span class="line"><span style="color:#24292E">		},</span></span>
+<span class="line"><span style="color:#24292E">		converterPriority: </span><span style="color:#032F62">'high'</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/*</span></span>
+<span class="line"><span style="color:#6A737D"> * Customizes the way the list of user suggestions is displayed.</span></span>
+<span class="line"><span style="color:#6A737D"> * Each user has an @id, a name and an avatar.</span></span>
+<span class="line"><span style="color:#6A737D"> */</span></span>
+<span class="line"><span style="color:#D73A49">function</span><span style="color:#6F42C1"> customItemRenderer</span><span style="color:#24292E">( </span><span style="color:#E36209">item</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> itemElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">createElement</span><span style="color:#24292E">( </span><span style="color:#032F62">'span'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> avatar</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">createElement</span><span style="color:#24292E">( </span><span style="color:#032F62">'img'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> userNameElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">createElement</span><span style="color:#24292E">( </span><span style="color:#032F62">'span'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> fullNameElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">createElement</span><span style="color:#24292E">( </span><span style="color:#032F62">'span'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	itemElement.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'mention__item'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	avatar.src </span><span style="color:#D73A49">=</span><span style="color:#032F62"> `https://ckeditor.com/docs/ckeditor5/latest/assets/img/${</span><span style="color:#24292E"> item</span><span style="color:#032F62">.</span><span style="color:#24292E">avatar</span><span style="color:#032F62"> }.jpg`</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	userNameElement.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'mention__item__user-name'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	userNameElement.textContent </span><span style="color:#D73A49">=</span><span style="color:#24292E"> item.id;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	fullNameElement.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'mention__item__full-name'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	fullNameElement.textContent </span><span style="color:#D73A49">=</span><span style="color:#24292E"> item.name;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	itemElement.</span><span style="color:#6F42C1">appendChild</span><span style="color:#24292E">( avatar );</span></span>
+<span class="line"><span style="color:#24292E">	itemElement.</span><span style="color:#6F42C1">appendChild</span><span style="color:#24292E">( userNameElement );</span></span>
+<span class="line"><span style="color:#24292E">	itemElement.</span><span style="color:#6F42C1">appendChild</span><span style="color:#24292E">( fullNameElement );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">	return</span><span style="color:#24292E"> itemElement;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">View editor content listing</summary>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<div class=&quot;chat&quot;>
+    <ul class=&quot;chat__posts&quot;>
+        <li>
+            <img src=&quot;https://ckeditor.com/docs/ckeditor5/latest/assets/img/m_1.jpg&quot; alt=&quot;avatar&quot; class=&quot;photo&quot;>
+            <div class=&quot;chat__posts__post__message&quot;>
+                <strong>Charles Flores</strong>
+                <a class=&quot;chat__posts__post__mailto-user&quot; href=&quot;mailto:cflores@example.com&quot;>@cflores</a>
+                <span class=&quot;chat__posts__post__time&quot;>2 hours ago</span>
+                <p class=&quot;chat__posts__post__content&quot;>
+                    Thanks for another <a class=&quot;mention&quot; data-mention=&quot;#yummy&quot; href=&quot;https://example.com/social/yummy&quot;>#yummy</a> recipe,
+                    <a class=&quot;mention&quot; data-mention=&quot;@dwilliams&quot; href=&quot;mailto:dwilliams@example.com&quot;>@dwilliams</a>!
+                    Makes me <a class=&quot;mention&quot; data-mention=&quot;#hungry&quot; href=&quot;https://example.com/social/hungry&quot;>#hungry</a>
+                    just looking at the photos 😋. Definitely adding it to my TODO list for our next
+                    <a class=&quot;mention&quot; data-mention=&quot;#mediterranean&quot; href=&quot;https://example.com/social/mediterranean&quot;>#mediterranean</a> potluck.
+                </p>
+            </div>
+        </li>
+        <li>
+            <img src=&quot;https://ckeditor.com/docs/ckeditor5/latest/assets/img/w_1.jpg&quot; alt=&quot;avatar&quot; class=&quot;photo&quot;>
+            <div class=&quot;chat__posts__post__message&quot;>
+                <strong>Mildred Wilson</strong>
+                <a class=&quot;chat__posts__post__mailto-user&quot; href=&quot;mailto:mwilson@example.com&quot;>@mwilson</a>
+                <span class=&quot;chat__posts__post__time&quot;>4 hours ago</span>
+                <p class=&quot;chat__posts__post__content&quot;>
+                    Really appreciate the <a class=&quot;mention&quot; data-mention=&quot;#vegetarian&quot; href=&quot;https://example.com/social/vegetarian&quot;>#vegetarian</a>
+                    and <a class=&quot;mention&quot; data-mention=&quot;#vegan&quot; href=&quot;https://example.com/social/vegan&quot;>#vegan</a> variations of your recipes.
+                    So thoughtful of you! 🌱
+                </p>
+            </div>
+        </li>
+    </ul>
+    <div class=&quot;chat__editor&quot;>
+        <p>
+            I agree with <a href=&quot;mailto:mwilson@example.com&quot; class=&quot;mention&quot; data-mention=&quot;@mwilson&quot;>@mwilson</a> 👍.
+            It’s so nice of you to always be providing a few options to try! I love
+            <a href=&quot;https://example.com/social/greek&quot; class=&quot;mention&quot; data-mention=&quot;#greek&quot;>#greek</a> cuisine with a modern twist,
+            this one will be perfect to try.
+        </p>
+    </div>
+
+    <button class=&quot;chat-send&quot; type=&quot;button&quot;>Send</button>
+</div>
+
+<style>
+    /* ---- General layout ---------------------------------------------------------------------- */
+
+    .chat {
+        margin-bottom: 1em
+    }
+
+    /* ---- Chat posts -------------------------------------------------------------------------- */
+
+    .chat ul.chat__posts {
+        border: 1px solid var(--ck-color-border-container);
+        border-top-left-radius: var(--ck-border-radius-surface);
+        border-top-right-radius: var(--ck-border-radius-surface);
+        border-bottom: none;
+        margin: 1em 0 0;
+        padding: 1em;
+        list-style-position: inside;
+    }
+
+    .chat ul.chat__posts li {
+        display: flex;
+    }
+
+    .chat ul.chat__posts li.new-post {
+        /* Highlight a new post in the chat. */
+        animation: highlight 600ms ease-out;
+    }
+
+    .chat ul.chat__posts li + li {
+        margin-top: 1em;
+    }
+
+    .chat .chat__posts li .photo {
+        border-radius: 100%;
+        height: 40px;
+        margin-right: 1.5em;
+    }
+
+    .chat .chat__posts li .time {
+        color: hsl(0, 0%, 72%);
+        font-size: .9em;
+    }
+
+    .chat .chat__posts .chat__posts__post__message > strong::after,
+    .chat__posts__post__mailto-user::after {
+        content: &quot;•&quot;;
+        padding-left: 5px;
+        padding-right: 5px;
+        color: hsl(0, 0%, 72%);
+    }
+
+    @keyframes highlight {
+        0% {
+            background-color: yellow;
+        }
+
+        100% {
+            background-color: white;
+        }
+    }
+
+    /* ---- Chat editor ------------------------------------------------------------------------- */
+
+    .chat .chat__editor {
+        /* Anti–FOUC (flash of unstyled content). */
+        padding: 1em;
+        border: 1px solid var(--ck-color-border-container);
+    }
+
+    .chat .chat__editor + .ck.ck-editor {
+        margin-top: 0;
+    }
+
+    .chat .chat__editor + .ck.ck-editor .ck.ck-toolbar {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+    }
+
+    .chat .chat__editor + .ck.ck-editor .ck-content.highlighted {
+        animation: highlight 600ms ease-out;
+    }
+
+    /* ---- In–editor mention list --------------------------------------------------------------- */
+
+    .ck-mentions .mention__item {
+        display: block;
+    }
+
+    .ck-mentions .mention__item img {
+        border-radius: 100%;
+        height: 30px;
+    }
+
+    .ck-mentions .mention__item span {
+        margin-left: .5em;
+    }
+
+    .ck-mentions .mention__item.ck-on span {
+        color: var(--ck-color-base-background);
+    }
+
+    .ck-mentions .mention__item .mention__item__full-name {
+        color: hsl(0, 0%, 45%);
+    }
+
+    .ck-mentions .mention__item:hover:not(.ck-on) .mention__item__full-name {
+        color: hsl(0, 0%, 40%);
+    }
+
+    /* ---- Chat editor content styles ----------------------------------------------------------- */
+
+    .chat .ck-content .mention {
+        background: unset;
+    }
+
+    .chat .ck.ck-content a,
+    .chat .chat__posts a {
+        color: hsl(231, 89%, 53%);
+    }
+</style>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">ul</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">li</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">img</span><span style="color:#6F42C1"> src</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://ckeditor.com/docs/ckeditor5/latest/assets/img/m_1.jpg"</span><span style="color:#6F42C1"> alt</span><span style="color:#24292E">=</span><span style="color:#032F62">"avatar"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"photo"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__message"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">strong</span><span style="color:#24292E">>Charles Flores&#x3C;/</span><span style="color:#22863A">strong</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__mailto-user"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"mailto:cflores@example.com"</span><span style="color:#24292E">>@cflores&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">span</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__time"</span><span style="color:#24292E">>2 hours ago&#x3C;/</span><span style="color:#22863A">span</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">p</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__content"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					Thanks for another &#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#yummy"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/yummy"</span><span style="color:#24292E">>#yummy&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">> recipe,</span></span>
+<span class="line"><span style="color:#24292E">					&#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"@dwilliams"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"mailto:dwilliams@example.com"</span><span style="color:#24292E">>@dwilliams&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">>!</span></span>
+<span class="line"><span style="color:#24292E">					Makes me &#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#hungry"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/hungry"</span><span style="color:#24292E">>#hungry&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					just looking at the photos 😋. Definitely adding it to my TODO list for our next</span></span>
+<span class="line"><span style="color:#24292E">					&#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#mediterranean"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/mediterranean"</span><span style="color:#24292E">>#mediterranean&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">> potluck.</span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">li</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">li</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">img</span><span style="color:#6F42C1"> src</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://ckeditor.com/docs/ckeditor5/latest/assets/img/w_1.jpg"</span><span style="color:#6F42C1"> alt</span><span style="color:#24292E">=</span><span style="color:#032F62">"avatar"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"photo"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__message"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">strong</span><span style="color:#24292E">>Mildred Wilson&#x3C;/</span><span style="color:#22863A">strong</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__mailto-user"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"mailto:mwilson@example.com"</span><span style="color:#24292E">>@mwilson&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">span</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__time"</span><span style="color:#24292E">>4 hours ago&#x3C;/</span><span style="color:#22863A">span</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">p</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__posts__post__content"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					Really appreciate the &#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#vegetarian"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/vegetarian"</span><span style="color:#24292E">>#vegetarian&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					and &#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#vegan"</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/vegan"</span><span style="color:#24292E">>#vegan&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">> variations of your recipes.</span></span>
+<span class="line"><span style="color:#24292E">					So thoughtful of you! 🌱</span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">li</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">ul</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat__editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			I agree with &#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"mailto:mwilson@example.com"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"@mwilson"</span><span style="color:#24292E">>@mwilson&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">> 👍.</span></span>
+<span class="line"><span style="color:#24292E">			It’s so nice of you to always be providing a few options to try! I love</span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">a</span><span style="color:#6F42C1"> href</span><span style="color:#24292E">=</span><span style="color:#032F62">"https://example.com/social/greek"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"mention"</span><span style="color:#6F42C1"> data-mention</span><span style="color:#24292E">=</span><span style="color:#032F62">"#greek"</span><span style="color:#24292E">>#greek&#x3C;/</span><span style="color:#22863A">a</span><span style="color:#24292E">> cuisine with a modern twist,</span></span>
+<span class="line"><span style="color:#24292E">			this one will be perfect to try.</span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"chat-send"</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#24292E">>Send&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">style</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6A737D">	/* ---- General layout ---------------------------------------------------------------------- */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-bottom</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/* ---- Chat posts -------------------------------------------------------------------------- */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#22863A"> ul</span><span style="color:#6F42C1">.chat__posts</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		border</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-border-container</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">		border-top-left-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-border-radius-surface</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">		border-top-right-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-border-radius-surface</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">		border-bottom</span><span style="color:#24292E">: </span><span style="color:#005CC5">none</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		margin</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#005CC5"> 0</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		padding</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		list-style-position</span><span style="color:#24292E">: </span><span style="color:#005CC5">inside</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#22863A"> ul</span><span style="color:#6F42C1">.chat__posts</span><span style="color:#22863A"> li</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		display</span><span style="color:#24292E">: </span><span style="color:#005CC5">flex</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#22863A"> ul</span><span style="color:#6F42C1">.chat__posts</span><span style="color:#22863A"> li</span><span style="color:#6F42C1">.new-post</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		/* Highlight a new post in the chat. */</span></span>
+<span class="line"><span style="color:#005CC5">		animation</span><span style="color:#24292E">: </span><span style="color:#B31D28;font-style:italic">highlight</span><span style="color:#005CC5"> 600</span><span style="color:#D73A49">ms</span><span style="color:#005CC5"> ease-out</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#22863A"> ul</span><span style="color:#6F42C1">.chat__posts</span><span style="color:#22863A"> li</span><span style="color:#D73A49"> +</span><span style="color:#22863A"> li</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-top</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__posts</span><span style="color:#22863A"> li</span><span style="color:#6F42C1"> .photo</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		border-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		height</span><span style="color:#24292E">: </span><span style="color:#005CC5">40</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		margin-right</span><span style="color:#24292E">: </span><span style="color:#005CC5">1.5</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__posts</span><span style="color:#22863A"> li</span><span style="color:#6F42C1"> .time</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">72</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">		font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">.9</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__posts</span><span style="color:#6F42C1"> .chat__posts__post__message</span><span style="color:#D73A49"> ></span><span style="color:#22863A"> strong</span><span style="color:#6F42C1">::after</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">	.chat__posts__post__mailto-user::after</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		content</span><span style="color:#24292E">: </span><span style="color:#032F62">"•"</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		padding-left</span><span style="color:#24292E">: </span><span style="color:#005CC5">5</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		padding-right</span><span style="color:#24292E">: </span><span style="color:#005CC5">5</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">72</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">	@keyframes</span><span style="color:#E36209"> highlight</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6F42C1">		0%</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">			background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">yellow</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		100%</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">			background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">white</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/* ---- Chat editor ------------------------------------------------------------------------- */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__editor</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		/* Anti–FOUC (flash of unstyled content). */</span></span>
+<span class="line"><span style="color:#005CC5">		padding</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		border</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-border-container</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__editor</span><span style="color:#D73A49"> +</span><span style="color:#6F42C1"> .ck.ck-editor</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-top</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__editor</span><span style="color:#D73A49"> +</span><span style="color:#6F42C1"> .ck.ck-editor</span><span style="color:#6F42C1"> .ck.ck-toolbar</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		border-top-left-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		border-top-right-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__editor</span><span style="color:#D73A49"> +</span><span style="color:#6F42C1"> .ck.ck-editor</span><span style="color:#6F42C1"> .ck-content.highlighted</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		animation</span><span style="color:#24292E">: </span><span style="color:#B31D28;font-style:italic">highlight</span><span style="color:#005CC5"> 600</span><span style="color:#D73A49">ms</span><span style="color:#005CC5"> ease-out</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/* ---- In–editor mention list --------------------------------------------------------------- */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		display</span><span style="color:#24292E">: </span><span style="color:#005CC5">block</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item</span><span style="color:#22863A"> img</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		border-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		height</span><span style="color:#24292E">: </span><span style="color:#005CC5">30</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item</span><span style="color:#22863A"> span</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-left</span><span style="color:#24292E">: </span><span style="color:#005CC5">.5</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item.ck-on</span><span style="color:#22863A"> span</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-base-background</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item</span><span style="color:#6F42C1"> .mention__item__full-name</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">45</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.ck-mentions</span><span style="color:#6F42C1"> .mention__item:hover:not</span><span style="color:#24292E">(</span><span style="color:#6F42C1">.ck-on</span><span style="color:#24292E">) </span><span style="color:#6F42C1">.mention__item__full-name</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">40</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/* ---- Chat editor content styles ----------------------------------------------------------- */</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .ck-content</span><span style="color:#6F42C1"> .mention</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		background</span><span style="color:#24292E">: </span><span style="color:#005CC5">unset</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .ck.ck-content</span><span style="color:#22863A"> a</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">	.chat</span><span style="color:#6F42C1"> .chat__posts</span><span style="color:#22863A"> a</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">231</span><span style="color:#24292E">, </span><span style="color:#005CC5">89</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">53</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">style</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22examples%2Fframework%2Fchat-with-mentions.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div></div></body></html>

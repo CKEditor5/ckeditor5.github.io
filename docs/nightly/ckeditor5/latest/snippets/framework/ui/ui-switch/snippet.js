@@ -1,0 +1,1 @@
+import{SwitchButtonView as t}from"ckeditor5";var e=new t;e.set({label:"Switch button",isEnbaled:!0,withText:!0});e.on("execute",()=>e.isOn=!e.isOn);e.render();document.querySelector(".ui-switch").append(e.element);

@@ -1,0 +1,1023 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Third party UI | CKEditor 5 Framework Documentation</title><meta name="description" content="Discover how to create and integrate external UI components with CKEditor 5 for seamless editor extension and customization."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Third party UI | CKEditor 5 Framework Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/ui/external-ui.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Third party UI | CKEditor 5 Framework Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/ui/external-ui.html"><script type="importmap">{"imports":{"ckeditor5":"../../../assets/ckeditor5/ckeditor5.js","ckeditor5/":"../../../assets/ckeditor5/","ckeditor5-premium-features":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","ckeditor5-premium-features/":"../../../assets/ckeditor5-premium-features/","ckbox":"../../../assets/ckbox/ckbox.js","@ckbox/uploader":"../../../assets/ckbox/ckboxWidget.js","@ckeditor/ckeditor5-adapter-ckfinder":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count/dist/index.js":"../../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ai":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-ai/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare/dist/index.js":"../../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js"}}</script><link rel="preload" href="../../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../../assets/styles.css" type="text/css"><link rel="preload" href="../../../assets/ckeditor5/ckeditor5.css" as="style">
+<link rel="preload" href="../../../assets/ckbox/ckbox.css" as="style">
+<link rel="preload" href="../../../assets/global.css" as="style">
+<link rel="modulepreload" href="../../../assets/ckeditor5/ckeditor5.js">
+<link rel="modulepreload" href="../../../assets/ckbox/ckbox.js">
+<link rel="modulepreload" href="../../../assets/ckbox/ckboxWidget.js">
+<link rel="modulepreload" href="../../../assets/ckbox/chunk-BYAQ5SV6.js">
+<link rel="preload" href="../../../assets/global.js" as="script">
+<script src="../../../assets/snippet-config.js"></script>
+<script src="../../../assets/global.js"></script>
+<script type="module">import * as CKBox from 'ckbox';import * as CKBoxUploader from '@ckbox/uploader'; window.CKBox = Object.assign( {}, CKBox, CKBoxUploader );</script>
+<style>@import '../../../assets/ckeditor5/ckeditor5.css' layer(editor);
+@import '../../../assets/ckbox/ckbox.css' layer(editor);
+@import '../../../assets/global.css' layer(editor);</style>
+<script type="module" src="../../../snippets/examples/bootstrap-ui-toggle/snippet.js"></script><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/ui/external-ui.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;framework&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;framework&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../../getting-started/index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../../examples/index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../../index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="framework-categories" data-active-group-id="framework" data-mark-active-project="true" data-src="../../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../../index.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Tutorials"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Tutorials</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="tutorials" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/overview.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Crash course"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Crash course</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="crash-course" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/editor.html" title="Editor and configuration"><span class="c-nav-tree__guide-title">Editor and configuration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/plugins.html" title="Plugins"><span class="c-nav-tree__guide-title">Plugins</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/model-and-schema.html" title="Model and schema"><span class="c-nav-tree__guide-title">Model and schema</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/data-conversion.html" title="Data conversion"><span class="c-nav-tree__guide-title">Data conversion</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/commands.html" title="Commands"><span class="c-nav-tree__guide-title">Commands</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/view.html" title="Editor UI"><span class="c-nav-tree__guide-title">Editor UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/events-and-observables.html" title="Events and observables"><span class="c-nav-tree__guide-title">Events and observables</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/keystrokes.html" title="Handling keystrokes"><span class="c-nav-tree__guide-title">Handling keystrokes</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/crash-course/plugin-configuration.html" title="Plugin configuration"><span class="c-nav-tree__guide-title">Plugin configuration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/creating-simple-plugin-timestamp.html" title="Creating a basic plugin"><span class="c-nav-tree__guide-title">Creating a basic plugin</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Creating an advanced plugin"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Creating an advanced plugin</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="abbreviation-plugin" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/abbreviation-plugin/abbreviation-plugin-level-1.html" title="Defining a model and a view"><span class="c-nav-tree__guide-title">Defining a model and a view</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/abbreviation-plugin/abbreviation-plugin-level-2.html" title="Getting user input with a custom UI"><span class="c-nav-tree__guide-title">Getting user input with a custom UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/abbreviation-plugin/abbreviation-plugin-level-3.html" title="Improving accessibility and adding a command"><span class="c-nav-tree__guide-title">Improving accessibility and adding a command</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Using widgets"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Using widgets</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="widget-tutorials" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/widgets/implementing-a-block-widget.html" title="Implementing a block widget"><span class="c-nav-tree__guide-title">Implementing a block widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/widgets/implementing-an-inline-widget.html" title="Implementing an inline widget"><span class="c-nav-tree__guide-title">Implementing an inline widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/widgets/using-react-in-a-widget.html" title="Using a React component in a widget"><span class="c-nav-tree__guide-title">Using a React component in a widget</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../tutorials/widgets/data-from-external-source.html" title="Data from an external source"><span class="c-nav-tree__guide-title">Data from an external source</span></a></li></ul></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Development tools"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Development tools</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="development-tools" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../development-tools/inspector.html" title="Inspector"><span class="c-nav-tree__guide-title">Inspector</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../development-tools/testing-helpers.html" title="Testing helpers"><span class="c-nav-tree__guide-title">Testing helpers</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../development-tools/mrgit.html" title="Mr. Git"><span class="c-nav-tree__guide-title">Mr. Git</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Package Generator"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Package Generator</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="package-generator" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../development-tools/package-generator/using-package-generator.html" title="Using package generator"><span class="c-nav-tree__guide-title">Using package generator</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../development-tools/package-generator/build-output-and-integration.html" title="Build output and integration"><span class="c-nav-tree__guide-title">Build output and integration</span></a></li></ul></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Architecture"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Architecture</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-architecture" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/plugins.html" title="Plugins in CKEditor 5"><span class="c-nav-tree__guide-title">Plugins in CKEditor 5</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/core-editor-architecture.html" title="Core editor architecture"><span class="c-nav-tree__guide-title">Core editor architecture</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/editing-engine.html" title="Editing engine"><span class="c-nav-tree__guide-title">Editing engine</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/ui-library.html" title="UI library"><span class="c-nav-tree__guide-title">UI library</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../architecture/ui-components.html" title="UI components"><span class="c-nav-tree__guide-title">UI components</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Deep dive"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Deep dive</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-deep-dive" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../clipboard.html" title="Clipboard"><span class="c-nav-tree__guide-title">Clipboard</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../upload-adapter.html" title="Custom upload adapter"><span class="c-nav-tree__guide-title">Custom upload adapter</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../event-system.html" title="Event system"><span class="c-nav-tree__guide-title">Event system</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../observables.html" title="Observables"><span class="c-nav-tree__guide-title">Observables</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../schema.html" title="Schema"><span class="c-nav-tree__guide-title">Schema</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../shadow-dom.html" title="Shadow DOM"><span class="c-nav-tree__guide-title">Shadow DOM</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Conversion"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Conversion</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-deep-dive-conversion" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../conversion/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../conversion/downcast.html" title="Model to view (downcast)"><span class="c-nav-tree__guide-title">Model to view (downcast)</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../conversion/upcast.html" title="View to model (upcast)"><span class="c-nav-tree__guide-title">View to model (upcast)</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Conversion helpers"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Conversion helpers</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="framework-deep-dive-conversion-helpers" style="--level:3;"><li><a class="b-reset-link c-nav-tree__link" href="../conversion/helpers/intro.html" title="Introduction"><span class="c-nav-tree__guide-title">Introduction</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../conversion/helpers/downcast.html" title="Downcast helpers"><span class="c-nav-tree__guide-title">Downcast helpers</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../conversion/helpers/upcast.html" title="Upcast helpers"><span class="c-nav-tree__guide-title">Upcast helpers</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../conversion/attributes.html" title="Attributes and inline formatting"><span class="c-nav-tree__guide-title">Attributes and inline formatting</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse User interface"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">User interface</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-deep-dive-ui" style="--level:2;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="focus-tracking.html" title="Focus tracking"><span class="c-nav-tree__guide-title">Focus tracking</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="widget-internals.html" title="Widget internals"><span class="c-nav-tree__guide-title">Widget internals</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="theme-customization.html" title="Theme customization"><span class="c-nav-tree__guide-title">Theme customization</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="theme-token-naming.html" title="Theme token naming"><span class="c-nav-tree__guide-title">Theme token naming</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="theme-token-reference.html" title="Theme token reference"><span class="c-nav-tree__guide-title">Theme token reference</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="document-editor.html" title="Document editor"><span class="c-nav-tree__guide-title">Document editor</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Third-party UI"><span class="c-nav-tree__guide-title">Third-party UI</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="custom-editor-creator.html" title="Creating custom editor"><span class="c-nav-tree__guide-title">Creating custom editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="localization.html" title="Localization"><span class="c-nav-tree__guide-title">Localization</span></a></li></ul></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../../how-tos.html" title="How-tos"><span class="c-nav-tree__guide-title">How-tos</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Contributing"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Contributing</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="framework-contributing" style="--level:1;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/contributing.html" title="Contributing"><span class="c-nav-tree__guide-title">Contributing</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/development-environment.html" title="Development environment"><span class="c-nav-tree__guide-title">Development environment</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/testing-environment.html" title="Testing environment"><span class="c-nav-tree__guide-title">Testing environment</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/code-style.html" title="Code style"><span class="c-nav-tree__guide-title">Code style</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/package-metadata.html" title="Package metadata"><span class="c-nav-tree__guide-title">Package metadata</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../../contributing/changelog-entries.html" title="Changelog entries"><span class="c-nav-tree__guide-title">Changelog entries</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Framework</a></li><li class="c-breadcrumbs__list-item">Deep dive</li><li class="c-breadcrumbs__list-item">User interface</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Third-party UI</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Framework","item":"https://ckeditor.com/docs/ckeditor5/latest/framework/index.html"},{"@type":"ListItem","position":3,"name":"Third-party UI","item":"https://ckeditor.com/docs/ckeditor5/latest/framework/deep-dive/ui/external-ui.html"}]}</script><main class="c-main"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Third-party UI</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/packages/ckeditor5-ui/docs/framework/external-ui.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span><button class="c-button c-button--toolbar c-button--base c-button--square c-toc__show-button js-toc-show-btn js-toc-btn-sticky" id="page-toc-toggle" type="button" aria-labelledby="page-toc-toggle-tooltip" aria-controls="page-toc" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--unordered-list" aria-hidden="true"><svg role="img" viewBox="0 0 14 14"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-unordered-list" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></button><span class="c-tooltip-popover js-tooltip-popover" id="page-toc-toggle-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Show the table of contents</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">You can run CKEditor 5 with a completely separate, third-party user interface built on top of its base editor classes.</p>
+<p class="doc b-paragraph">In this guide, a <a href=../../../getting-started/setup/editor-types.html#classic-editor class="doc b-link">classic-like</a> editor will be bound to a completely separate, existing UI created in <a href="http://getbootstrap.com/" class="doc b-link">Bootstrap</a>, providing the basic structure and toolbar items necessary to start editing.</p>
+<iframe id='external-ui-preview' src="../../../snippets/examples/bootstrap-ui.html" style="width: 100%;height: 380px;border: 0;" class="doc b-iframe"></iframe>
+<button class="c-button c-button--secondary c-button--base" id="toggle-bootstrap-ui-readonly" type="button">Toggle editor read-only</button>
+<div class="doc live-snippet live-snippet--empty"></div>
+<script>
+(function() {
+  const snippet = document.currentScript.previousElementSibling;
+  snippet.dispatchEvent( new CustomEvent( "ck:snippet-transform", { bubbles: true, detail: { snippet } } ) );
+})();
+</script>
+<div class="doc b-heading"><h2 id="readying-the-editor-side" class="doc b-h2">Readying the editor side</h2><a class="b-link c-heading-link js-heading-link doc" href="#readying-the-editor-side" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">The editor types, such as the <a href=../../../getting-started/setup/editor-types.html#classic-editor class="doc b-link">classic</a> or <a href=../../../getting-started/setup/editor-types.html#inline-editor class="doc b-link">inline editor</a>, have a dedicated default user interface and a theme. However, only a limited subset of features is required to create an editor instance bound to a Bootstrap UI. You need to import them first:</p>
+<div class="c-code-switcher" data-storage-switcher-key="cke5-code-switcher"><div class="c-tabs js-tabs" aria-label="Tabbed content"><ol class="c-tabs__list b-reset-list c-tabs__list--left doc" role="tablist"><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="NPM - Show import snippets for npm and ZIP setups." aria-selected="true" data-tab-id="npm"><span class="doc b-text">NPM</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for npm and ZIP setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for npm and ZIP setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li><li class="c-tabs__list-item doc" role="presentation"><button class="c-tabs__button b-reset-button" role="tab" aria-label="CDN - Show import snippets for CDN setups." aria-selected="false" data-tab-id="cdn"><span class="doc b-text">CDN</span><i class="c-icon c-icon--info-circle doc" aria-label="Show import snippets for CDN setups."><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Show import snippets for CDN setups.</span><span class="c-tooltip-popover__arrow doc"></span></span></button></li></ol><div class="c-tabs__panel is-active" role="tabpanel" aria-hidden="false" data-tab-id="npm" data-tab-label="NPM"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Basic classes to create an editor.</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	Editor,</span></span>
+<span class="line"><span style="color:#24292E">	ComponentFactory,</span></span>
+<span class="line"><span style="color:#24292E">	EditorUI,</span></span>
+<span class="line"><span style="color:#24292E">	EditorUIView,</span></span>
+<span class="line"><span style="color:#24292E">	InlineEditableUIView,</span></span>
+<span class="line"><span style="color:#24292E">	ElementReplacer,</span></span>
+<span class="line"><span style="color:#24292E">	FocusTracker,</span></span>
+<span class="line"><span style="color:#6A737D">	// Interfaces to extend the basic Editor API.</span></span>
+<span class="line"><span style="color:#24292E">	ElementApiMixin,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function for adding interfaces to the Editor class.</span></span>
+<span class="line"><span style="color:#24292E">	mix,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function that gets the data from an HTML element that the Editor is attached to.</span></span>
+<span class="line"><span style="color:#24292E">	getDataFromElement,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function that binds the editor with an HTMLForm element.</span></span>
+<span class="line"><span style="color:#24292E">	attachToForm,</span></span>
+<span class="line"><span style="color:#6A737D">	// Basic features that every editor should enable.</span></span>
+<span class="line"><span style="color:#24292E">	Clipboard,</span></span>
+<span class="line"><span style="color:#24292E">	Enter,</span></span>
+<span class="line"><span style="color:#24292E">	Paragraph,</span></span>
+<span class="line"><span style="color:#24292E">	Typing,</span></span>
+<span class="line"><span style="color:#24292E">	UndoEditing,</span></span>
+<span class="line"><span style="color:#6A737D">	// Basic features associated with the edited content.</span></span>
+<span class="line"><span style="color:#24292E">	BoldEditing,</span></span>
+<span class="line"><span style="color:#24292E">	ItalicEditing,</span></span>
+<span class="line"><span style="color:#24292E">	UnderlineEditing,</span></span>
+<span class="line"><span style="color:#24292E">	HeadingEditing,</span></span>
+<span class="line"><span style="color:#24292E">	CKEditorError</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div><div class="c-tabs__panel is-hidden" role="tabpanel" aria-hidden="true" data-tab-id="cdn" data-tab-label="CDN"><div class="c-code-block c-code-block--scrollable c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Basic classes to create an editor.</span></span>
+<span class="line"><span style="color:#D73A49">const</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	Editor</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	ComponentFactory</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	EditorUI</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	EditorUIView</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	InlineEditableUIView</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	ElementReplacer</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	FocusTracker</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Interfaces to extend the basic Editor API.</span></span>
+<span class="line"><span style="color:#005CC5">	ElementApiMixin</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function for adding interfaces to the Editor class.</span></span>
+<span class="line"><span style="color:#005CC5">	mix</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function that gets the data from an HTML element that the Editor is attached to.</span></span>
+<span class="line"><span style="color:#005CC5">	getDataFromElement</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Helper function that binds the editor with an HTMLForm element.</span></span>
+<span class="line"><span style="color:#005CC5">	attachToForm</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Basic features that every editor should enable.</span></span>
+<span class="line"><span style="color:#005CC5">	Clipboard</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	Enter</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	Paragraph</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	Typing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	UndoEditing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6A737D">	// Basic features associated with the edited content.</span></span>
+<span class="line"><span style="color:#005CC5">	BoldEditing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	ItalicEditing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	UnderlineEditing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	HeadingEditing</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#005CC5">	CKEditorError</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">=</span><span style="color:#005CC5"> CKEDITOR</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon doc" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy code</span><span class="c-tooltip-popover__arrow doc"></span></span></div></div></div></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Note that instead of <a href=../../../api/module_basic-styles_bold-Bold.html class="doc b-link"><code class="doc b-inline-code">Bold</code></a>, which loads the default bold UI and bold editing feature, just the <a href=../../../api/module_basic-styles_bold_boldediting-BoldEditing.html class="doc b-link"><code class="doc b-inline-code">BoldEditing</code></a> is imported. It provides the <a href="https://www.npmjs.com/package/@ckeditor/ckeditor5-engine" class="doc b-link">engine</a> features associated with editing any bold text but does not come with the actual UI.</p>
+<p class="doc b-paragraph">Respectively, <code class="doc b-inline-code">ItalicEditing</code>, <code class="doc b-inline-code">UnderlineEditing</code>, <code class="doc b-inline-code">HeadingEditing</code>, and <code class="doc b-inline-code">UndoEditing</code> are also imported.</p></div></div>
+<p class="doc b-paragraph">After importing the basic editor components, you can define the custom <code class="doc b-inline-code">BootstrapEditor</code> class that extends the <a href=../../../api/module_core_editor_editor-Editor.html class="doc b-link"><code class="doc b-inline-code">Editor</code></a>:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// Extending the Editor class, which brings the base editor API.
+export default class BootstrapEditor extends ElementApiMixin( Editor ) {
+    constructor( config ) {
+        super( config );
+
+        const sourceElement = config.root?.element;
+
+        if ( !sourceElement ) {
+            // This example expects the editable host in `config.root.element` (see EditorConfig).
+            throw new CKEditorError( 'bootstrap-editor-missing-root-element', null );
+        }
+
+        // Remember the element the editor is created with.
+        this.sourceElement = sourceElement;
+
+        // Create the (&quot;main&quot;) root element of the model tree.
+        this.model.document.createRoot();
+
+        // The UI layer of the editor.
+        this.ui = new BootstrapEditorUI( this );
+
+        // When editor#element is a textarea inside a form element,
+        // the content of this textarea will be updated on form submit.
+        attachToForm( this );
+    }
+
+    destroy() {
+        // When destroyed, the editor sets the output of editor#getData() into editor#element...
+        this.updateSourceElement();
+
+        // ...and destroys the UI.
+        this.ui.destroy();
+
+        return super.destroy();
+    }
+
+    static create( config ) {
+        return new Promise( resolve => {
+            const editor = new this( config );
+
+            const replacementElement = editor.sourceElement;
+
+            resolve(
+                editor.initPlugins()
+                    // Initialize the UI first. See the BootstrapEditorUI class to learn more.
+                    .then( () => editor.ui.init( replacementElement ) )
+                    // Fill the editable with the initial data.
+                    .then( () => editor.data.init( getDataFromElement( replacementElement ) ) )
+                    // Fire the `editor#ready` event that announce the editor is complete and ready to use.
+                    .then( () => editor.fire( 'ready' ) )
+                    .then( () => editor )
+            );
+        } );
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Extending the Editor class, which brings the base editor API.</span></span>
+<span class="line"><span style="color:#D73A49">export</span><span style="color:#D73A49"> default</span><span style="color:#D73A49"> class</span><span style="color:#6F42C1"> BootstrapEditor</span><span style="color:#D73A49"> extends</span><span style="color:#6F42C1"> ElementApiMixin</span><span style="color:#24292E">( Editor ) {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">config</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#005CC5">		super</span><span style="color:#24292E">( config );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> sourceElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> config.root?.element;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!</span><span style="color:#24292E">sourceElement ) {</span></span>
+<span class="line"><span style="color:#6A737D">			// This example expects the editable host in `config.root.element` (see EditorConfig).</span></span>
+<span class="line"><span style="color:#D73A49">			throw</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> CKEditorError</span><span style="color:#24292E">( </span><span style="color:#032F62">'bootstrap-editor-missing-root-element'</span><span style="color:#24292E">, </span><span style="color:#005CC5">null</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Remember the element the editor is created with.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.sourceElement </span><span style="color:#D73A49">=</span><span style="color:#24292E"> sourceElement;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Create the ("main") root element of the model tree.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.model.document.</span><span style="color:#6F42C1">createRoot</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// The UI layer of the editor.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.ui </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> BootstrapEditorUI</span><span style="color:#24292E">( </span><span style="color:#005CC5">this</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// When editor#element is a textarea inside a form element,</span></span>
+<span class="line"><span style="color:#6A737D">		// the content of this textarea will be updated on form submit.</span></span>
+<span class="line"><span style="color:#6F42C1">		attachToForm</span><span style="color:#24292E">( </span><span style="color:#005CC5">this</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	destroy</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#6A737D">		// When destroyed, the editor sets the output of editor#getData() into editor#element...</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">updateSourceElement</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// ...and destroys the UI.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.ui.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#005CC5"> super</span><span style="color:#24292E">.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">	static</span><span style="color:#6F42C1"> create</span><span style="color:#24292E">( </span><span style="color:#E36209">config</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> Promise</span><span style="color:#24292E">( </span><span style="color:#E36209">resolve</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> editor</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> new</span><span style="color:#005CC5"> this</span><span style="color:#24292E">( config );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> replacementElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.sourceElement;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">			resolve</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#24292E">				editor.</span><span style="color:#6F42C1">initPlugins</span><span style="color:#24292E">()</span></span>
+<span class="line"><span style="color:#6A737D">					// Initialize the UI first. See the BootstrapEditorUI class to learn more.</span></span>
+<span class="line"><span style="color:#24292E">					.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> editor.ui.</span><span style="color:#6F42C1">init</span><span style="color:#24292E">( replacementElement ) )</span></span>
+<span class="line"><span style="color:#6A737D">					// Fill the editable with the initial data.</span></span>
+<span class="line"><span style="color:#24292E">					.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> editor.data.</span><span style="color:#6F42C1">init</span><span style="color:#24292E">( </span><span style="color:#6F42C1">getDataFromElement</span><span style="color:#24292E">( replacementElement ) ) )</span></span>
+<span class="line"><span style="color:#6A737D">					// Fire the `editor#ready` event that announce the editor is complete and ready to use.</span></span>
+<span class="line"><span style="color:#24292E">					.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">fire</span><span style="color:#24292E">( </span><span style="color:#032F62">'ready'</span><span style="color:#24292E"> ) )</span></span>
+<span class="line"><span style="color:#24292E">					.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> editor )</span></span>
+<span class="line"><span style="color:#24292E">			);</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h2 id="creating-the-bootstrap-ui" class="doc b-h2">Creating the Bootstrap UI</h2><a class="b-link c-heading-link js-heading-link doc" href="#creating-the-bootstrap-ui" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Although the editor is ready to use, it is just a bare editable area – that is not of much use to the users. You need to give it an actual interface with the toolbar and buttons.</p>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Refer to the Bootstrap <a href="https://getbootstrap.com/docs/4.0/getting-started/introduction/" class="doc b-link">Getting started</a> guide to learn how to include Bootstrap in your web page.</p></div></div>
+<p class="doc b-paragraph">With the Bootstrap framework loaded in the web page, you can define the actual UI of the editor in HTML:</p>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<!-- The outermost container of the editor. -->
+<div class=&quot;ck-editor&quot;>
+    <!-- The toolbar of the editor. -->
+    <div class=&quot;btn-toolbar&quot; role=&quot;toolbar&quot; aria-label=&quot;Editor toolbar&quot;>
+        <!-- The headings dropdown. -->
+        <div class=&quot;btn-group mr-2&quot; role=&quot;group&quot; aria-label=&quot;Headings&quot;>
+            <div class=&quot;dropdown&quot; id=&quot;heading&quot;>
+             <button class=&quot;btn btn-primary btn-sm dropdown-toggle&quot; type=&quot;button&quot; data-toggle=&quot;dropdown&quot; aria-haspopup=&quot;true&quot; aria-expanded=&quot;false&quot;><span>Headings</span></button>
+             <div class=&quot;dropdown-menu&quot; aria-labelledby=&quot;heading-button&quot;></div>
+            </div>
+        </div>
+
+        <!-- Basic styles buttons. -->
+        <div class=&quot;btn-group mr-2&quot; role=&quot;group&quot; aria-label=&quot;Basic styles&quot;>
+            <button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; id=&quot;bold&quot;>B</button>
+            <button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; id=&quot;italic&quot;>I</button>
+            <button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; id=&quot;underline&quot;>U</button>
+        </div>
+
+        <!-- Undo and redo buttons. -->
+        <div class=&quot;btn-group mr-2&quot; role=&quot;group&quot; aria-label=&quot;Undo&quot;>
+            <button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; id=&quot;undo&quot;>&amp;larr;</button>
+            <button type=&quot;button&quot; class=&quot;btn btn-primary btn-sm&quot; id=&quot;redo&quot;>&amp;rarr;</button>
+        </div>
+    </div>
+
+    <!-- The container with the data of the editor. -->
+    <div id=&quot;editor&quot;>
+        <p>Hello world!</p>
+    </div>
+</div>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#6A737D">&#x3C;!-- The outermost container of the editor. --></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"ck-editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6A737D">	&#x3C;!-- The toolbar of the editor. --></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn-toolbar"</span><span style="color:#6F42C1"> role</span><span style="color:#24292E">=</span><span style="color:#032F62">"toolbar"</span><span style="color:#6F42C1"> aria-label</span><span style="color:#24292E">=</span><span style="color:#032F62">"Editor toolbar"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6A737D">		&#x3C;!-- The headings dropdown. --></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn-group mr-2"</span><span style="color:#6F42C1"> role</span><span style="color:#24292E">=</span><span style="color:#032F62">"group"</span><span style="color:#6F42C1"> aria-label</span><span style="color:#24292E">=</span><span style="color:#032F62">"Headings"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"dropdown"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"heading"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			 &#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm dropdown-toggle"</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> data-toggle</span><span style="color:#24292E">=</span><span style="color:#032F62">"dropdown"</span><span style="color:#6F42C1"> aria-haspopup</span><span style="color:#24292E">=</span><span style="color:#032F62">"true"</span><span style="color:#6F42C1"> aria-expanded</span><span style="color:#24292E">=</span><span style="color:#032F62">"false"</span><span style="color:#24292E">>&#x3C;</span><span style="color:#22863A">span</span><span style="color:#24292E">>Headings&#x3C;/</span><span style="color:#22863A">span</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			 &#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"dropdown-menu"</span><span style="color:#6F42C1"> aria-labelledby</span><span style="color:#24292E">=</span><span style="color:#032F62">"heading-button"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		&#x3C;!-- Basic styles buttons. --></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn-group mr-2"</span><span style="color:#6F42C1"> role</span><span style="color:#24292E">=</span><span style="color:#032F62">"group"</span><span style="color:#6F42C1"> aria-label</span><span style="color:#24292E">=</span><span style="color:#032F62">"Basic styles"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"bold"</span><span style="color:#24292E">>B&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"italic"</span><span style="color:#24292E">>I&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"underline"</span><span style="color:#24292E">>U&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		&#x3C;!-- Undo and redo buttons. --></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn-group mr-2"</span><span style="color:#6F42C1"> role</span><span style="color:#24292E">=</span><span style="color:#032F62">"group"</span><span style="color:#6F42C1"> aria-label</span><span style="color:#24292E">=</span><span style="color:#032F62">"Undo"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"undo"</span><span style="color:#24292E">></span><span style="color:#005CC5">&#x26;larr;</span><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">button</span><span style="color:#6F42C1"> type</span><span style="color:#24292E">=</span><span style="color:#032F62">"button"</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"btn btn-primary btn-sm"</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"redo"</span><span style="color:#24292E">></span><span style="color:#005CC5">&#x26;rarr;</span><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">button</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	&#x3C;!-- The container with the data of the editor. --></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">p</span><span style="color:#24292E">>Hello world!&#x3C;/</span><span style="color:#22863A">p</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Although Bootstrap provides most of the CSS, it does not come with styles dedicated for <a href="https://en.wikipedia.org/wiki/WYSIWYG" class="doc b-link">WYSIWYG</a> text editors and some tweaking is needed:</p>
+<div class="c-code-block c-code-block--css" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="/* Give the editor some space and limits using a border. */
+.ck-editor {
+    margin: 1em 0;
+    border: 1px solid hsla(0, 0%, 0%, 0.1);
+    border-radius: 4px;
+}
+
+/* Adding internal spacing, border and background to the toolbar.  */
+.ck-editor .btn-toolbar {
+    padding: .5rem;
+    background: hsl(240, 14%, 97%);
+    border-bottom: 1px solid hsla(0, 0%, 0%, 0.1);
+}
+
+/* Tweaking the editable area for better readability. */
+.ck-editor .ck-editor__editable {
+    padding: 2em 2em 1em;
+    overflow: auto;
+}
+
+/* When in read–only mode, the editable should fade out. */
+.ck-editor .ck-editor__editable.ck-read-only {
+    background: hsl(0, 0%, 98%);
+    color: hsl(0, 0%, 47%);
+}
+
+/* Make sure the headings dropdown button does not change its size
+as different headings are selected. */
+.ck-editor .dropdown-toggle span {
+    display: inline-block;
+    width: 100px;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+
+/* Make the headings dropdown items visually distinctive. */
+.ck-editor .heading-item_heading1 { font-size: 1.5em; }
+.ck-editor .heading-item_heading2 { font-size: 1.3em; }
+.ck-editor .heading-item_heading3 { font-size: 1.1em; }
+
+.ck-editor [class*=&quot;heading-item_&quot;] {
+    line-height: 22px;
+    padding: 10px;
+}
+
+.ck-editor [class*=&quot;heading-item_heading&quot;] {
+  font-weight: bold;
+}
+
+/* Give the basic styles buttons the icon–like look and feel. */
+.ck-editor #bold { font-weight: bold; }
+.ck-editor #italic { font-style: italic; }
+.ck-editor #underline { text-decoration: underline; }
+"><pre class="shiki css github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="css"><span class="line"><span style="color:#6A737D">/* Give the editor some space and limits using a border. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	margin</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#005CC5"> 0</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	border</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> hsla</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.1</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">	border-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">4</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Adding internal spacing, border and background to the toolbar.  */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .btn-toolbar</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	padding</span><span style="color:#24292E">: </span><span style="color:#005CC5">.5</span><span style="color:#D73A49">rem</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	background</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">240</span><span style="color:#24292E">, </span><span style="color:#005CC5">14</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">97</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">	border-bottom</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> hsla</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">0.1</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Tweaking the editable area for better readability. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .ck-editor__editable</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	padding</span><span style="color:#24292E">: </span><span style="color:#005CC5">2</span><span style="color:#D73A49">em</span><span style="color:#005CC5"> 2</span><span style="color:#D73A49">em</span><span style="color:#005CC5"> 1</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	overflow</span><span style="color:#24292E">: </span><span style="color:#005CC5">auto</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* When in read–only mode, the editable should fade out. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .ck-editor__editable.ck-read-only</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	background</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">98</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">	color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#24292E">, </span><span style="color:#005CC5">0</span><span style="color:#D73A49">%</span><span style="color:#24292E">, </span><span style="color:#005CC5">47</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Make sure the headings dropdown button does not change its size</span></span>
+<span class="line"><span style="color:#6A737D">as different headings are selected. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .dropdown-toggle</span><span style="color:#22863A"> span</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	display</span><span style="color:#24292E">: </span><span style="color:#005CC5">inline-block</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	width</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	text-align</span><span style="color:#24292E">: </span><span style="color:#005CC5">left</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	overflow</span><span style="color:#24292E">: </span><span style="color:#005CC5">hidden</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	text-overflow</span><span style="color:#24292E">: </span><span style="color:#005CC5">ellipsis</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	vertical-align</span><span style="color:#24292E">: </span><span style="color:#005CC5">bottom</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Make the headings dropdown items visually distinctive. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .heading-item_heading1</span><span style="color:#24292E"> { </span><span style="color:#005CC5">font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">1.5</span><span style="color:#D73A49">em</span><span style="color:#24292E">; }</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .heading-item_heading2</span><span style="color:#24292E"> { </span><span style="color:#005CC5">font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">1.3</span><span style="color:#D73A49">em</span><span style="color:#24292E">; }</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> .heading-item_heading3</span><span style="color:#24292E"> { </span><span style="color:#005CC5">font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">1.1</span><span style="color:#D73A49">em</span><span style="color:#24292E">; }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#24292E"> [</span><span style="color:#6F42C1">class</span><span style="color:#D73A49">*=</span><span style="color:#032F62">"heading-item_"</span><span style="color:#24292E">] {</span></span>
+<span class="line"><span style="color:#005CC5">	line-height</span><span style="color:#24292E">: </span><span style="color:#005CC5">22</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">	padding</span><span style="color:#24292E">: </span><span style="color:#005CC5">10</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#24292E"> [</span><span style="color:#6F42C1">class</span><span style="color:#D73A49">*=</span><span style="color:#032F62">"heading-item_heading"</span><span style="color:#24292E">] {</span></span>
+<span class="line"><span style="color:#005CC5">  font-weight</span><span style="color:#24292E">: </span><span style="color:#005CC5">bold</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* Give the basic styles buttons the icon–like look and feel. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> #bold</span><span style="color:#24292E"> { </span><span style="color:#005CC5">font-weight</span><span style="color:#24292E">: </span><span style="color:#005CC5">bold</span><span style="color:#24292E">; }</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> #italic</span><span style="color:#24292E"> { </span><span style="color:#005CC5">font-style</span><span style="color:#24292E">: </span><span style="color:#005CC5">italic</span><span style="color:#24292E">; }</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-editor</span><span style="color:#6F42C1"> #underline</span><span style="color:#24292E"> { </span><span style="color:#005CC5">text-decoration</span><span style="color:#24292E">: </span><span style="color:#005CC5">underline</span><span style="color:#24292E">; }</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h2 id="binding-the-ui-with-the-editor" class="doc b-h2">Binding the UI with the editor</h2><a class="b-link c-heading-link js-heading-link doc" href="#binding-the-ui-with-the-editor" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">At this stage, you should bind the editor created at the beginning of this guide with the Bootstrap UI defined in HTML. All the UI logic will be wrapped into a separate class matching the <code class="doc b-inline-code">EditorUI</code> <a href=../../../api/module_ui_editorui_editorui-EditorUI.html class="doc b-link">interface</a>. You may have noticed this line in the constructor of the <code class="doc b-inline-code">BootstrapEditor</code>:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="this.ui = new BootstrapEditorUI( this );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#005CC5">this</span><span style="color:#24292E">.ui </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> BootstrapEditorUI</span><span style="color:#24292E">( </span><span style="color:#005CC5">this</span><span style="color:#24292E"> );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Define the <code class="doc b-inline-code">BootstrapEditorUI</code> and then have a closer look at the content of the class:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// The class organizing the UI of the editor, binding it with existing Bootstrap elements in the DOM.
+class BootstrapEditorUI extends EditorUI {
+    constructor( editor ) {
+        super( editor );
+
+        // A helper to easily replace the editor#element with editor.editable#element.
+        this._elementReplacer = new ElementReplacer();
+
+        // The global UI view of the editor. It aggregates various Bootstrap DOM elements.
+        const view = this._view = new EditorUIView( editor.locale );
+
+        // This is the main editor element in the DOM.
+        view.element = $( '.ck-editor' );
+
+        // This is the editable view in the DOM. It will replace the data container in the DOM.
+        view.editable = new InlineEditableUIView( editor.locale, editor.editing.view );
+
+        // References to the dropdown elements for further usage. See #_setupBootstrapHeadingDropdown.
+        view.dropdownMenu = view.element.find( '.dropdown-menu' );
+        view.dropdownToggle = view.element.find( '.dropdown-toggle' );
+
+        // References to the toolbar buttons for further usage. See #_setupBootstrapToolbarButtons.
+        view.toolbarButtons = {};
+
+        [ 'bold', 'italic', 'underline', 'undo', 'redo' ].forEach( name => {
+            // Retrieve the jQuery object corresponding with the button in the DOM.
+            view.toolbarButtons[ name ] = view.element.find( `#${ name }` );
+        } );
+    }
+
+    // All EditorUI subclasses should expose their view instance
+    // so other UI classes can access it if necessary.
+    get view() {
+        return this._view;
+    }
+
+    init( replacementElement ) {
+        const editor = this.editor;
+        const view = this.view;
+        const editingView = editor.editing.view;
+
+        // Make sure the EditorUIView is rendered. This will, for instance, create a place for UI elements
+        // like floating panels detached from the main editor UI in DOM.
+        this._view.render();
+
+        // Create an editing root in the editing layer. It will correspond with the
+        // document root created in the constructor().
+        const editingRoot = editingView.document.getRoot();
+
+        // The editable UI and editing root should share the same name.
+        view.editable.name = editingRoot.rootName;
+
+        // Render the editable component in the DOM first.
+        view.editable.render();
+
+        const editableElement = view.editable.element;
+
+        // Register editable element so it is available via getEditableElement() method.
+        this.setEditableElement( view.editable.name, editableElement );
+
+        // Let the editable UI element respond to the changes in the global editor focus tracker
+        // and let the focus tracker know about the editable element.
+        this.focusTracker.add( editableElement );
+        view.editable.bind( 'isFocused' ).to( this.focusTracker );
+
+        // Bind the editable UI element to the editing view, making it an end– and entry–point
+        // of the editor's engine. This is where the engine meets the UI.
+        editingView.attachDomRoot( editableElement );
+
+        // Setup the existing, external Bootstrap UI so it works with the rest of the editor.
+        this._setupBootstrapToolbarButtons();
+        this._setupBootstrapHeadingDropdown();
+
+        // Replace the editor#element with editor.editable#element.
+        this._elementReplacer.replace( replacementElement, editableElement );
+
+        // Tell the world that the UI of the editor is ready to use.
+        this.fire( 'ready' );
+    }
+
+    destroy() {
+        super.destroy();
+
+        // Restore the original editor#element.
+        this._elementReplacer.restore();
+
+        // Destroy the view.
+        this._view.editable.destroy();
+        this._view.destroy();
+    }
+
+    // This method activates Bold, Italic, Underline, Undo and Redo buttons in the toolbar.
+    _setupBootstrapToolbarButtons() {
+        // Implementation details are in the following snippets.
+        // ...
+    }
+
+    // This method activates the headings dropdown in the toolbar.
+    _setupBootstrapHeadingDropdown() {
+        // Implementation details are in the following snippets.
+        // ...
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// The class organizing the UI of the editor, binding it with existing Bootstrap elements in the DOM.</span></span>
+<span class="line"><span style="color:#D73A49">class</span><span style="color:#6F42C1"> BootstrapEditorUI</span><span style="color:#D73A49"> extends</span><span style="color:#6F42C1"> EditorUI</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	constructor</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#005CC5">		super</span><span style="color:#24292E">( editor );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// A helper to easily replace the editor#element with editor.editable#element.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._elementReplacer </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> ElementReplacer</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// The global UI view of the editor. It aggregates various Bootstrap DOM elements.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> view</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">._view </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> EditorUIView</span><span style="color:#24292E">( editor.locale );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// This is the main editor element in the DOM.</span></span>
+<span class="line"><span style="color:#24292E">		view.element </span><span style="color:#D73A49">=</span><span style="color:#6F42C1"> $</span><span style="color:#24292E">( </span><span style="color:#032F62">'.ck-editor'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// This is the editable view in the DOM. It will replace the data container in the DOM.</span></span>
+<span class="line"><span style="color:#24292E">		view.editable </span><span style="color:#D73A49">=</span><span style="color:#D73A49"> new</span><span style="color:#6F42C1"> InlineEditableUIView</span><span style="color:#24292E">( editor.locale, editor.editing.view );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// References to the dropdown elements for further usage. See #_setupBootstrapHeadingDropdown.</span></span>
+<span class="line"><span style="color:#24292E">		view.dropdownMenu </span><span style="color:#D73A49">=</span><span style="color:#24292E"> view.element.</span><span style="color:#6F42C1">find</span><span style="color:#24292E">( </span><span style="color:#032F62">'.dropdown-menu'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		view.dropdownToggle </span><span style="color:#D73A49">=</span><span style="color:#24292E"> view.element.</span><span style="color:#6F42C1">find</span><span style="color:#24292E">( </span><span style="color:#032F62">'.dropdown-toggle'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// References to the toolbar buttons for further usage. See #_setupBootstrapToolbarButtons.</span></span>
+<span class="line"><span style="color:#24292E">		view.toolbarButtons </span><span style="color:#D73A49">=</span><span style="color:#24292E"> {};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		[ </span><span style="color:#032F62">'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E">, </span><span style="color:#032F62">'underline'</span><span style="color:#24292E">, </span><span style="color:#032F62">'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E"> ].</span><span style="color:#6F42C1">forEach</span><span style="color:#24292E">( </span><span style="color:#E36209">name</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">			// Retrieve the jQuery object corresponding with the button in the DOM.</span></span>
+<span class="line"><span style="color:#24292E">			view.toolbarButtons[ name ] </span><span style="color:#D73A49">=</span><span style="color:#24292E"> view.element.</span><span style="color:#6F42C1">find</span><span style="color:#24292E">( </span><span style="color:#032F62">`#${</span><span style="color:#24292E"> name</span><span style="color:#032F62"> }`</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// All EditorUI subclasses should expose their view instance</span></span>
+<span class="line"><span style="color:#6A737D">	// so other UI classes can access it if necessary.</span></span>
+<span class="line"><span style="color:#D73A49">	get</span><span style="color:#6F42C1"> view</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">		return</span><span style="color:#005CC5"> this</span><span style="color:#24292E">._view;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	init</span><span style="color:#24292E">( </span><span style="color:#E36209">replacementElement</span><span style="color:#24292E"> ) {</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> editor</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.editor;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> view</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.view;</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> editingView</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.editing.view;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Make sure the EditorUIView is rendered. This will, for instance, create a place for UI elements</span></span>
+<span class="line"><span style="color:#6A737D">		// like floating panels detached from the main editor UI in DOM.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._view.</span><span style="color:#6F42C1">render</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Create an editing root in the editing layer. It will correspond with the</span></span>
+<span class="line"><span style="color:#6A737D">		// document root created in the constructor().</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> editingRoot</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editingView.document.</span><span style="color:#6F42C1">getRoot</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// The editable UI and editing root should share the same name.</span></span>
+<span class="line"><span style="color:#24292E">		view.editable.name </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editingRoot.rootName;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Render the editable component in the DOM first.</span></span>
+<span class="line"><span style="color:#24292E">		view.editable.</span><span style="color:#6F42C1">render</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> editableElement</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> view.editable.element;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Register editable element so it is available via getEditableElement() method.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">setEditableElement</span><span style="color:#24292E">( view.editable.name, editableElement );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Let the editable UI element respond to the changes in the global editor focus tracker</span></span>
+<span class="line"><span style="color:#6A737D">		// and let the focus tracker know about the editable element.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.focusTracker.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( editableElement );</span></span>
+<span class="line"><span style="color:#24292E">		view.editable.</span><span style="color:#6F42C1">bind</span><span style="color:#24292E">( </span><span style="color:#032F62">'isFocused'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">to</span><span style="color:#24292E">( </span><span style="color:#005CC5">this</span><span style="color:#24292E">.focusTracker );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Bind the editable UI element to the editing view, making it an end– and entry–point</span></span>
+<span class="line"><span style="color:#6A737D">		// of the editor's engine. This is where the engine meets the UI.</span></span>
+<span class="line"><span style="color:#24292E">		editingView.</span><span style="color:#6F42C1">attachDomRoot</span><span style="color:#24292E">( editableElement );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Setup the existing, external Bootstrap UI so it works with the rest of the editor.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_setupBootstrapToolbarButtons</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">_setupBootstrapHeadingDropdown</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Replace the editor#element with editor.editable#element.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._elementReplacer.</span><span style="color:#6F42C1">replace</span><span style="color:#24292E">( replacementElement, editableElement );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Tell the world that the UI of the editor is ready to use.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">.</span><span style="color:#6F42C1">fire</span><span style="color:#24292E">( </span><span style="color:#032F62">'ready'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	destroy</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#005CC5">		super</span><span style="color:#24292E">.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Restore the original editor#element.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._elementReplacer.</span><span style="color:#6F42C1">restore</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Destroy the view.</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._view.editable.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#005CC5">		this</span><span style="color:#24292E">._view.</span><span style="color:#6F42C1">destroy</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// This method activates Bold, Italic, Underline, Undo and Redo buttons in the toolbar.</span></span>
+<span class="line"><span style="color:#6F42C1">	_setupBootstrapToolbarButtons</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#6A737D">		// Implementation details are in the following snippets.</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// This method activates the headings dropdown in the toolbar.</span></span>
+<span class="line"><span style="color:#6F42C1">	_setupBootstrapHeadingDropdown</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#6A737D">		// Implementation details are in the following snippets.</span></span>
+<span class="line"><span style="color:#6A737D">		// ...</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Almost every feature in the editor defines some command, for example, <a href=../../../api/module_heading_headingcommand-HeadingCommand.html class="doc b-link"><code class="doc b-inline-code">HeadingCommand</code></a> or <a href=../../../api/module_undo_undocommand-UndoCommand.html class="doc b-link"><code class="doc b-inline-code">UndoCommand</code></a>. Commands can be executed:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="editor.execute( 'undo' );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.</span><span style="color:#6F42C1">execute</span><span style="color:#24292E">( </span><span style="color:#032F62">'undo'</span><span style="color:#24292E"> );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">They also come with default observable properties like <code class="doc b-inline-code">value</code> and <code class="doc b-inline-code">isEnabled</code>. These are the entry points when it comes to creating a custom user interface because their values represent the actual state of the editor. You can follow them in simple event listeners:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="const command = editor.commands.get( 'undo' );
+
+command.on( 'change:isEnabled', ( evt, name, isEnabled ) => {
+    if ( isEnabled ) {
+        console.log( 'Whoa, you can undo some stuff now.' );
+    } else {
+        console.log( 'There is nothing to undo in the editor.' );
+    }
+} );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">const</span><span style="color:#005CC5"> command</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.commands.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'undo'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">command.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:isEnabled'</span><span style="color:#24292E">, ( </span><span style="color:#E36209">evt</span><span style="color:#24292E">, </span><span style="color:#E36209">name</span><span style="color:#24292E">, </span><span style="color:#E36209">isEnabled</span><span style="color:#24292E"> ) </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">	if</span><span style="color:#24292E"> ( isEnabled ) {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">( </span><span style="color:#032F62">'Whoa, you can undo some stuff now.'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">log</span><span style="color:#24292E">( </span><span style="color:#032F62">'There is nothing to undo in the editor.'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">To learn more about editor commands, check out the <a href=../../../api/module_core_command-Command.html class="doc b-link"><code class="doc b-inline-code">Command</code></a> API. You can also <code class="doc b-inline-code">console.log</code> the <a href=../../../api/module_core_editor_editor-Editor.html#member-commands class="doc b-link"><code class="doc b-inline-code">editor.commands</code></a> collection of a live editor to learn which commands it offers.</p></div></div>
+<p class="doc b-paragraph">Knowing that, fill out the missing methods of the <code class="doc b-inline-code">BootstrapEditorUI</code>.</p>
+<div class="doc b-heading"><h3 id="binding-the-buttons-to-editor-commands" class="doc b-h3">Binding the buttons to editor commands</h3><a class="b-link c-heading-link js-heading-link doc" href="#binding-the-buttons-to-editor-commands" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph"><code class="doc b-inline-code">_setupBootstrapToolbarButtons()</code> is a method that binds Bootstrap toolbar buttons to the editor features (commands). It activates the corresponding editor commands upon clicking and makes the buttons listen to the state of the commands to update their CSS classes:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// This method activates Bold, Italic, Underline, Undo and Redo buttons in the toolbar.
+_setupBootstrapToolbarButtons() {
+    const editor = this.editor;
+
+    for ( const name in this.view.toolbarButtons ) {
+        // Retrieve the editor command corresponding with the ID of the button in the DOM.
+        const command = editor.commands.get( name );
+        const button = this.view.toolbarButtons[ name ];
+
+        // Clicking the buttons should execute the editor command...
+        button.click( () => editor.execute( name ) );
+
+        // ...but it should not steal the focus so the editing is uninterrupted.
+        button.mousedown( evt => evt.preventDefault() );
+
+        const onValueChange = () => {
+            button.toggleClass( 'active', command.value );
+        };
+
+        const onIsEnabledChange = () => {
+            button.attr( 'disabled', () => !command.isEnabled );
+        };
+
+        // Commands can become disabled, e.g. when the editor is read-only.
+        // Make sure the buttons reflect this state change.
+        command.on( 'change:isEnabled', onIsEnabledChange );
+        onIsEnabledChange();
+
+        // Bold, Italic and Underline commands have a value that changes
+        // when the selection starts in an element the command creates.
+        // The button should indicate that e.g. you are editing text which is already bold.
+        if ( !new Set( [ 'undo', 'redo' ] ).has( name ) ) {
+            command.on( 'change:value', onValueChange );
+            onValueChange();
+        }
+    }
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// This method activates Bold, Italic, Underline, Undo and Redo buttons in the toolbar.</span></span>
+<span class="line"><span style="color:#6F42C1">_setupBootstrapToolbarButtons</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> editor</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">	for</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">const</span><span style="color:#005CC5"> name</span><span style="color:#D73A49"> in</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.view.toolbarButtons ) {</span></span>
+<span class="line"><span style="color:#6A737D">		// Retrieve the editor command corresponding with the ID of the button in the DOM.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> command</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.commands.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( name );</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> button</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.view.toolbarButtons[ name ];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Clicking the buttons should execute the editor command...</span></span>
+<span class="line"><span style="color:#24292E">		button.</span><span style="color:#6F42C1">click</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> editor.</span><span style="color:#6F42C1">execute</span><span style="color:#24292E">( name ) );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// ...but it should not steal the focus so the editing is uninterrupted.</span></span>
+<span class="line"><span style="color:#24292E">		button.</span><span style="color:#6F42C1">mousedown</span><span style="color:#24292E">( </span><span style="color:#E36209">evt</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> evt.</span><span style="color:#6F42C1">preventDefault</span><span style="color:#24292E">() );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#6F42C1"> onValueChange</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">			button.</span><span style="color:#6F42C1">toggleClass</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E">, command.value );</span></span>
+<span class="line"><span style="color:#24292E">		};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#6F42C1"> onIsEnabledChange</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">			button.</span><span style="color:#6F42C1">attr</span><span style="color:#24292E">( </span><span style="color:#032F62">'disabled'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> !</span><span style="color:#24292E">command.isEnabled );</span></span>
+<span class="line"><span style="color:#24292E">		};</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Commands can become disabled, e.g. when the editor is read-only.</span></span>
+<span class="line"><span style="color:#6A737D">		// Make sure the buttons reflect this state change.</span></span>
+<span class="line"><span style="color:#24292E">		command.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:isEnabled'</span><span style="color:#24292E">, onIsEnabledChange );</span></span>
+<span class="line"><span style="color:#6F42C1">		onIsEnabledChange</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Bold, Italic and Underline commands have a value that changes</span></span>
+<span class="line"><span style="color:#6A737D">		// when the selection starts in an element the command creates.</span></span>
+<span class="line"><span style="color:#6A737D">		// The button should indicate that e.g. you are editing text which is already bold.</span></span>
+<span class="line"><span style="color:#D73A49">		if</span><span style="color:#24292E"> ( </span><span style="color:#D73A49">!new</span><span style="color:#6F42C1"> Set</span><span style="color:#24292E">( [ </span><span style="color:#032F62">'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E"> ] ).</span><span style="color:#6F42C1">has</span><span style="color:#24292E">( name ) ) {</span></span>
+<span class="line"><span style="color:#24292E">			command.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:value'</span><span style="color:#24292E">, onValueChange );</span></span>
+<span class="line"><span style="color:#6F42C1">			onValueChange</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="binding-the-dropdown-to-the-heading-commands" class="doc b-h3">Binding the dropdown to the heading commands</h3><a class="b-link c-heading-link js-heading-link doc" href="#binding-the-dropdown-to-the-heading-commands" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">The dropdown in the toolbar is a more complex case.</p>
+<p class="doc b-paragraph">First, it must be populated with heading options for the users to select from. Then, clicking each option must execute a related heading command in the editor. Finally, the dropdown button and the dropdown menu items must reflect the state of the editor, for example, when the selection lands in a heading, a proper menu item should become active and the button should show the name of the heading level.</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// This method activates the headings dropdown in the toolbar.
+_setupBootstrapHeadingDropdown() {
+    const editor = this.editor;
+    const dropdownMenu = this.view.dropdownMenu;
+    const dropdownToggle = this.view.dropdownToggle;
+
+    // Retrieve the editor commands for heading and paragraph.
+    const headingCommand = editor.commands.get( 'heading' );
+    const paragraphCommand = editor.commands.get( 'paragraph' );
+
+    // Create a dropdown menu entry for each heading configuration option.
+    editor.config.get( 'heading.options' ).map( option => {
+        // Check if options is a paragraph or a heading as their commands differ slightly.
+        const isParagraph = option.model === 'paragraph';
+
+        // Create the menu item DOM element.
+        const menuItem = $(
+            `<a href=&quot;#&quot; class=&quot;dropdown-item heading-item_${ option.model }&quot;>` +
+                `${ option.title }` +
+            '</a>'
+        );
+
+        // Upon click, the dropdown menu item should execute the command and focus
+        // the editing view to keep the editing process uninterrupted.
+        menuItem.click( () => {
+            const commandName = isParagraph ? 'paragraph' : 'heading';
+            const commandValue = isParagraph ? undefined : { value: option.model };
+
+            editor.execute( commandName, commandValue );
+            editor.editing.view.focus();
+        } );
+
+        dropdownMenu.append( menuItem );
+
+        const command = isParagraph ? paragraphCommand : headingCommand;
+
+        // Make sure the dropdown and its items reflect the state of the
+        // currently active command.
+        const onValueChange = isParagraph ? onValueChangeParagraph : onValueChangeHeading;
+        command.on( 'change:value', onValueChange );
+        onValueChange();
+
+        // Heading commands can become disabled, e.g. when the editor is read-only.
+        // Make sure the UI reflects this state change.
+        command.on( 'change:isEnabled', onIsEnabledChange );
+
+        onIsEnabledChange();
+
+        function onValueChangeHeading() {
+            const isActive = !isParagraph &amp;&amp; command.value === option.model;
+
+            if ( isActive ) {
+                dropdownToggle.children( ':first' ).text( option.title );
+            }
+
+            menuItem.toggleClass( 'active', isActive );
+        }
+
+        function onValueChangeParagraph() {
+            if ( command.value ) {
+                dropdownToggle.children( ':first' ).text( option.title );
+            }
+
+            menuItem.toggleClass( 'active', command.value );
+        }
+
+        function onIsEnabledChange() {
+            dropdownToggle.attr( 'disabled', () => !command.isEnabled );
+        }
+    } );
+}
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// This method activates the headings dropdown in the toolbar.</span></span>
+<span class="line"><span style="color:#6F42C1">_setupBootstrapHeadingDropdown</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> editor</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.editor;</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> dropdownMenu</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.view.dropdownMenu;</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> dropdownToggle</span><span style="color:#D73A49"> =</span><span style="color:#005CC5"> this</span><span style="color:#24292E">.view.dropdownToggle;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Retrieve the editor commands for heading and paragraph.</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> headingCommand</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.commands.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'heading'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#D73A49">	const</span><span style="color:#005CC5"> paragraphCommand</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> editor.commands.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'paragraph'</span><span style="color:#24292E"> );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	// Create a dropdown menu entry for each heading configuration option.</span></span>
+<span class="line"><span style="color:#24292E">	editor.config.</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#032F62">'heading.options'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">map</span><span style="color:#24292E">( </span><span style="color:#E36209">option</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#6A737D">		// Check if options is a paragraph or a heading as their commands differ slightly.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> isParagraph</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> option.model </span><span style="color:#D73A49">===</span><span style="color:#032F62"> 'paragraph'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Create the menu item DOM element.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> menuItem</span><span style="color:#D73A49"> =</span><span style="color:#6F42C1"> $</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#032F62">			`&#x3C;a href="#" class="dropdown-item heading-item_${</span><span style="color:#24292E"> option</span><span style="color:#032F62">.</span><span style="color:#24292E">model</span><span style="color:#032F62"> }">`</span><span style="color:#D73A49"> +</span></span>
+<span class="line"><span style="color:#032F62">				`${</span><span style="color:#24292E"> option</span><span style="color:#032F62">.</span><span style="color:#24292E">title</span><span style="color:#032F62"> }`</span><span style="color:#D73A49"> +</span></span>
+<span class="line"><span style="color:#032F62">			'&#x3C;/a>'</span></span>
+<span class="line"><span style="color:#24292E">		);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Upon click, the dropdown menu item should execute the command and focus</span></span>
+<span class="line"><span style="color:#6A737D">		// the editing view to keep the editing process uninterrupted.</span></span>
+<span class="line"><span style="color:#24292E">		menuItem.</span><span style="color:#6F42C1">click</span><span style="color:#24292E">( () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> commandName</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> isParagraph </span><span style="color:#D73A49">?</span><span style="color:#032F62"> 'paragraph'</span><span style="color:#D73A49"> :</span><span style="color:#032F62"> 'heading'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> commandValue</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> isParagraph </span><span style="color:#D73A49">?</span><span style="color:#005CC5"> undefined</span><span style="color:#D73A49"> :</span><span style="color:#24292E"> { value: option.model };</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			editor.</span><span style="color:#6F42C1">execute</span><span style="color:#24292E">( commandName, commandValue );</span></span>
+<span class="line"><span style="color:#24292E">			editor.editing.view.</span><span style="color:#6F42C1">focus</span><span style="color:#24292E">();</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		dropdownMenu.</span><span style="color:#6F42C1">append</span><span style="color:#24292E">( menuItem );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> command</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> isParagraph </span><span style="color:#D73A49">?</span><span style="color:#24292E"> paragraphCommand </span><span style="color:#D73A49">:</span><span style="color:#24292E"> headingCommand;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Make sure the dropdown and its items reflect the state of the</span></span>
+<span class="line"><span style="color:#6A737D">		// currently active command.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> onValueChange</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> isParagraph </span><span style="color:#D73A49">?</span><span style="color:#24292E"> onValueChangeParagraph </span><span style="color:#D73A49">:</span><span style="color:#24292E"> onValueChangeHeading;</span></span>
+<span class="line"><span style="color:#24292E">		command.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:value'</span><span style="color:#24292E">, onValueChange );</span></span>
+<span class="line"><span style="color:#6F42C1">		onValueChange</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Heading commands can become disabled, e.g. when the editor is read-only.</span></span>
+<span class="line"><span style="color:#6A737D">		// Make sure the UI reflects this state change.</span></span>
+<span class="line"><span style="color:#24292E">		command.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:isEnabled'</span><span style="color:#24292E">, onIsEnabledChange );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">		onIsEnabledChange</span><span style="color:#24292E">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		function</span><span style="color:#6F42C1"> onValueChangeHeading</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">			const</span><span style="color:#005CC5"> isActive</span><span style="color:#D73A49"> =</span><span style="color:#D73A49"> !</span><span style="color:#24292E">isParagraph </span><span style="color:#D73A49">&#x26;&#x26;</span><span style="color:#24292E"> command.value </span><span style="color:#D73A49">===</span><span style="color:#24292E"> option.model;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( isActive ) {</span></span>
+<span class="line"><span style="color:#24292E">				dropdownToggle.</span><span style="color:#6F42C1">children</span><span style="color:#24292E">( </span><span style="color:#032F62">':first'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">text</span><span style="color:#24292E">( option.title );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			menuItem.</span><span style="color:#6F42C1">toggleClass</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E">, isActive );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		function</span><span style="color:#6F42C1"> onValueChangeParagraph</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( command.value ) {</span></span>
+<span class="line"><span style="color:#24292E">				dropdownToggle.</span><span style="color:#6F42C1">children</span><span style="color:#24292E">( </span><span style="color:#032F62">':first'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">text</span><span style="color:#24292E">( option.title );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">			menuItem.</span><span style="color:#6F42C1">toggleClass</span><span style="color:#24292E">( </span><span style="color:#032F62">'active'</span><span style="color:#24292E">, command.value );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">		function</span><span style="color:#6F42C1"> onIsEnabledChange</span><span style="color:#24292E">() {</span></span>
+<span class="line"><span style="color:#24292E">			dropdownToggle.</span><span style="color:#6F42C1">attr</span><span style="color:#24292E">( </span><span style="color:#032F62">'disabled'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#D73A49"> !</span><span style="color:#24292E">command.isEnabled );</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span>
+<span class="line"><span style="color:#24292E">}</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h2 id="running-the-editor" class="doc b-h2">Running the editor</h2><a class="b-link c-heading-link js-heading-link doc" href="#running-the-editor" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">When the editor classes and the user interface are ready, it is time to run the editor. Just make sure all the plugins are loaded and the source element is set in <a href=../../../api/module_core_editor_editorconfig-EditorConfig.html#member-root class="doc b-link"><code class="doc b-inline-code">config.root.element</code></a>:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="BootstrapEditor.create( {
+    root: {
+        element: $( '#editor' ).get( 0 )
+    },
+    plugins: [
+        Clipboard, Enter, Typing, Paragraph,
+        BoldEditing, ItalicEditing, UnderlineEditing, HeadingEditing, UndoEditing
+    ]
+} )
+.then( editor => {
+    window.editor = editor;
+} )
+.catch( err => {
+    console.error( err.stack );
+} );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">BootstrapEditor.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">	root: {</span></span>
+<span class="line"><span style="color:#24292E">		element: </span><span style="color:#6F42C1">$</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ).</span><span style="color:#6F42C1">get</span><span style="color:#24292E">( </span><span style="color:#005CC5">0</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	plugins: [</span></span>
+<span class="line"><span style="color:#24292E">		Clipboard, Enter, Typing, Paragraph,</span></span>
+<span class="line"><span style="color:#24292E">		BoldEditing, ItalicEditing, UnderlineEditing, HeadingEditing, UndoEditing</span></span>
+<span class="line"><span style="color:#24292E">	]</span></span>
+<span class="line"><span style="color:#24292E">} )</span></span>
+<span class="line"><span style="color:#24292E">.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	window.editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"><span style="color:#24292E">} )</span></span>
+<span class="line"><span style="color:#24292E">.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">err</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( err.stack );</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22framework%2Fdeep-dive%2Fui%2Fexternal-ui.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div><aside class="c-toc js-toc" id="page-toc"><button class="a11y-focusable c-toc__hide-button js-toc-hide-btn" type="button" aria-label="Hide the table of contents.">Hide</button><nav class="c-toc__secondary-navigation"><h3>Table of contents</h3><ol><li><a class="a11y-focusable" href="#readying-the-editor-side" title="Readying the editor side">Readying the editor side</a></li><li><a class="a11y-focusable" href="#creating-the-bootstrap-ui" title="Creating the Bootstrap UI">Creating the Bootstrap UI</a></li><li><a class="a11y-focusable" href="#binding-the-ui-with-the-editor" title="Binding the UI with the editor">Binding the UI with the editor</a><ol><li><a class="a11y-focusable" href="#binding-the-buttons-to-editor-commands" title="Binding the buttons to editor commands">Binding the buttons to editor commands</a></li><li><a class="a11y-focusable" href="#binding-the-dropdown-to-the-heading-commands" title="Binding the dropdown to the heading commands">Binding the dropdown to the heading commands</a></li></ol></li><li><a class="a11y-focusable" href="#running-the-editor" title="Running the editor">Running the editor</a></li></ol></nav></aside></div></body></html>

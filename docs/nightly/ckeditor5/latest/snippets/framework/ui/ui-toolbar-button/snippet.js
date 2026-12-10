@@ -1,0 +1,1 @@
+import{ButtonView as o,ToolbarView as a,Locale as n}from"ckeditor5";var i=new n,t=new o;t.set({label:"Button",withText:!0});var e=new a(i);e.items.add(t);e.render();document.querySelector(".ui-toolbar-button").append(e.element);

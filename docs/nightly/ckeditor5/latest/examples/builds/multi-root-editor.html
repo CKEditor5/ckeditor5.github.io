@@ -1,0 +1,692 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Multi-root editor example | CKEditor 5 Documentation</title><meta name="description" content="Explore the multi-root editor implementation with multiple editable areas sharing a single editor instance and toolbar."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Multi-root editor example | CKEditor 5 Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/examples/builds/multi-root-editor.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Multi-root editor example | CKEditor 5 Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/examples/builds/multi-root-editor.html"><script type="importmap">{"imports":{"ckeditor5":"../../assets/ckeditor5/ckeditor5.js","ckeditor5/":"../../assets/ckeditor5/","ckeditor5-premium-features":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","ckeditor5-premium-features/":"../../assets/ckeditor5-premium-features/","ckbox":"../../assets/ckbox/ckbox.js","@ckbox/uploader":"../../assets/ckbox/ckboxWidget.js","@ckeditor/ckeditor5-adapter-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-alignment/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autoformat/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-autosave/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-basic-styles/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-block-quote/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-bookmark/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckbox/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ckfinder/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-clipboard/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-cloud-services/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-code-block/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-core/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-easy-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-balloon/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-classic/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-decoupled/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-inline/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-editor-multi-root/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-emoji/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-engine/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-enter/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-essentials/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-find-and-replace/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-font/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-fullscreen/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-heading/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-highlight/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-horizontal-line/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-html-support/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-icons/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-image/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-indent/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-language/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-link/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-list/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-markdown-gfm/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-media-embed/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-mention/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-minimap/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-page-break/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paragraph/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-paste-from-office/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-remove-format/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-restricted-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-select-all/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-show-blocks/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-source-editing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-special-characters/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-style/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-table/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-typing/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ui/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-undo/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-upload/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-utils/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-widget/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-word-count/dist/index.js":"../../assets/ckeditor5/ckeditor5.js","@ckeditor/ckeditor5-ai":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-ai/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-case-change/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-collaboration-core/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-comments/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-document-outline/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-email/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-inline-styles/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-pdf/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-export-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-footnotes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-format-painter/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-import-word/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-line-height/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-list-multi-level/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-merge-fields/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-pagination/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-paste-from-office-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-real-time-collaboration/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-revision-history/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-slash-command/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-source-editing-enhanced/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-template/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-track-changes/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js","@ckeditor/ckeditor5-uploadcare/dist/index.js":"../../assets/ckeditor5-premium-features/ckeditor5-premium-features.js"}}</script><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><link rel="preload" href="../../assets/ckeditor5/ckeditor5.css" as="style">
+<link rel="preload" href="../../assets/ckbox/ckbox.css" as="style">
+<link rel="preload" href="../../assets/global.css" as="style">
+<link rel="modulepreload" href="../../assets/ckeditor5/ckeditor5.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckbox.js">
+<link rel="modulepreload" href="../../assets/ckbox/ckboxWidget.js">
+<link rel="modulepreload" href="../../assets/ckbox/chunk-BYAQ5SV6.js">
+<link rel="preload" href="../../assets/global.js" as="script">
+<script src="../../assets/snippet-config.js"></script>
+<script src="../../assets/global.js"></script>
+<script type="module">import * as CKBox from 'ckbox';import * as CKBoxUploader from '@ckbox/uploader'; window.CKBox = Object.assign( {}, CKBox, CKBoxUploader );</script>
+<style>@import '../../assets/ckeditor5/ckeditor5.css' layer(editor);
+@import '../../assets/ckbox/ckbox.css' layer(editor);
+@import '../../assets/global.css' layer(editor);</style>
+<script type="module" src="../../snippets/getting-started/unlock-feature/snippet.js"></script>
+<script type="module" src="../../snippets/examples/multi-root-editor/snippet.js"></script><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/examples/builds/multi-root-editor.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;examples&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;examples&quot;,&quot;getting-started&quot;,&quot;features&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../getting-started/index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../framework/index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="examples-categories" data-active-group-id="examples" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Overview"><span class="c-nav-tree__guide-title">Overview</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Editor types"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Editor types</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-builds" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="classic-editor.html" title="Classic editor"><span class="c-nav-tree__guide-title">Classic editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="inline-editor.html" title="Inline editor"><span class="c-nav-tree__guide-title">Inline editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="balloon-editor.html" title="Balloon editor"><span class="c-nav-tree__guide-title">Balloon editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="balloon-block-editor.html" title="Balloon block editor"><span class="c-nav-tree__guide-title">Balloon block editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="document-editor.html" title="Document editor"><span class="c-nav-tree__guide-title">Document editor</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Multi-root editor"><span class="c-nav-tree__guide-title">Multi-root editor</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--premium" role="status" aria-label="Premium feature"><i class="c-icon c-icon--premium badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Premium feature</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Presets"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Presets</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-builds-custom" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../builds-custom/full-featured-editor.html" title="Feature-rich editor"><span class="c-nav-tree__guide-title">Feature-rich editor</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../builds-custom/collaborative-document-editor.html" title="Collaborative document editor"><span class="c-nav-tree__guide-title">Collaborative document editor</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Advanced configurations"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Advanced configurations</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="examples-framework" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../framework/bottom-toolbar-editor.html" title="Bottom toolbar with button grouping"><span class="c-nav-tree__guide-title">Bottom toolbar with button grouping</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../framework/chat-with-mentions.html" title="Chat with mentions"><span class="c-nav-tree__guide-title">Chat with mentions</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../framework/theme-customization.html" title="Theme customization"><span class="c-nav-tree__guide-title">Theme customization</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../framework/custom-ui.html" title="Custom UI (with Bootstrap)"><span class="c-nav-tree__guide-title">Custom UI (with Bootstrap)</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main l-layout__main--no-toc"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Examples</a></li><li class="c-breadcrumbs__list-item">Editor types</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Multi-root editor</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Examples","item":"https://ckeditor.com/docs/ckeditor5/latest/examples/index.html"},{"@type":"ListItem","position":3,"name":"Multi-root editor","item":"https://ckeditor.com/docs/ckeditor5/latest/examples/builds/multi-root-editor.html"}]}</script><main class="c-main main__content--no-toc"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Multi-root editor</h1><div class="c-main__content-buttons"></div></div>
+<p class="doc b-paragraph">The multi-root editor type is an editor type that features multiple, separate editable areas. The main difference between using a multi-root editor and using multiple separate editors (like in the <a href=inline-editor.html class="doc b-link">inline editor demo</a>) is the fact that in a multi-root editor all editable areas belong to the same editor instance share the same configuration, toolbar and the undo stack, and produce one document.</p>
+<div class="doc live-snippet live-snippet--normal"><div class="c-banner c-banner--light no-transform">
+	<h2 class="c-banner__headline">Unlock this feature with selected <span>CKEditor Plans</span></h2>
+
+	<p class="c-banner__paragraph">Try all premium features &ndash; no credit card needed.</p>
+
+	<p class="c-banner__buttons">
+		<a class="c-button c-button--primary c-button--base c-button--rounded doc"
+			href="https://portal.ckeditor.com/checkout?plan=free" target="_blank" role="link">
+			<span class="c-button__label doc">Sign up for a free trial</span>
+		</a>
+
+		<a class="c-button c-button--secondary c-button--base c-button--rounded doc"
+			href="https://ckeditor.com/pricing/" target="_blank" role="link">
+			<span class="c-button__label doc">Select a Plan</span>
+		</a>
+	</p>
+
+	<svg width="211" height="153" viewBox="0 0 211 153" fill="none" xmlns="http://www.w3.org/2000/svg" class="c-banner__background-image">
+		<path
+			d="M106.338 31.4088L159.007 61.8176M106.338 31.4088L53.6695 61.8177M106.338 31.4088L106.338 153.044M106.338 31.4088L159.007 0.999986M1.00001 92.2265L1.00001 153.044M1.00001 92.2265L53.6695 61.8177M1.00001 92.2265L53.6695 122.635M1.00001 153.044L53.6695 122.635M1.00001 153.044L1.00002 213.862M1.00001 153.044L1.00002 274.68M1.00001 153.044L106.338 213.862M53.6695 61.8177L53.6695 122.635M53.6695 61.8177L159.007 122.635M53.6695 122.635L106.338 153.044M53.6695 122.635L159.007 61.8176M53.6695 122.635L53.6695 244.271M159.007 61.8176L159.007 122.635M159.007 61.8176L211.676 31.4088M159.007 61.8176L159.007 0.999986M159.007 61.8176L211.676 92.2265L264.345 122.635M159.007 122.635L106.338 153.044M159.007 122.635L211.676 153.044M159.007 122.635L264.345 61.8176M159.007 122.635L159.007 244.271M106.338 153.044L106.338 213.862M106.338 153.044L1.00002 213.862M106.338 153.044L211.676 213.862M211.676 31.4088L264.345 61.8176M211.676 31.4088L211.676 153.044M211.676 31.4088L159.007 0.999986M264.345 61.8176L264.345 122.635M264.345 61.8176L317.014 92.2265M264.345 122.635L211.676 153.044M264.345 122.635L317.014 153.044M264.345 122.635L264.345 244.271M211.676 153.044L211.676 213.862M211.676 153.044L106.338 213.862M211.676 153.044L317.014 213.862M369.683 122.635L317.014 153.044M369.683 122.635L369.683 244.27M369.683 122.635L317.014 92.2265M317.014 153.044L317.014 213.862M317.014 153.044L211.676 213.862M317.014 153.044L422.352 213.862M317.014 153.044L317.014 92.2265M1.00002 274.68L1.00003 335.497M1.00002 274.68L1.00002 213.862M1.00002 274.68L53.6695 305.088M1.00002 274.68L53.6695 244.271M1.00002 274.68L1.00003 396.315M1.00002 213.862L53.6695 244.271M1.00002 213.862L1.00003 335.497M53.6695 244.271L53.6695 305.088M53.6695 244.271L106.338 213.862M53.6695 244.271L159.007 305.088M53.6695 305.088L1.00003 335.497M53.6695 305.088L106.338 335.497M53.6695 305.088L159.007 244.271M53.6695 305.088L53.6695 426.723M1.00003 335.497L1.00003 396.315M1.00003 335.497L106.338 396.315M106.338 213.862L159.007 244.271M106.338 213.862L106.338 335.497M159.007 244.271L159.007 305.088M159.007 244.271L211.676 213.862M159.007 244.271L264.345 305.088M159.007 305.088L106.338 335.497M159.007 305.088L211.676 335.497M159.007 305.088L264.345 244.271M159.007 305.088L159.007 426.723M106.338 335.497L106.338 396.315M106.338 335.497L1.00003 396.315M106.338 335.497L211.676 396.315M211.676 213.862L264.345 244.271M211.676 213.862L211.676 335.497M264.345 244.271L264.345 305.088M264.345 244.271L317.014 213.862M264.345 244.271L369.683 305.088M264.345 305.088L211.676 335.497M264.345 305.088L317.014 335.497M264.345 305.088L369.683 244.27M264.345 305.088L264.345 426.723M211.676 335.497L211.676 396.315M211.676 335.497L106.338 396.315M211.676 335.497L317.014 396.315M317.014 213.862L369.683 244.27M317.014 213.862L317.014 335.497M369.683 244.27L369.683 305.088M369.683 244.27L422.352 213.862M369.683 244.27L475.021 305.088M369.683 305.088L317.014 335.497M369.683 305.088L422.352 335.497M369.683 305.088L475.021 244.27M369.683 305.088L369.683 426.723M317.014 335.497L317.014 396.315M317.014 335.497L211.676 396.315M317.014 335.497L422.352 396.315M422.352 213.862L475.021 244.27M422.352 213.862L422.352 335.497M475.021 244.27L475.021 305.088M475.021 244.27L580.359 305.088M475.021 305.088L422.352 335.497M475.021 305.088L527.69 335.497M475.021 305.088L580.359 244.27M475.021 305.088L475.021 426.723M422.352 335.497L422.352 396.315M422.352 335.497L317.014 396.315M422.352 335.497L527.69 396.315M580.359 244.27L580.359 305.088M580.359 244.27L685.697 305.088M580.359 305.088L527.69 335.497M580.359 305.088L633.028 335.497M580.359 305.088L580.359 426.723M527.69 335.497L527.69 396.315M527.69 335.497L422.352 396.315M527.69 335.497L633.028 396.315M685.697 305.088L633.028 335.497M685.697 305.088L738.366 335.497M685.697 305.088L685.697 426.723M633.028 335.497L633.028 396.315M633.028 335.497L527.69 396.315M633.028 335.497L738.366 396.315M738.366 335.497L738.366 396.315M738.366 335.497L633.028 396.315M1.00003 396.315L1.00004 457.133M1.00003 396.315L53.6695 426.723M1.00004 457.133L53.6695 426.723M1.00004 457.133L53.6695 487.541M53.6695 426.723L53.6695 487.541M53.6695 426.723L106.338 396.315M53.6695 426.723L159.008 487.541M53.6695 487.541L106.338 517.95M53.6695 487.541L159.007 426.723M106.338 396.315L159.007 426.723M106.338 396.315L106.338 517.95M159.007 426.723L159.008 487.541M159.007 426.723L211.676 396.315M159.007 426.723L264.346 487.541M159.008 487.541L106.338 517.95M159.008 487.541L264.345 426.723M211.676 396.315L264.345 426.723M264.345 426.723L264.346 487.541M264.345 426.723L317.014 396.315M264.345 426.723L369.683 487.541M264.346 487.541L317.014 517.95M264.346 487.541L369.683 426.723M264.346 487.541L264.346 609.176M317.014 396.315L369.683 426.723M317.014 396.315L317.014 517.95M369.683 426.723L369.683 487.541M369.683 426.723L422.352 396.315M369.683 426.723L475.021 487.541M369.683 487.541L317.014 517.95M369.683 487.541L422.352 517.95M369.683 487.541L475.021 426.723M369.683 487.541L369.683 609.176M317.014 517.95L317.014 578.767M317.014 517.95L422.352 578.767M422.352 396.315L475.021 426.723M422.352 396.315L422.352 517.95M475.021 426.723L475.021 487.541M475.021 426.723L527.69 396.315M475.021 426.723L580.359 487.541M475.021 487.541L422.352 517.95M475.021 487.541L527.69 517.95M475.021 487.541L580.359 426.723M475.021 487.541L475.021 609.176M422.352 517.95L422.352 578.767M422.352 517.95L317.014 578.767M422.352 517.95L527.69 578.767M527.69 396.315L580.359 426.723M527.69 396.315L527.69 517.95M580.359 426.723L580.359 487.541M580.359 426.723L633.028 396.315M580.359 426.723L685.697 487.541M580.359 487.541L527.69 517.95M580.359 487.541L633.028 517.95M580.359 487.541L685.697 426.723M580.359 487.541L580.359 609.176M527.69 517.95L527.69 578.767M527.69 517.95L422.352 578.767M527.69 517.95L633.028 578.767M633.028 396.315L685.697 426.723M633.028 396.315L633.028 517.95M685.697 426.723L685.697 487.541M685.697 426.723L738.366 396.315M685.697 426.723L738.366 457.132M685.697 487.541L633.028 517.95M685.697 487.541L738.366 517.95M685.697 487.541L685.697 548.359L633.028 578.767M685.697 487.541L738.366 457.132M633.028 517.95L633.028 578.767M633.028 517.95L527.69 578.767M738.366 396.315L738.366 457.132M738.366 396.315L738.366 517.95M738.366 457.132L738.366 517.95M738.366 517.95L633.028 578.767M264.346 609.176L317.014 578.767M264.346 609.176L369.683 669.994M317.014 578.767L369.683 609.176M317.014 578.767L317.014 700.403M369.683 609.176L369.683 669.994M369.683 609.176L422.352 578.767M369.683 609.176L475.021 669.994M369.683 669.994L317.014 700.403M369.683 669.994L422.352 700.403M369.683 669.994L475.021 609.176M317.014 700.403L369.683 730.812L422.352 700.403M422.352 578.767L475.021 609.176M422.352 578.767L422.352 700.403M475.021 609.176L475.021 669.994M475.021 609.176L527.69 578.767M475.021 609.176L527.69 639.585L580.359 609.176M475.021 669.994L422.352 700.403M475.021 669.994L580.359 609.176M527.69 578.767L580.359 609.176M580.359 609.176L633.028 578.767"
+			stroke="url(#paint0_linear_2792_9923)" />
+		<defs>
+			<linearGradient id="paint0_linear_2792_9923" x1="121" y1="126.5" x2="-521.048" y2="275.226"
+				gradientUnits="userSpaceOnUse">
+				<stop stop-color="#771BFF" />
+				<stop offset="0.465" stop-color="#26D5A1" />
+				<stop offset="1" stop-color="#AFE229" />
+			</linearGradient>
+		</defs>
+	</svg>
+</div>
+</div>
+<script>
+(function() {
+  const snippet = document.currentScript.previousElementSibling;
+  snippet.dispatchEvent( new CustomEvent( "ck:snippet-transform", { bubbles: true, detail: { snippet } } ) );
+})();
+</script>
+<div class="doc live-snippet live-snippet--normal"><style>
+	body, html {
+		overflow-x: clip;
+	}
+
+	.editor {
+		/* border: #ccced1 1px solid; */
+		margin-top: 10px;
+	}
+
+	.editor .ck.ck-editor__editable:not(.ck-editor__nested-editable):not(.ck-focused) {
+		border-color: var(--ck-color-border-container);
+	}
+
+	.boxes {
+		margin-top: 10px;
+		display: flex;
+	}
+
+	.box {
+		margin-top: 0px;
+		width: 50%;
+	}
+
+	/*
+		Make the editable "fill" the whole box.
+		The box will grow if the other box grows too.
+		This makes the whole box "clickable".
+	 */
+	.box .ck-editor__editable {
+		height: 100%;
+	}
+
+	.box-left {
+		margin-right: 10px;
+	}
+
+	/*
+		When toolbar receives this class, it becomes sticky.
+		If the toolbar would be scrolled outside of the visible area,
+		instead it is kept at the top edge of the window.
+	 */
+	#toolbar.sticky {
+		position: sticky;
+		top: 100px;
+		z-index: 10;
+	}
+</style>
+
+<div id="toolbar"></div>
+<!--
+	Wrapping the structure inside a pair of
+	contenteditable="true" + contenteditable="false" elements
+	is required to provide proper caret handling when
+	using arrow keys at the start and end of an editable area.
+
+	You can skip them if you don't want to move the
+	caret between editable areas using arrow keys.
+!-->
+<div contenteditable="true">
+	<div contenteditable="false">
+		<div class="editor">
+			<div id="header">
+				<h2>Gone traveling</h2>
+				<h3>Monthly travel news and inspiration</h3>
+			</div>
+		</div>
+		<div class="editor">
+			<div class="ck ck-content" id="content">
+				<h3>Destination of the Month</h3>
+
+				<figure class="image image-style-side">
+					<img alt="Picture of a sunlit facade of a Maltan building." src="../../assets/img/malta.jpg" srcset="../../assets/img/malta.jpg, ../../assets/img/malta_2x.jpg 2x">
+					<figcaption>It's siesta time in Valletta.</figcaption>
+				</figure>
+
+				<h4>Valletta</h4>
+
+				<p>The capital city of <a href="https://en.wikipedia.org/wiki/Malta" target="_blank" rel="external">Malta</a> is the top destination this summer. It’s home to cutting-edge contemporary architecture, baroque masterpieces, delicious local cuisine, and at least 8 months of sun. It’s also a top destination for filmmakers, so you can take a tour through locations familiar to you from Game of Thrones, Gladiator, Troy, and many more.</p>
+			</div>
+		</div>
+		<div class="boxes">
+			<div class="box box-left editor">
+				<div id="left-side">
+					<h3>The three greatest things you learn from traveling</h3>
+					<p><a href="#">Find out more</a></p>
+				</div>
+			</div>
+			<div class="box box-right editor">
+				<div id="right-side">
+					<h3>Walking the capitals of Europe: Warsaw</h3>
+					<p><a href="#">Find out more</a></p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+<script>
+(function() {
+  const snippet = document.currentScript.previousElementSibling;
+  snippet.dispatchEvent( new CustomEvent( "ck:snippet-transform", { bubbles: true, detail: { snippet } } ) );
+})();
+</script>
+<div class="doc b-heading"><h2 id="editor-example-configuration" class="doc b-h2">Editor example configuration</h2><a class="b-link c-heading-link js-heading-link doc" href="#editor-example-configuration" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Check out the <a href=../../getting-started/setup/editor-types.html#multi-root-editor class="doc b-link">Editor types</a> guide to learn more about implementing this kind of editor. You will find implementation steps there. To learn how to configure individual roots to accept different content — for example, an inline-only title alongside a block content body — see the <a href=../../getting-started/setup/root-types.html class="doc b-link">Root types</a> guide. You can see this example editor’s code below.</p>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">View editor configuration script</summary>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import {
+    MultiRootEditor,
+    Essentials,
+    Bold,
+    Italic,
+    Heading,
+    Link,
+    Table,
+    MediaEmbed,
+    List,
+    Indent
+} from 'ckeditor5';
+
+import 'ckeditor5/ckeditor5.css';
+
+MultiRootEditor
+    .create( {
+        licenseKey: 'GPL', // Or '<YOUR_LICENSE_KEY>'.
+        plugins: [
+            Essentials,
+            Heading,
+            Bold,
+            Italic,
+            Link,
+            Table,
+            MediaEmbed,
+            List,
+            Indent
+        ],
+        toolbar: {
+            items: [
+                'undo', 'redo',
+                '|', 'heading',
+                '|', 'bold', 'italic',
+                '|', 'link', 'insertTable', 'mediaEmbed',
+                '|', 'bulletedList', 'numberedList', 'outdent', 'indent'
+            ]
+        },
+        roots: {
+            header: {
+                element: document.querySelector( '#header' ),
+            },
+            content: {
+                element: document.querySelector( '#content' ),
+            },
+            leftSide: {
+                element: document.querySelector( '#left-side' ),
+            },
+            rightSide: {
+                element: document.querySelector( '#right-side' )
+            }
+        }
+    } )
+    .then( editor => {
+        window.editor = editor;
+
+        // Append toolbar to a proper container.
+        const toolbarContainer = document.querySelector( '#toolbar' );
+        toolbarContainer.appendChild( editor.ui.view.toolbar.element );
+
+        // Make toolbar sticky when the editor is focused.
+        editor.ui.focusTracker.on( 'change:isFocused', () => {
+            if ( editor.ui.focusTracker.isFocused ) {
+                toolbarContainer.classList.add( 'sticky' );
+            } else {
+                toolbarContainer.classList.remove( 'sticky' );
+            }
+        } );
+    } )
+    .catch( error => {
+        console.error( 'There was a problem initializing the editor.', error );
+    } );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	MultiRootEditor,</span></span>
+<span class="line"><span style="color:#24292E">	Essentials,</span></span>
+<span class="line"><span style="color:#24292E">	Bold,</span></span>
+<span class="line"><span style="color:#24292E">	Italic,</span></span>
+<span class="line"><span style="color:#24292E">	Heading,</span></span>
+<span class="line"><span style="color:#24292E">	Link,</span></span>
+<span class="line"><span style="color:#24292E">	Table,</span></span>
+<span class="line"><span style="color:#24292E">	MediaEmbed,</span></span>
+<span class="line"><span style="color:#24292E">	List,</span></span>
+<span class="line"><span style="color:#24292E">	Indent</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'ckeditor5/ckeditor5.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">MultiRootEditor</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		licenseKey: </span><span style="color:#032F62">'GPL'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Or '&#x3C;YOUR_LICENSE_KEY>'.</span></span>
+<span class="line"><span style="color:#24292E">		plugins: [</span></span>
+<span class="line"><span style="color:#24292E">			Essentials,</span></span>
+<span class="line"><span style="color:#24292E">			Heading,</span></span>
+<span class="line"><span style="color:#24292E">			Bold,</span></span>
+<span class="line"><span style="color:#24292E">			Italic,</span></span>
+<span class="line"><span style="color:#24292E">			Link,</span></span>
+<span class="line"><span style="color:#24292E">			Table,</span></span>
+<span class="line"><span style="color:#24292E">			MediaEmbed,</span></span>
+<span class="line"><span style="color:#24292E">			List,</span></span>
+<span class="line"><span style="color:#24292E">			Indent</span></span>
+<span class="line"><span style="color:#24292E">		],</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: {</span></span>
+<span class="line"><span style="color:#24292E">			items: [</span></span>
+<span class="line"><span style="color:#032F62">				'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'heading'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'link'</span><span style="color:#24292E">, </span><span style="color:#032F62">'insertTable'</span><span style="color:#24292E">, </span><span style="color:#032F62">'mediaEmbed'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">				'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bulletedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'numberedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'outdent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'indent'</span></span>
+<span class="line"><span style="color:#24292E">			]</span></span>
+<span class="line"><span style="color:#24292E">		},</span></span>
+<span class="line"><span style="color:#24292E">		roots: {</span></span>
+<span class="line"><span style="color:#24292E">			header: {</span></span>
+<span class="line"><span style="color:#24292E">				element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#header'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">			},</span></span>
+<span class="line"><span style="color:#24292E">			content: {</span></span>
+<span class="line"><span style="color:#24292E">				element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#content'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">			},</span></span>
+<span class="line"><span style="color:#24292E">			leftSide: {</span></span>
+<span class="line"><span style="color:#24292E">				element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#left-side'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">			},</span></span>
+<span class="line"><span style="color:#24292E">			rightSide: {</span></span>
+<span class="line"><span style="color:#24292E">				element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#right-side'</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">then</span><span style="color:#24292E">( </span><span style="color:#E36209">editor</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		window.editor </span><span style="color:#D73A49">=</span><span style="color:#24292E"> editor;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Append toolbar to a proper container.</span></span>
+<span class="line"><span style="color:#D73A49">		const</span><span style="color:#005CC5"> toolbarContainer</span><span style="color:#D73A49"> =</span><span style="color:#24292E"> document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#toolbar'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">		toolbarContainer.</span><span style="color:#6F42C1">appendChild</span><span style="color:#24292E">( editor.ui.view.toolbar.element );</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">		// Make toolbar sticky when the editor is focused.</span></span>
+<span class="line"><span style="color:#24292E">		editor.ui.focusTracker.</span><span style="color:#6F42C1">on</span><span style="color:#24292E">( </span><span style="color:#032F62">'change:isFocused'</span><span style="color:#24292E">, () </span><span style="color:#D73A49">=></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#D73A49">			if</span><span style="color:#24292E"> ( editor.ui.focusTracker.isFocused ) {</span></span>
+<span class="line"><span style="color:#24292E">				toolbarContainer.classList.</span><span style="color:#6F42C1">add</span><span style="color:#24292E">( </span><span style="color:#032F62">'sticky'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">			} </span><span style="color:#D73A49">else</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">				toolbarContainer.classList.</span><span style="color:#6F42C1">remove</span><span style="color:#24292E">( </span><span style="color:#032F62">'sticky'</span><span style="color:#24292E"> );</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"><span style="color:#24292E">		} );</span></span>
+<span class="line"><span style="color:#24292E">	} )</span></span>
+<span class="line"><span style="color:#24292E">	.</span><span style="color:#6F42C1">catch</span><span style="color:#24292E">( </span><span style="color:#E36209">error</span><span style="color:#D73A49"> =></span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">		console.</span><span style="color:#6F42C1">error</span><span style="color:#24292E">( </span><span style="color:#032F62">'There was a problem initializing the editor.'</span><span style="color:#24292E">, error );</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">View editor content listing</summary>
+<div class="c-code-block c-code-block--html" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="<div id=&quot;toolbar&quot;></div>
+<!--
+    Wrapping the structure inside a pair of
+    contenteditable=&quot;true&quot; + contenteditable=&quot;false&quot; elements
+    is required to provide proper caret handling when
+    using arrow keys at the start and end of an editable area.
+
+    You can skip them if you don't want to move the
+    caret between editable areas using arrow keys.
+!-->
+<div contenteditable=&quot;true&quot;>
+    <div contenteditable=&quot;false&quot;>
+        <div class=&quot;editor&quot;>
+            <div id=&quot;header&quot;>
+                Header content is inserted here.
+            </div>
+        </div>
+        <div class=&quot;editor&quot;>
+            <div id=&quot;content&quot;>
+                Main content is inserted here.
+            </div>
+        </div>
+        <div class=&quot;boxes&quot;>
+            <div class=&quot;box box-left editor&quot;>
+                <div id=&quot;left-side&quot;>
+                    Left-side box content is inserted here.
+                </div>
+            </div>
+            <div class=&quot;box box-right editor&quot;>
+                <div id=&quot;right-side&quot;>
+                    Right-side box content is inserted here.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .editor {
+        border: #ccced1 1px solid;
+        margin-top: 10px;
+    }
+
+    .boxes {
+        margin-top: 10px;
+        display: flex;
+    }
+
+    .box {
+        margin-top: 0px;
+        width: 50%;
+    }
+
+    /*
+        Make the editable &quot;fill&quot; the whole box.
+        The box will grow if the other box grows too.
+        This makes the whole box &quot;clickable&quot;.
+    */
+    .box .ck-editor__editable {
+        height: 100%;
+    }
+
+    .box-left {
+        margin-right: 10px;
+    }
+
+    /*
+        When toolbar receives this class, it becomes sticky.
+        If the toolbar would be scrolled outside of the visible area,
+        instead it is kept at the top edge of the window.
+    */
+    #toolbar.sticky {
+        position: sticky;
+        top: 0px;
+        z-index: 10;
+    }
+</style>
+"><pre class="shiki html github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="html"><span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"toolbar"</span><span style="color:#24292E">>&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6A737D">&#x3C;!--</span></span>
+<span class="line"><span style="color:#6A737D">	Wrapping the structure inside a pair of</span></span>
+<span class="line"><span style="color:#6A737D">	contenteditable="true" + contenteditable="false" elements</span></span>
+<span class="line"><span style="color:#6A737D">	is required to provide proper caret handling when</span></span>
+<span class="line"><span style="color:#6A737D">	using arrow keys at the start and end of an editable area.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	You can skip them if you don't want to move the</span></span>
+<span class="line"><span style="color:#6A737D">	caret between editable areas using arrow keys.</span></span>
+<span class="line"><span style="color:#6A737D">!--></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> contenteditable</span><span style="color:#24292E">=</span><span style="color:#032F62">"true"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> contenteditable</span><span style="color:#24292E">=</span><span style="color:#032F62">"false"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"header"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				Header content is inserted here.</span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"content"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				Main content is inserted here.</span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"boxes"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"box box-left editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"left-side"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					Left-side box content is inserted here.</span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> class</span><span style="color:#24292E">=</span><span style="color:#032F62">"box box-right editor"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;</span><span style="color:#22863A">div</span><span style="color:#6F42C1"> id</span><span style="color:#24292E">=</span><span style="color:#032F62">"right-side"</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">					Right-side box content is inserted here.</span></span>
+<span class="line"><span style="color:#24292E">				&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">			&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">		&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">	&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">div</span><span style="color:#24292E">></span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">&#x3C;</span><span style="color:#22863A">style</span><span style="color:#24292E">></span></span>
+<span class="line"><span style="color:#6F42C1">	.editor</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		border</span><span style="color:#24292E">: </span><span style="color:#005CC5">#ccced1</span><span style="color:#005CC5"> 1</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		margin-top</span><span style="color:#24292E">: </span><span style="color:#005CC5">10</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.boxes</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-top</span><span style="color:#24292E">: </span><span style="color:#005CC5">10</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		display</span><span style="color:#24292E">: </span><span style="color:#005CC5">flex</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.box</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-top</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		width</span><span style="color:#24292E">: </span><span style="color:#005CC5">50</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/*</span></span>
+<span class="line"><span style="color:#6A737D">		Make the editable "fill" the whole box.</span></span>
+<span class="line"><span style="color:#6A737D">		The box will grow if the other box grows too.</span></span>
+<span class="line"><span style="color:#6A737D">		This makes the whole box "clickable".</span></span>
+<span class="line"><span style="color:#6A737D">	*/</span></span>
+<span class="line"><span style="color:#6F42C1">	.box</span><span style="color:#6F42C1"> .ck-editor__editable</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		height</span><span style="color:#24292E">: </span><span style="color:#005CC5">100</span><span style="color:#D73A49">%</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6F42C1">	.box-left</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		margin-right</span><span style="color:#24292E">: </span><span style="color:#005CC5">10</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">	/*</span></span>
+<span class="line"><span style="color:#6A737D">		When toolbar receives this class, it becomes sticky.</span></span>
+<span class="line"><span style="color:#6A737D">		If the toolbar would be scrolled outside of the visible area,</span></span>
+<span class="line"><span style="color:#6A737D">		instead it is kept at the top edge of the window.</span></span>
+<span class="line"><span style="color:#6A737D">	*/</span></span>
+<span class="line"><span style="color:#6F42C1">	#toolbar.sticky</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">		position</span><span style="color:#24292E">: </span><span style="color:#005CC5">sticky</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		top</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#005CC5">		z-index</span><span style="color:#24292E">: </span><span style="color:#005CC5">10</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">	}</span></span>
+<span class="line"><span style="color:#24292E">&#x3C;/</span><span style="color:#22863A">style</span><span style="color:#24292E">></span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<div class="doc b-heading"><h2 id="setting-and-reading-editor-data" class="doc b-h2">Setting and reading editor data</h2><a class="b-link c-heading-link js-heading-link doc" href="#setting-and-reading-editor-data" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Please note that setting and reading the editor data is different for multi-root editor.</p>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">Pass an object when setting the editor data</summary>
+<p class="doc b-paragraph">Setting the data using <code class="doc b-inline-code">editor.setData()</code>:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="    editor.setData( {
+        header: '<p>Content for header part.</p>',
+        content: '<p>Content for main part.</p>',
+        leftSide: '<p>Content for left-side box.</p>',
+        rightSide: '<p>Content for right-side box.</p>'
+    } );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.</span><span style="color:#6F42C1">setData</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">		header: </span><span style="color:#032F62">'&#x3C;p>Content for header part.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">		content: </span><span style="color:#032F62">'&#x3C;p>Content for main part.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">		leftSide: </span><span style="color:#032F62">'&#x3C;p>Content for left-side box.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">		rightSide: </span><span style="color:#032F62">'&#x3C;p>Content for right-side box.&#x3C;/p>'</span></span>
+<span class="line"><span style="color:#24292E">	} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Setting the data through <code class="doc b-inline-code">config.roots.&lt;root name&gt;.initialData</code>:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="    MultiRootEditor.create(
+        {
+            roots: {
+                header: {
+                    initialData: '<p>Content for header part.</p>',
+                    element: document.querySelector( '#header' )
+                },
+                content: {
+                    initialData: '<p>Content for main part.</p>',
+                    element: document.querySelector( '#content' )
+                },
+                leftSide: {
+                    initialData: '<p>Content for left-side box.</p>',
+                    element: document.querySelector( '#left-side' )
+                },
+                rightSide: {
+                    initialData: '<p>Content for right-side box.</p>',
+                    element: document.querySelector( '#right-side' )
+                }
+            }
+        }
+    );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">MultiRootEditor.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">(</span></span>
+<span class="line"><span style="color:#24292E">		{</span></span>
+<span class="line"><span style="color:#24292E">			roots: {</span></span>
+<span class="line"><span style="color:#24292E">				header: {</span></span>
+<span class="line"><span style="color:#24292E">					initialData: </span><span style="color:#032F62">'&#x3C;p>Content for header part.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#header'</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">				},</span></span>
+<span class="line"><span style="color:#24292E">				content: {</span></span>
+<span class="line"><span style="color:#24292E">					initialData: </span><span style="color:#032F62">'&#x3C;p>Content for main part.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#content'</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">				},</span></span>
+<span class="line"><span style="color:#24292E">				leftSide: {</span></span>
+<span class="line"><span style="color:#24292E">					initialData: </span><span style="color:#032F62">'&#x3C;p>Content for left-side box.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#left-side'</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">				},</span></span>
+<span class="line"><span style="color:#24292E">				rightSide: {</span></span>
+<span class="line"><span style="color:#24292E">					initialData: </span><span style="color:#032F62">'&#x3C;p>Content for right-side box.&#x3C;/p>'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#24292E">					element: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#right-side'</span><span style="color:#24292E"> )</span></span>
+<span class="line"><span style="color:#24292E">				}</span></span>
+<span class="line"><span style="color:#24292E">			}</span></span>
+<span class="line"><span style="color:#24292E">		}</span></span>
+<span class="line"><span style="color:#24292E">	);</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">Specify root name when obtaining the data</summary>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="    editor.getData( { rootName: 'leftSide' } ); // -> '<p>Content for left-side box.</p>'
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#24292E">editor.</span><span style="color:#6F42C1">getData</span><span style="color:#24292E">( { rootName: </span><span style="color:#032F62">'leftSide'</span><span style="color:#24292E"> } ); </span><span style="color:#6A737D">// -> '&#x3C;p>Content for left-side box.&#x3C;/p>'</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<p class="doc b-paragraph">Learn more about using the multi-root editor in its <a href=../../api/module_editor-multi-root_multirooteditor-MultiRootEditor.html class="doc b-link">API documentation</a>.</p>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22examples%2Fbuilds%2Fmulti-root-editor.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div></div></body></html>

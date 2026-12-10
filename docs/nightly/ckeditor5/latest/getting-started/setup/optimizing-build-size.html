@@ -1,0 +1,857 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Optimizing build size | CKEditor 5 Documentation</title><meta name="description" content="Learn how to optimize your CKEdiotr 5 build."><meta name="twitter:card" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta name="twitter:site" content="@ckeditor"><meta property="og:title" content="Optimizing build size | CKEditor 5 Documentation"><meta property="og:description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><meta property="og:type" content="website"><meta property="og:url" content="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/optimizing-build-size.html"><meta property="DC.language" content="en"><meta property="DC.publisher" content="CKSource"><meta property="DC.creator" content="CKEditor"><meta property="DC.title" content="Optimizing build size | CKEditor 5 Documentation"><meta property="DC.format" content="text/html"><meta property="DC.type" content="Text"><meta property="DC.description" content="Learn to install and configure CKEditor 5. Work with the CKEditor 5 Framework, customize it, create plugins, and custom editors. Includes API reference."><link rel="canonical" href="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/optimizing-build-size.html"><link rel="preload" href="../../../../assets/12.2.0/gloria/css/styles.css" as="style"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Public_Sans/PublicSans-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="preload" href="../../../../assets/12.2.0/gloria/fonts/Mulish/Mulish-Italic-VariableFont_wght.woff2" as="font" crossorigin="anonymous"><link rel="modulepreload" href="../../../../assets/12.2.0/gloria/scripts/app.js"><link rel="preload" href="../../assets/styles.css" as="style"><script>const hostname = window.location.hostname;
+const isProductionHost = hostname === 'ckeditor.com' || hostname === 'ckeditor5.github.io';
+
+if ( isProductionHost ) {
+	window.sentryOnLoad = function () {
+		Sentry.init( {
+			environment: 'nightly',
+			integrations: [
+				Sentry.browserTracingIntegration(),
+				Sentry.replayIntegration()
+			],
+			tracesSampleRate: 1.0,
+			tracePropagationTargets: [
+				'https://ckeditor.com/docs',
+				'https://ckeditor5.github.io/docs/nightly'
+			],
+			replaysSessionSampleRate: 0,
+			replaysOnErrorSampleRate: 0,
+			initialScope: scope => {
+				scope.setTags( {
+					CKEDITOR_VERSION: typeof CKEDITOR_VERSION !== 'undefined' ? CKEDITOR_VERSION : '(none)',
+					CKBOX_VERSION: typeof CKBox !== 'undefined' ? CKBox.version : '(none)',
+				} );
+			}
+		} );
+	};
+
+	const script = document.createElement( 'script' );
+	script.src = 'https://js-de.sentry-cdn.com/12b5ff4d03626bea09113fa6770907d9.min.js';
+	script.crossOrigin = 'anonymous';
+	document.head.prepend( script );
+}</script><script>window.umberto = {
+	afterReady( callback ) {
+		( this._afterReadyCallbacks = this._afterReadyCallbacks || [] ).push( callback );
+	}
+};</script><script type="module" src="../../../../assets/12.2.0/gloria/scripts/app.js"></script><link rel="icon" type="image/png" href="../../assets/img/favicons/16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="../../assets/img/favicons/32x32.png" sizes="32x32"><link rel="icon" type="image/png" href="../../assets/img/favicons/96x96.png" sizes="96x96"><link rel="apple-touch-icon" type="image/png" href="../../assets/img/favicons/200x200.png"><link rel="stylesheet" href="../../../../assets/12.2.0/gloria/css/styles.css" type="text/css" media="all"><link rel="stylesheet" href="../../assets/styles.css" type="text/css"><script>if ( ["ckeditor5.github.io"].indexOf( location.hostname ) !== -1 ) {
+	( function ( w, d, e, u, a, b ) {
+		a = d.createElement( e );
+		b = d.getElementsByTagName( e )[ 0 ];
+		a.async = 1;
+		a.src = u;
+		b.parentNode.insertBefore( a, b )
+	} )( window, document, 'script', 'https://www.googletagmanager.com/gtag/js?id=G-H2PK3PSE3F' );
+	window.dataLayer = window.dataLayer || [];
+
+	function gtag() {
+		dataLayer.push( arguments );
+	}
+
+	gtag( 'js', new Date() );
+	gtag( 'config', 'G-H2PK3PSE3F' );
+}</script><meta name="permalink-disable-domains" content="ckeditor5.github.io,fake.ckeditor.com,localhost,127.0.0.1"><meta name="project-version" content="49.2.0"><meta name="project-slug" content="ckeditor5"><meta name="generator" content="Hexo 8.1.2"></head><body class="l-layout js-layout"><div class="c-header-bar js-header-bar c-header-bar--warning" role="region" aria-label="Nightly build documentation"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--exclamation-circle" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">NIGHTLY</span></span><span class="c-header-bar__message"><span>You're viewing the nightly build documentation.</span>&nbsp;<a class="b-link u-text-decoration--underline" href="https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/optimizing-build-size.html" data-skip-validation="">Go to the stable version.</a></span></div><script>(function() {
+	document.addEventListener( 'DOMContentLoaded', () => {
+		if ( !/\/ckeditor5\/lts-v\d+(?:\/|$)/.test( window.location.pathname ) ) {
+			return;
+		}
+
+		if ( document.querySelector( '.c-header-bar--lts' ) ) {
+			return;
+		}
+
+		document.querySelector( '.c-header-bar[aria-label="Legacy documentation warning"]' )?.remove();
+
+		const insertionPoint = document.querySelector( '.js-header-bar, .js-header' );
+
+		if ( !insertionPoint?.parentNode ) {
+			return;
+		}
+
+		const latestUrl = new URL( window.location.href );
+
+		latestUrl.pathname = latestUrl.pathname.replace( /\/ckeditor5\/lts-v\d+(?=\/|$)/, '/ckeditor5/latest' );
+		latestUrl.hash = '';
+
+		const banner = document.createElement( 'div' );
+
+		banner.innerHTML = `
+			<div class="c-header-bar c-header-bar--lts js-header-bar" role="region" aria-label="LTS documentation">
+				<span class="c-icon-message u-font-weight--bold">
+					<span class="c-icon-message__icon">
+						<svg-icon icon="exclamation-circle" size="lg" aria-hidden="true"></svg-icon>
+					</span>
+					<span class="c-icon-message__content">LTS</span>
+				</span>
+				<span class="c-header-bar__message">
+					<span>You're in the Long Term Support Edition documentation.&nbsp;</span>
+					<a class="b-link u-text-decoration--underline" href="${ latestUrl.toString() }">Go to the latest version of the standard edition.</a>
+				</span>
+			</div>
+		`.trim();
+
+		insertionPoint.parentNode.insertBefore( banner.firstElementChild, insertionPoint );
+
+		if ( window.umberto?.Header?.the ) {
+			window.umberto.Header.the.dispatchHeaderResizeEvent();
+		}
+	}, { once: true } );
+})();</script><div class="c-header-bar js-header-bar c-header-bar--info-gradient c-header-bar--closeable" role="region" aria-label="Promotional bar" data-state-storage-key="header-promobar"><span class="c-icon-message u-font-weight--bold"><span class="c-icon-message__icon"><i class="c-icon u-text--lg c-icon--premium" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content">WEBINAR</span></span><span class="b-prose">No AI, your AI, or a team of agents: Introducing CKEditor Editing Toolkit. <a target="_blank" href="https://app.zuddl.com/p/a/event/a87af204-6130-4a81-b07a-0bb0809a8cb7?utm_campaign=ckeditor_editing_toolkit&utm_source=documentation_banner&utm_medium=referral">REGISTER NOW!</a></span><button class="c-button c-button--base c-button--square c-header-bar__close" type="button" aria-label="Close"><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></div><script>(function() {
+	try {
+		const stored = localStorage.getItem('gloria-closed-header-bars');
+
+		if (!stored) {
+			return;
+		}
+
+		const closedBar = JSON.parse(stored).__data['header-promobar'];
+
+		if (closedBar) {
+			document.currentScript.previousElementSibling.classList.add('is-hidden');
+		}
+	} catch (e) {
+		// Silent fail for localStorage errors
+	}
+})();</script><header class="c-header js-header l-layout__header" aria-label="Page header"><div class="c-header__mobile l-hide-desktop"><div class="c-header__mobile-brand"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a></div><div class="c-header__mobile-actions"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><button class="c-button c-button--toolbar c-button--base c-button--square c-header__mobile-menu-button js-toggle-mobile-overlay" id="mobile-menu-button" type="button" aria-label="Toggle mobile menu" aria-controls="mobile-menu" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--menu" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--close" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-close" data-skip-validation=""></use></svg></i></button></div></div><div class="c-header__desktop l-hide-mobile"><div class="c-header__brand-row"><div class="c-header__brand-row-selector u-flex-horizontal u-align-items-center"><a class="b-link u-display-inline-flex" title="Navigate to the CKEditor homepage" href="https://ckeditor.com"><img class="c-header__brand-logo" src="../../../../assets/12.2.0/gloria/img/ckeditor-logo.svg" alt="CKEditor" width="193" height="36"/></a><span class="c-header__divider"></span><div class="c-dropdown c-menu-dropdown" id="header--project-select" data-preferred-direction="down"><button class="c-button c-button--base c-menu-dropdown__button" type="button" aria-controls="header--project-select-content" aria-haspopup="true" aria-expanded="false"><span class="c-button__label">CKEditor 5<span class="a11y-sr-only"> (with chevron-right icon)</span></span><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><i class="c-icon c-icon--chevron-right" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i></button><ol class="b-reset-list c-dropdown__content u-drop-shadow-1" id="header--project-select-content" role="menu" aria-hidden="true"><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item is-active" role="menuitem" href="../../../latest/index.html" data-project-key="/ckeditor5/latest" tabindex="-1"><span>CKEditor 5</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="https://ckeditor.com/docs/ckeditor5/lts-v47/index.html" rel="nofollow" data-project-key="/ckeditor5/lts-v47" tabindex="-1"><span>CKEditor 5 LTS Edition</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../cs/latest/index.html" data-project-key="/cs/latest" tabindex="-1"><span>Cloud Services</span></a></li><li class="c-dropdown__list-item"><a class="b-reset-link c-dropdown__item" role="menuitem" href="../../../../ckbox/latest/index.html" data-project-key="/ckbox/latest" tabindex="-1"><span>CKBox</span></a></li></ol></div><script>(function() {
+	const script = document.currentScript;
+	const getProjectKey = pathname => {
+		const segments = pathname.split( '/' ).filter( Boolean );
+
+		if ( segments[ 0 ] === 'docs' ) {
+			segments.shift();
+		}
+
+		const [ slug, rawChannel ] = segments;
+		const channel = /^\d+\.\d+\.\d+$/.test( rawChannel || '' ) ? 'latest' : ( rawChannel || 'latest' );
+
+		return slug ? `/${ slug }/${ channel }` : '';
+	};
+
+	document.addEventListener( 'DOMContentLoaded', () => {
+		const dropdown = script?.previousElementSibling;
+		const currentProjectKey = getProjectKey( window.location.pathname );
+
+		if ( !dropdown || !currentProjectKey ) {
+			return;
+		}
+
+		const items = Array.from( dropdown.querySelectorAll( '.c-dropdown__item[data-project-key]' ) );
+		const activeItem = items.find( item => item.dataset.projectKey === currentProjectKey );
+
+		if ( !activeItem ) {
+			return;
+		}
+
+		for ( const item of items ) {
+			item.classList.toggle( 'is-active', item === activeItem );
+		}
+
+		const labelElement = dropdown.querySelector( '.c-menu-dropdown__button .c-button__label' );
+		const labelText = activeItem.querySelector( 'span' )?.textContent?.trim() || activeItem.textContent.trim();
+
+		if ( labelElement && labelText ) {
+			labelElement.textContent = labelText;
+		}
+	}, { once: true } );
+})();</script></div><div class="c-header__brand-row-toolbar u-flex-horizontal u-align-items-center"><div class="c-algolia-search js-algolia-search" data-algolia-search-config="{&quot;apiKey&quot;:&quot;fc463c26455365ad403d5ec51796cd73&quot;,&quot;appId&quot;:&quot;BH4D9OD16A&quot;,&quot;indexName&quot;:&quot;ckeditor_nightly&quot;,&quot;disableUserPersonalization&quot;:true,&quot;insights&quot;:true,&quot;searchParameters&quot;:{&quot;hitsPerPage&quot;:250,&quot;attributesToRetrieve&quot;:&quot;*&quot;},&quot;translations&quot;:{&quot;modal&quot;:{&quot;searchBox&quot;:{&quot;cancelButtonText&quot;:&quot;✕&quot;}}}}" data-algolia-search-filters="{&quot;slug&quot;:&quot;ckeditor5&quot;,&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}" data-algolia-search-boost="{&quot;tags&quot;:[&quot;getting-started&quot;,&quot;features&quot;,&quot;examples&quot;,&quot;framework&quot;,&quot;api&quot;,&quot;updating&quot;,&quot;support&quot;]}"></div><a class="c-button c-button--secondary c-button--base" href="https://portal.ckeditor.com/checkout?plan=free" target="_blank"><i class="c-icon c-icon--export" aria-hidden="true"><svg role="img" viewBox="0 0 34 34"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-export" data-skip-validation=""></use></svg></i><span class="c-spacer" style="--spacer-width:2;" aria-hidden="true"></span><span class="c-button__label">Sign up<span class="a11y-sr-only"> (with export icon)</span></span></a></div></div><nav class="c-header__nav-row" aria-label="Main navigation"><ol class="b-reset-list c-nav-links" aria-label="Navigation Links (left)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced c-nav-links__item--active" href="../index.html"><span class="c-nav-links__item-text">Getting started</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../features/index.html"><span class="c-nav-links__item-text">Features</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../examples/index.html"><span class="c-nav-links__item-text">Examples</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../framework/index.html"><span class="c-nav-links__item-text">Framework</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../api/index.html"><span class="c-nav-links__item-text">API</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--spaced js-link-preload" href="../../updating/index.html"><span class="c-nav-links__item-text">Updating</span></a></li></ol><ol class="b-reset-list c-nav-links c-nav-links--suffix" aria-label="Navigation Links (right)"><li><a class="b-link c-nav-links__item c-nav-links__item--spaced" href="../../support/index.html"><span class="c-nav-links__item-text">Support</span></a></li><li><a class="b-link c-nav-links__item c-nav-links__item--icon-only c-nav-links__item--align-right" href="https://github.com/ckeditor/ckeditor5" target="_blank" title="CKEditor 5 GitHub repository" aria-label="CKEditor 5 GitHub repository"><span class="c-nav-links__item-text"><i class="c-icon u-text--lg c-icon--github" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-github" data-skip-validation=""></use></svg></i></span></a></li></ol></nav></div></header><div class="c-mobile-overlay l-hide-desktop js-mobile-overlay" id="mobile-menu" role="dialog" aria-labelledby="mobile-menu-button" aria-hidden="true" aria-modal="true" tabindex="-1" data-headless="false"><div class="c-mobile-overlay__content"><div class="c-mobile-nav" data-initial-slide-id="getting-started-categories" data-active-group-id="getting-started" data-mark-active-project="true" data-src="../../assets/mobile-nav.html"><div class="c-mobile-nav__status"><p class="c-mobile-nav__status-message js-mobile-nav-status-message" role="status" data-loading-message="Loading the menu…" data-error-message="The menu could not be loaded."></p><button class="c-button c-button--secondary c-button--base is-hidden js-mobile-nav-retry" type="button"><span class="c-button__label">Try again</span></button></div></div></div></div><div class="l-layout__container"><aside class="c-sidebar js-sidebar"><nav class="c-sidebar__nav c-sidebar__nav--loading"><ul class="b-reset-list c-nav-tree js-nav-tree"><li><a class="b-reset-link c-nav-tree__link" href="../index.html" title="Quick start"><span class="c-nav-tree__guide-title">Quick start</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../ai-coding-agents.html" title="Build with AI ✨"><span class="c-nav-tree__guide-title">Build with AI ✨</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Installation"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Installation</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="installation" style="--level:1;"><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Cloud (CDN)"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Cloud (CDN)</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="cloud" style="--level:2;"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/quick-start.html" title="Vanilla JS"><span class="c-nav-tree__guide-title">Vanilla JS</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse React"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">React</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="react-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/react/react-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/react/react-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Angular"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Angular</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="angular-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/angular/angular-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/angular/angular-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/next-js.html" title="Next.js"><span class="c-nav-tree__guide-title">Next.js</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/nuxt.html" title="Nuxt"><span class="c-nav-tree__guide-title">Nuxt</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vuejs-v2.html" title="Vue.js 2.x"><span class="c-nav-tree__guide-title">Vue.js 2.x</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Vue.js 3+"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Vue.js 3+</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="vuejs-v3-cdn" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vue/vue-default-cdn.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/vue/vue-multiroot-cdn.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/laravel.html" title="Laravel"><span class="c-nav-tree__guide-title">Laravel</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/dotnet.html" title=".NET"><span class="c-nav-tree__guide-title">.NET</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/salesforce.html" title="Salesforce"><span class="c-nav-tree__guide-title">Salesforce</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/svelte.html" title="Svelte"><span class="c-nav-tree__guide-title">Svelte</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/spring-boot.html" title="Spring Boot"><span class="c-nav-tree__guide-title">Spring Boot</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/electron.html" title="Electron"><span class="c-nav-tree__guide-title">Electron</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/cloud/jquery.html" title="jQuery"><span class="c-nav-tree__guide-title">jQuery</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Self-hosted (npm/ZIP)"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Self-hosted (npm/ZIP)</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="self-hosted" style="--level:2;"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/quick-start.html" title="Vanilla JS"><span class="c-nav-tree__guide-title">Vanilla JS</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse React"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">React</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="react-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/react/react-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/react/react-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Angular"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Angular</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="angular-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/angular/angular-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/angular/angular-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/next-js.html" title="Next.js"><span class="c-nav-tree__guide-title">Next.js</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/nuxt.html" title="Nuxt"><span class="c-nav-tree__guide-title">Nuxt</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vuejs-v2.html" title="Vue.js 2.x"><span class="c-nav-tree__guide-title">Vue.js 2.x</span></a></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="false" aria-label="Expand/Collapse Vue.js 3+"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Vue.js 3+</span></button><ul class="b-reset-list c-nav-tree__nested-list c-nav-tree__nested-list--hidden" data-id="vuejs-v3-npm" style="--level:3;height: 0px"><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vue/vue-default-npm.html" title="Default integration"><span class="c-nav-tree__guide-title">Default integration</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/vue/vue-multiroot-npm.html" title="Multi-root integration"><span class="c-nav-tree__guide-title">Multi-root integration</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/laravel.html" title="Laravel"><span class="c-nav-tree__guide-title">Laravel</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/dotnet.html" title=".NET"><span class="c-nav-tree__guide-title">.NET</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/salesforce.html" title="Salesforce"><span class="c-nav-tree__guide-title">Salesforce</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/svelte.html" title="Svelte"><span class="c-nav-tree__guide-title">Svelte</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/sharepoint.html" title="SharePoint (SPFx)"><span class="c-nav-tree__guide-title">SharePoint (SPFx)</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/spring-boot.html" title="Spring Boot"><span class="c-nav-tree__guide-title">Spring Boot</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/electron.html" title="Electron"><span class="c-nav-tree__guide-title">Electron</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/self-hosted/jquery.html" title="jQuery"><span class="c-nav-tree__guide-title">jQuery</span></a></li></ul></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/css.html" title="CSS frameworks"><span class="c-nav-tree__guide-title">CSS frameworks</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../installation/drupal-real-time-collaboration.html" title="Drupal"><span class="c-nav-tree__guide-title">Drupal</span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Setup"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Setup</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="setup" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="getting-and-setting-data.html" title="Getting and setting data"><span class="c-nav-tree__guide-title">Getting and setting data</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-lifecycle.html" title="Editor lifecycle"><span class="c-nav-tree__guide-title">Editor lifecycle</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="error-handling.html" title="Error handling"><span class="c-nav-tree__guide-title">Error handling</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-types.html" title="Editor types"><span class="c-nav-tree__guide-title">Editor types</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="root-types.html" title="Root types"><span class="c-nav-tree__guide-title">Root types</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="configuration.html" title="Configuring features"><span class="c-nav-tree__guide-title">Configuring features</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="toolbar.html" title="Editor toolbar"><span class="c-nav-tree__guide-title">Editor toolbar</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="menubar.html" title="Menu bar"><span class="c-nav-tree__guide-title">Menu bar</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="ui-language.html" title="UI language"><span class="c-nav-tree__guide-title">UI language</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="content-styles.html" title="Content styles"><span class="c-nav-tree__guide-title">Content styles</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="editor-styles.html" title="Editor styles"><span class="c-nav-tree__guide-title">Editor styles</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="customizing-icons.html" title="Customizing icons"><span class="c-nav-tree__guide-title">Customizing icons</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="shadow-dom.html" title="Shadow DOM"><span class="c-nav-tree__guide-title">Shadow DOM</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="native-dialog.html" title="Native HTML dialog"><span class="c-nav-tree__guide-title">Native HTML dialog</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--status" role="status" aria-label="New or updated content"><i class="c-icon c-icon--status badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-status" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">New or updated content</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li><li><a class="b-reset-link c-nav-tree__link" href="csp.html" title="Content Security Policy (CSP)"><span class="c-nav-tree__guide-title">Content Security Policy (CSP)</span></a></li><li><a class="b-reset-link c-nav-tree__link c-nav-tree__link--active" href="" aria-current="page" title="Optimizing build size"><span class="c-nav-tree__guide-title">Optimizing build size</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="loading-cdn-resources.html" title="Loading CDN resources"><span class="c-nav-tree__guide-title">Loading CDN resources</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="using-lts-edition.html" title="Using LTS Edition"><span class="c-nav-tree__guide-title">Using LTS Edition</span><span class="c-nav-tree__badges"><span class="c-badge c-badge--premium" role="status" aria-label="Premium feature"><i class="c-icon c-icon--premium badge__icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-premium" data-skip-validation=""></use></svg></i><span class="c-tooltip-popover js-tooltip-popover" data-trigger="parent" aria-hidden="true" role="tooltip" data-position="top" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Premium feature</span><span class="c-tooltip-popover__arrow"></span></span></span></span></a></li></ul></li><li><button class="b-reset-button c-nav-tree__wrapper c-nav-tree__group js-sidebar-button" type="button" aria-expanded="true" aria-label="Expand/Collapse Licensing"><i class="c-icon c-icon--chevron-right c-nav-tree__chevron" aria-hidden="true"><svg role="img" viewBox="0 0 16 16"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-chevron-right" data-skip-validation=""></use></svg></i><span class="c-nav-tree__sub-group-title">Licensing</span></button><ul class="b-reset-list c-nav-tree__nested-list" data-id="licensing" style="--level:1;"><li><a class="b-reset-link c-nav-tree__link" href="../licensing/license-key-and-activation.html" title="License key and activation"><span class="c-nav-tree__guide-title">License key and activation</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/usage-based-billing.html" title="Usage-based billing"><span class="c-nav-tree__guide-title">Usage-based billing</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/license-and-legal.html" title="Editor license"><span class="c-nav-tree__guide-title">Editor license</span></a></li><li><a class="b-reset-link c-nav-tree__link" href="../licensing/managing-ckeditor-logo.html" title="Whitelabelling the editor"><span class="c-nav-tree__guide-title">Whitelabelling the editor</span></a></li></ul></li></ul></nav><footer class="c-sidebar__footer"><button class="c-button c-button--transparent c-button--base c-button--square js-sidebar-toggle-btn c-sidebar__toggle-button" type="button" aria-label="Toggle the sidebar"><i class="c-icon c-icon--menu-fold" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-menu-fold" data-skip-validation=""></use></svg></i><span class="c-button__label" aria-hidden="true"></span></button></footer></aside><div class="l-layout__main"><div class="l-container l-container--thin"><nav class="js-breadcrumbs c-breadcrumbs" aria-label="Breadcrumb" dir="ltr"><div class="c-breadcrumbs__wrapper"><ol class="c-breadcrumbs__list"><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../../index.html">Home</a></li><li class="c-breadcrumbs__list-item"><a class="b-link c-breadcrumbs__link" href="../index.html">Getting started</a></li><li class="c-breadcrumbs__list-item">Setup</li><li class="c-breadcrumbs__list-item c-breadcrumbs__list-item--active" aria-current="page">Optimizing build size</li></ol></div></nav><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ckeditor.com/docs/ckeditor5/latest/index.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://ckeditor.com/docs/ckeditor5/latest/getting-started/index.html"},{"@type":"ListItem","position":3,"name":"Optimizing build size","item":"https://ckeditor.com/docs/ckeditor5/latest/getting-started/setup/optimizing-build-size.html"}]}</script><main class="c-main"><div class="c-main__heading-wrapper"><h1 class="b-h1 c-main__content-title">Optimizing build size</h1><div class="c-main__content-buttons"><a class="c-button c-button--toolbar c-button--base c-button--square l-show-desktop-only" id="contribute-to-this-guide-button" href="https://github.com/ckeditor/ckeditor5/blob/master/docs/getting-started/setup/optimizing-build-size.md" target="_blank" aria-labelledby="contribute-to-this-guide-button-tooltip"><i class="c-icon c-icon--edit" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-edit" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></a><span class="c-tooltip-popover js-tooltip-popover" id="contribute-to-this-guide-button-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Contribute to this guide</span><span class="c-tooltip-popover__arrow"></span></span><button class="c-button c-button--toolbar c-button--base c-button--square c-toc__show-button js-toc-show-btn js-toc-btn-sticky" id="page-toc-toggle" type="button" aria-labelledby="page-toc-toggle-tooltip" aria-controls="page-toc" aria-haspopup="true" aria-expanded="false"><i class="c-icon c-icon--unordered-list" aria-hidden="true"><svg role="img" viewBox="0 0 14 14"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-unordered-list" data-skip-validation=""></use></svg></i><span class="c-button__label"></span></button><span class="c-tooltip-popover js-tooltip-popover" id="page-toc-toggle-tooltip" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Show the table of contents</span><span class="c-tooltip-popover__arrow"></span></span></div></div>
+<p class="doc b-paragraph">By default, the CKEditor 5 packages are well-optimized. Most of the code is tree-shakeable, meaning that most unused (or “dead”) code is removed during the build process. However, there are additional steps you can take to further optimize the build size, as the default installation methods were designed to be as developer-friendly as possible, not necessarily to produce the smallest possible build.</p>
+<p class="doc b-paragraph">The build size optimization is only possible when using the npm build and module bundler. The CDN build cannot be optimized this way, as it is intended to include all plugins, features, and styles.</p>
+<div class="doc b-heading"><h2 id="how-to-optimize-the-build-size" class="doc b-h2">How to optimize the build size</h2><a class="b-link c-heading-link js-heading-link doc" href="#how-to-optimize-the-build-size" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">To optimize the build size, you only need to make a few changes to the way you import the editor, styles, and optionally the translations, compared to what was shown in the <a href=../installation/cloud/quick-start.html class="doc b-link">Quick start</a> guide. You do not need to change anything in the editor configuration or in the way you use the editor.</p>
+<div class="doc b-heading"><h3 id="code-imports" class="doc b-h3">Code imports</h3><a class="b-link c-heading-link js-heading-link doc" href="#code-imports" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">The first step in optimizing build size is to import only the editor features you need, as adding more plugins to the editor configuration will increase build size.</p>
+<p class="doc b-paragraph">The next step is to change the way you import the editor features. Currently, you are probably importing them from the following packages:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import { /* ... */ } from 'ckeditor5';
+import { /* ... */ } from 'ckeditor5-premium-features';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { </span><span style="color:#6A737D">/* ... */</span><span style="color:#24292E"> } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5-premium-features'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">These two packages export all the editor features, and most are tree-shakeable. However, some code may be added to the build even if it is not used. To ensure that the unused code is not imported, you can import the editor features directly from the packages that contain them.</p>
+<p class="doc b-paragraph">For example, if you are using the classic editor type with the bold, italic, and table features, you can change the imports like this:</p>
+<div class="c-code-block c-code-block--diff" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="- import { ClassicEditor, Bold, Italic and Table } from 'ckeditor5';
+
++ import { ClassicEditor } from '@ckeditor/ckeditor5-editor-classic/dist/index.js';
++ import { Bold, Italic } from '@ckeditor/ckeditor5-basic-styles/dist/index.js';
++ import { Table } from '@ckeditor/ckeditor5-table/dist/index.js';
+"><pre class="shiki diff github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="diff"><span class="line"><span style="color:#B31D28">- import { ClassicEditor, Bold, Italic and Table } from 'ckeditor5';</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#22863A">+ import { ClassicEditor } from '@ckeditor/ckeditor5-editor-classic/dist/index.js';</span></span>
+<span class="line"><span style="color:#22863A">+ import { Bold, Italic } from '@ckeditor/ckeditor5-basic-styles/dist/index.js';</span></span>
+<span class="line"><span style="color:#22863A">+ import { Table } from '@ckeditor/ckeditor5-table/dist/index.js';</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="c-callout c-callout--warning" role="alert" aria-label="Warning"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--exclamation-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-exclamation-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Warning</span></span><div class="c-callout__content"><p class="doc b-paragraph">Note the <code class="doc b-inline-code">/dist/index.js</code> part of the import paths. This is important to ensure that the editor functions are imported from the correct files.</p></div></div>
+<p class="doc b-paragraph">To find the correct package names, go to the <a href=../../framework/architecture/plugins.html#plugins-and-html-output class="doc b-link">plugins and HTML output</a> guide, find the plugin name and get the file path shown under the package name.</p>
+<p class="doc b-paragraph"><img src="../../assets/img/legacy-import-1.png" loading="lazy" decoding="async" data-lightbox="true" alt="Screenshot of package name in the path." class="doc b-image"></p>
+<p class="doc b-paragraph">Alternatively, if you are using an IDE with TypeScript support, you can use the <code class="doc b-inline-code">Go to Definition</code> feature to find the package names.</p>
+<div class="doc b-heading"><h3 id="styles" class="doc b-h3">Styles</h3><a class="b-link c-heading-link js-heading-link doc" href="#styles" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Currently, you probably import one or both of the following style sheets, depending on whether or not you use the premium features:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import 'ckeditor5/ckeditor5.css';
+import 'ckeditor5-premium-features/ckeditor5-premium-features.css';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'ckeditor5/ckeditor5.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'ckeditor5-premium-features/ckeditor5-premium-features.css'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Such imports are neat because they are easily readable and easy to follow. However, these style sheets contain all the styles for all the plugins and features. If you want to reduce the build size, you can import only the core styles alongside the styles for used plugins.</p>
+<p class="doc b-paragraph">First, import the core styles. They are all needed for the editor to work properly, and the order of the imports matters, so make sure to import them in the following order:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// Import the core styles.
+import '@ckeditor/ckeditor5-ui/dist/index.css';
+import '@ckeditor/ckeditor5-clipboard/dist/index.css';
+import '@ckeditor/ckeditor5-core/dist/index.css';
+import '@ckeditor/ckeditor5-engine/dist/index.css';
+import '@ckeditor/ckeditor5-enter/dist/index.css';
+import '@ckeditor/ckeditor5-paragraph/dist/index.css';
+import '@ckeditor/ckeditor5-select-all/dist/index.css';
+import '@ckeditor/ckeditor5-typing/dist/index.css';
+import '@ckeditor/ckeditor5-undo/dist/index.css';
+import '@ckeditor/ckeditor5-upload/dist/index.css';
+import '@ckeditor/ckeditor5-utils/dist/index.css';
+import '@ckeditor/ckeditor5-widget/dist/index.css';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Import the core styles.</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ui/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-core/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-engine/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-enter/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-paragraph/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-select-all/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-typing/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-undo/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-upload/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-utils/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-widget/dist/index.css'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Then, import the styles for the plugins that you use. For example, if you use the bold, italic, and table features, you can import just the styles for those features:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// Import the styles for the features that you use.
+import '@ckeditor/ckeditor5-basic-styles/dist/index.css';
+import '@ckeditor/ckeditor5-table/dist/index.css';
+// ...
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Import the styles for the features that you use.</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-basic-styles/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-table/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#6A737D">// ...</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Regarding plugin styles, the rule of thumb is to import the styles from all the individual packages from which you import the editor features. For example, if you import the bold feature from <code class="doc b-inline-code">@ckeditor/ckeditor5-basic-styles/dist/index.js</code>, you should also import <code class="doc b-inline-code">@ckeditor/ckeditor5-basic-styles/dist/index.css</code>.</p>
+<p class="doc b-paragraph">You may notice that some plugin style sheets are empty. This is intentional, as some plugins do not have styles now but may have them in the future. Adding the imports now will ensure that you do not accidentally miss some styles if this happens. Importing empty style sheets does not increase the build size.</p>
+<p class="doc b-paragraph">If you use separate editor and content styles, as described in the <a href=content-styles.html#optimizing-the-size-of-style-sheets class="doc b-link">Content styles</a> guide, you can still add <code class="doc b-inline-code">-content</code> and <code class="doc b-inline-code">-editor</code> suffixes to the style paths:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// All styles
+import '@ckeditor/ckeditor5-clipboard/dist/index.css';
+
+// Content styles
+import '@ckeditor/ckeditor5-clipboard/dist/index-content.css';
+
+// Editor styles
+import '@ckeditor/ckeditor5-clipboard/dist/index-editor.css';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// All styles</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Content styles</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/index-content.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Editor styles</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/index-editor.css'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<div class="doc b-heading"><h3 id="translations" class="doc b-h3">Translations</h3><a class="b-link c-heading-link js-heading-link doc" href="#translations" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">By default, the editor comes with American English translations, so if you use it, you do not need to import any additional translations, thus reducing the size of the build.</p>
+<p class="doc b-paragraph">However, if you need to support other languages, the <a href=ui-language.html class="doc b-link">Setting the UI language</a> guide shows how to import additional translations.</p>
+<p class="doc b-paragraph">For example, if you need to support Polish, you can import the Polish translations like this:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import coreTranslations from 'ckeditor5/translations/pl.js';
+import premiumFeaturesTranslations from 'ckeditor5-premium-features/translations/pl.js';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> coreTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> premiumFeaturesTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5-premium-features/translations/pl.js'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">However, similarly to the styles, these files contain translations for all plugins and features. If you want to reduce the build size, you can import just the core translations and the translations for the plugins you use.</p>
+<p class="doc b-paragraph">First, import the core translations. They are all needed for the editor to work properly:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// Import the core translations.
+import clipboardTranslations from '@ckeditor/ckeditor5-clipboard/dist/translations/<LANGUAGE>.js';
+import coreTranslations from '@ckeditor/ckeditor5-core/dist/translations/<LANGUAGE>.js';
+import enterTranslations from '@ckeditor/ckeditor5-enter/dist/translations/<LANGUAGE>.js';
+import selectAllTranslations from '@ckeditor/ckeditor5-select-all/dist/translations/<LANGUAGE>.js';
+import uiTranslations from '@ckeditor/ckeditor5-ui/dist/translations/<LANGUAGE>.js';
+import undoTranslations from '@ckeditor/ckeditor5-undo/dist/translations/<LANGUAGE>.js';
+import uploadTranslations from '@ckeditor/ckeditor5-upload/dist/translations/<LANGUAGE>.js';
+import widgetTranslations from '@ckeditor/ckeditor5-widget/dist/translations/<LANGUAGE>.js';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Import the core translations.</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> clipboardTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> coreTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-core/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> enterTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-enter/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> selectAllTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-select-all/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> uiTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ui/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> undoTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-undo/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> uploadTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-upload/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> widgetTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-widget/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">Then, import the translations for the plugins that you use. For example, if you use the bold, italic and table features, you can only import the translations for those features:</p>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="// Import the translations for the features that you use.
+import basicStylesTranslations from '@ckeditor/ckeditor5-basic-styles/dist/translations/<LANGUAGE>.js';
+import tableTranslations from '@ckeditor/ckeditor5-table/dist/translations/<LANGUAGE>.js';
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#6A737D">// Import the translations for the features that you use.</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> basicStylesTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-basic-styles/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> tableTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-table/dist/translations/&#x3C;LANGUAGE>.js'</span><span style="color:#24292E">;</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+<p class="doc b-paragraph">As with styles, the rule of thumb is to import translations from all the individual packages from which you import the editor features. For example, if you import the bold feature from the <code class="doc b-inline-code">@ckeditor/ckeditor5-basic-styles/dist/index.js</code> package, you should also import the translations from the <code class="doc b-inline-code">@ckeditor/ckeditor5-basic-styles/translations/&lt;LANGUAGE&gt;.js</code> file.</p>
+<p class="doc b-paragraph">Some plugins may not have translations. In such cases, you do not need to import translations for them.</p>
+<div class="doc b-heading"><h2 id="the-result" class="doc b-h2">The result</h2><a class="b-link c-heading-link js-heading-link doc" href="#the-result" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
+<p class="doc b-paragraph">Let’s see how the build size changes after applying the above optimizations to a sample project with the classic editor, free and premium features, plus Polish translations.</p>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">Code before optimization</summary>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import {
+    ClassicEditor,
+    Essentials,
+    CKFinderUploadAdapter,
+    Autoformat,
+    Bold,
+    Italic,
+    BlockQuote,
+    CKBox,
+    CKFinder,
+    Heading,
+    Image,
+    ImageCaption,
+    ImageStyle,
+    ImageToolbar,
+    ImageUpload,
+    PictureEditing,
+    Indent,
+    Link,
+    List,
+    MediaEmbed,
+    Paragraph,
+    PasteFromOffice,
+    Table,
+    TableToolbar,
+    TextTransformation,
+    CloudServices,
+    Mention
+} from 'ckeditor5';
+
+import { CaseChange, SlashCommand } from 'ckeditor5-premium-features';
+
+import coreTranslations from 'ckeditor5/translations/pl.js';
+import commercialTranslations from 'ckeditor5-premium-features/translations/pl.js';
+
+import 'ckeditor5/ckeditor5.css';
+import 'ckeditor5-premium-features/ckeditor5-premium-features.css';
+
+ClassicEditor.create( {
+    attachTo: document.querySelector( '#editor' ),
+    plugins: [
+        Essentials,
+        CKFinderUploadAdapter,
+        Autoformat,
+        Bold,
+        Italic,
+        BlockQuote,
+        CKBox,
+        CKFinder,
+        CloudServices,
+        Heading,
+        Image,
+        ImageCaption,
+        ImageStyle,
+        ImageToolbar,
+        ImageUpload,
+        Indent,
+        Link,
+        List,
+        MediaEmbed,
+        Paragraph,
+        PasteFromOffice,
+        PictureEditing,
+        Table,
+        TableToolbar,
+        TextTransformation,
+        Mention,
+
+        CaseChange,
+        SlashCommand
+    ],
+    licenseKey: '<YOUR_LICENSE_KEY>', // Replace this with your license key.
+    toolbar: {
+        items: [
+            'undo', 'redo',
+            '|', 'heading',
+            '|', 'bold', 'italic',
+            '|', 'link', 'uploadImage', 'insertTable', 'blockQuote', 'mediaEmbed',
+            '|', 'bulletedList', 'numberedList', 'outdent', 'indent', 'caseChange'
+        ]
+    },
+    image: {
+        toolbar: [
+            'imageStyle:inline',
+            'imageStyle:block',
+            'imageStyle:side',
+            '|',
+            'toggleImageCaption',
+            'imageTextAlternative'
+        ]
+    },
+    table: {
+        contentToolbar: [
+            'tableColumn',
+            'tableRow',
+            'mergeTableCells'
+        ]
+    },
+    translations: [
+        coreTranslations,
+        commercialTranslations
+    ],
+    language: 'pl'
+} );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#24292E">	ClassicEditor,</span></span>
+<span class="line"><span style="color:#24292E">	Essentials,</span></span>
+<span class="line"><span style="color:#24292E">	CKFinderUploadAdapter,</span></span>
+<span class="line"><span style="color:#24292E">	Autoformat,</span></span>
+<span class="line"><span style="color:#24292E">	Bold,</span></span>
+<span class="line"><span style="color:#24292E">	Italic,</span></span>
+<span class="line"><span style="color:#24292E">	BlockQuote,</span></span>
+<span class="line"><span style="color:#24292E">	CKBox,</span></span>
+<span class="line"><span style="color:#24292E">	CKFinder,</span></span>
+<span class="line"><span style="color:#24292E">	Heading,</span></span>
+<span class="line"><span style="color:#24292E">	Image,</span></span>
+<span class="line"><span style="color:#24292E">	ImageCaption,</span></span>
+<span class="line"><span style="color:#24292E">	ImageStyle,</span></span>
+<span class="line"><span style="color:#24292E">	ImageToolbar,</span></span>
+<span class="line"><span style="color:#24292E">	ImageUpload,</span></span>
+<span class="line"><span style="color:#24292E">	PictureEditing,</span></span>
+<span class="line"><span style="color:#24292E">	Indent,</span></span>
+<span class="line"><span style="color:#24292E">	Link,</span></span>
+<span class="line"><span style="color:#24292E">	List,</span></span>
+<span class="line"><span style="color:#24292E">	MediaEmbed,</span></span>
+<span class="line"><span style="color:#24292E">	Paragraph,</span></span>
+<span class="line"><span style="color:#24292E">	PasteFromOffice,</span></span>
+<span class="line"><span style="color:#24292E">	Table,</span></span>
+<span class="line"><span style="color:#24292E">	TableToolbar,</span></span>
+<span class="line"><span style="color:#24292E">	TextTransformation,</span></span>
+<span class="line"><span style="color:#24292E">	CloudServices,</span></span>
+<span class="line"><span style="color:#24292E">	Mention</span></span>
+<span class="line"><span style="color:#24292E">} </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CaseChange, SlashCommand } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5-premium-features'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> coreTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> commercialTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> 'ckeditor5-premium-features/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'ckeditor5/ckeditor5.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> 'ckeditor5-premium-features/ckeditor5-premium-features.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">	attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">	plugins: [</span></span>
+<span class="line"><span style="color:#24292E">		Essentials,</span></span>
+<span class="line"><span style="color:#24292E">		CKFinderUploadAdapter,</span></span>
+<span class="line"><span style="color:#24292E">		Autoformat,</span></span>
+<span class="line"><span style="color:#24292E">		Bold,</span></span>
+<span class="line"><span style="color:#24292E">		Italic,</span></span>
+<span class="line"><span style="color:#24292E">		BlockQuote,</span></span>
+<span class="line"><span style="color:#24292E">		CKBox,</span></span>
+<span class="line"><span style="color:#24292E">		CKFinder,</span></span>
+<span class="line"><span style="color:#24292E">		CloudServices,</span></span>
+<span class="line"><span style="color:#24292E">		Heading,</span></span>
+<span class="line"><span style="color:#24292E">		Image,</span></span>
+<span class="line"><span style="color:#24292E">		ImageCaption,</span></span>
+<span class="line"><span style="color:#24292E">		ImageStyle,</span></span>
+<span class="line"><span style="color:#24292E">		ImageToolbar,</span></span>
+<span class="line"><span style="color:#24292E">		ImageUpload,</span></span>
+<span class="line"><span style="color:#24292E">		Indent,</span></span>
+<span class="line"><span style="color:#24292E">		Link,</span></span>
+<span class="line"><span style="color:#24292E">		List,</span></span>
+<span class="line"><span style="color:#24292E">		MediaEmbed,</span></span>
+<span class="line"><span style="color:#24292E">		Paragraph,</span></span>
+<span class="line"><span style="color:#24292E">		PasteFromOffice,</span></span>
+<span class="line"><span style="color:#24292E">		PictureEditing,</span></span>
+<span class="line"><span style="color:#24292E">		Table,</span></span>
+<span class="line"><span style="color:#24292E">		TableToolbar,</span></span>
+<span class="line"><span style="color:#24292E">		TextTransformation,</span></span>
+<span class="line"><span style="color:#24292E">		Mention,</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		CaseChange,</span></span>
+<span class="line"><span style="color:#24292E">		SlashCommand</span></span>
+<span class="line"><span style="color:#24292E">	],</span></span>
+<span class="line"><span style="color:#24292E">	licenseKey: </span><span style="color:#032F62">'&#x3C;YOUR_LICENSE_KEY>'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Replace this with your license key.</span></span>
+<span class="line"><span style="color:#24292E">	toolbar: {</span></span>
+<span class="line"><span style="color:#24292E">		items: [</span></span>
+<span class="line"><span style="color:#032F62">			'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'heading'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'link'</span><span style="color:#24292E">, </span><span style="color:#032F62">'uploadImage'</span><span style="color:#24292E">, </span><span style="color:#032F62">'insertTable'</span><span style="color:#24292E">, </span><span style="color:#032F62">'blockQuote'</span><span style="color:#24292E">, </span><span style="color:#032F62">'mediaEmbed'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bulletedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'numberedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'outdent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'indent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'caseChange'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	image: {</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: [</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:inline'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:block'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:side'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'toggleImageCaption'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageTextAlternative'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	table: {</span></span>
+<span class="line"><span style="color:#24292E">		contentToolbar: [</span></span>
+<span class="line"><span style="color:#032F62">			'tableColumn'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'tableRow'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'mergeTableCells'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	translations: [</span></span>
+<span class="line"><span style="color:#24292E">		coreTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		commercialTranslations</span></span>
+<span class="line"><span style="color:#24292E">	],</span></span>
+<span class="line"><span style="color:#24292E">	language: </span><span style="color:#032F62">'pl'</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<details class="doc b-details">
+<summary class="doc b-reset-button b-details__summary">Code after optimization</summary>
+<div class="c-code-block c-code-block--js" data-copyable="data-copyable" data-highlight-on-mount="false" data-status="ready" data-original-code="import { ClassicEditor } from '@ckeditor/ckeditor5-editor-classic/dist/index.js';
+import { Essentials } from '@ckeditor/ckeditor5-essentials/dist/index.js';
+import { CKFinderUploadAdapter } from '@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js';
+import { Autoformat } from '@ckeditor/ckeditor5-autoformat/dist/index.js';
+import { Bold, Italic } from '@ckeditor/ckeditor5-basic-styles/dist/index.js';
+import { BlockQuote } from '@ckeditor/ckeditor5-block-quote/dist/index.js';
+import { CKBox } from '@ckeditor/ckeditor5-ckbox/dist/index.js';
+import { CKFinder } from '@ckeditor/ckeditor5-ckfinder/dist/index.js';
+import { CloudServices } from '@ckeditor/ckeditor5-cloud-services/dist/index.js';
+import { Heading } from '@ckeditor/ckeditor5-heading/dist/index.js';
+import { Image, ImageCaption, ImageStyle, ImageToolbar, ImageUpload, PictureEditing } from '@ckeditor/ckeditor5-image/dist/index.js';
+import { Indent } from '@ckeditor/ckeditor5-indent/dist/index.js';
+import { Link } from '@ckeditor/ckeditor5-link/dist/index.js';
+import { List } from '@ckeditor/ckeditor5-list/dist/index.js';
+import { MediaEmbed } from '@ckeditor/ckeditor5-media-embed/dist/index.js';
+import { Paragraph } from '@ckeditor/ckeditor5-paragraph/dist/index.js';
+import { PasteFromOffice } from '@ckeditor/ckeditor5-paste-from-office/dist/index.js';
+import { Table, TableToolbar } from '@ckeditor/ckeditor5-table/dist/index.js';
+import { TextTransformation } from '@ckeditor/ckeditor5-typing/dist/index.js';
+import { Mention } from '@ckeditor/ckeditor5-mention/dist/index.js';
+import { CaseChange } from '@ckeditor/ckeditor5-case-change/dist/index.js';
+import { SlashCommand } from '@ckeditor/ckeditor5-slash-command/dist/index.js';
+
+import clipboardTranslations from '@ckeditor/ckeditor5-clipboard/dist/translations/pl.js';
+import coreTranslations from '@ckeditor/ckeditor5-core/dist/translations/pl.js';
+import enterTranslations from '@ckeditor/ckeditor5-enter/dist/translations/pl.js';
+import selectAllTranslations from '@ckeditor/ckeditor5-select-all/dist/translations/pl.js';
+import uiTranslations from '@ckeditor/ckeditor5-ui/dist/translations/pl.js';
+import undoTranslations from '@ckeditor/ckeditor5-undo/dist/translations/pl.js';
+import uploadTranslations from '@ckeditor/ckeditor5-upload/dist/translations/pl.js';
+import widgetTranslations from '@ckeditor/ckeditor5-widget/dist/translations/pl.js';
+import autoformatTranslations from '@ckeditor/ckeditor5-autoformat/dist/translations/pl.js';
+import basicStylesTranslations from '@ckeditor/ckeditor5-basic-styles/dist/translations/pl.js';
+import blockQuoteTranslations from '@ckeditor/ckeditor5-block-quote/dist/translations/pl.js';
+import ckboxTranslations from '@ckeditor/ckeditor5-ckbox/dist/translations/pl.js';
+import ckfinderTranslations from '@ckeditor/ckeditor5-ckfinder/dist/translations/pl.js';
+import headingTranslations from '@ckeditor/ckeditor5-heading/dist/translations/pl.js';
+import imageTranslations from '@ckeditor/ckeditor5-image/dist/translations/pl.js';
+import indentTranslations from '@ckeditor/ckeditor5-indent/dist/translations/pl.js';
+import linkTranslations from '@ckeditor/ckeditor5-link/dist/translations/pl.js';
+import listTranslations from '@ckeditor/ckeditor5-list/dist/translations/pl.js';
+import mediaEmbedTranslations from '@ckeditor/ckeditor5-media-embed/dist/translations/pl.js';
+import tableTranslations from '@ckeditor/ckeditor5-table/dist/translations/pl.js';
+import caseChangeTranslations from '@ckeditor/ckeditor5-case-change/dist/translations/pl.js';
+import slashCommandTranslations from '@ckeditor/ckeditor5-slash-command/dist/translations/pl.js';
+
+import '@ckeditor/ckeditor5-clipboard/dist/index.css';
+import '@ckeditor/ckeditor5-core/dist/index.css';
+import '@ckeditor/ckeditor5-engine/dist/index.css';
+import '@ckeditor/ckeditor5-enter/dist/index.css';
+import '@ckeditor/ckeditor5-paragraph/dist/index.css';
+import '@ckeditor/ckeditor5-select-all/dist/index.css';
+import '@ckeditor/ckeditor5-typing/dist/index.css';
+import '@ckeditor/ckeditor5-ui/dist/index.css';
+import '@ckeditor/ckeditor5-undo/dist/index.css';
+import '@ckeditor/ckeditor5-upload/dist/index.css';
+import '@ckeditor/ckeditor5-utils/dist/index.css';
+import '@ckeditor/ckeditor5-widget/dist/index.css';
+import '@ckeditor/ckeditor5-editor-classic/dist/index.css';
+import '@ckeditor/ckeditor5-essentials/dist/index.css';
+import '@ckeditor/ckeditor5-adapter-ckfinder/dist/index.css';
+import '@ckeditor/ckeditor5-autoformat/dist/index.css';
+import '@ckeditor/ckeditor5-basic-styles/dist/index.css';
+import '@ckeditor/ckeditor5-block-quote/dist/index.css';
+import '@ckeditor/ckeditor5-ckbox/dist/index.css';
+import '@ckeditor/ckeditor5-ckfinder/dist/index.css';
+import '@ckeditor/ckeditor5-cloud-services/dist/index.css';
+import '@ckeditor/ckeditor5-heading/dist/index.css';
+import '@ckeditor/ckeditor5-image/dist/index.css';
+import '@ckeditor/ckeditor5-indent/dist/index.css';
+import '@ckeditor/ckeditor5-link/dist/index.css';
+import '@ckeditor/ckeditor5-list/dist/index.css';
+import '@ckeditor/ckeditor5-media-embed/dist/index.css';
+import '@ckeditor/ckeditor5-paste-from-office/dist/index.css';
+import '@ckeditor/ckeditor5-table/dist/index.css';
+import '@ckeditor/ckeditor5-mention/dist/index.css';
+import '@ckeditor/ckeditor5-case-change/dist/index.css';
+import '@ckeditor/ckeditor5-slash-command/dist/index.css';
+
+ClassicEditor.create( {
+    attachTo: document.querySelector( '#editor' ),
+    plugins: [
+        Essentials,
+        CKFinderUploadAdapter,
+        Autoformat,
+        Bold,
+        Italic,
+        BlockQuote,
+        CKBox,
+        CKFinder,
+        CloudServices,
+        Heading,
+        Image,
+        ImageCaption,
+        ImageStyle,
+        ImageToolbar,
+        ImageUpload,
+        Indent,
+        Link,
+        List,
+        MediaEmbed,
+        Paragraph,
+        PasteFromOffice,
+        PictureEditing,
+        Table,
+        TableToolbar,
+        TextTransformation,
+        Mention,
+
+        CaseChange,
+        SlashCommand
+    ],
+    licenseKey: '<YOUR_LICENSE_KEY>', // Replace this with your license key.
+    toolbar: {
+        items: [
+            'undo', 'redo',
+            '|', 'heading',
+            '|', 'bold', 'italic',
+            '|', 'link', 'uploadImage', 'insertTable', 'blockQuote', 'mediaEmbed',
+            '|', 'bulletedList', 'numberedList', 'outdent', 'indent', 'caseChange'
+        ]
+    },
+    image: {
+        toolbar: [
+            'imageStyle:inline',
+            'imageStyle:block',
+            'imageStyle:side',
+            '|',
+            'toggleImageCaption',
+            'imageTextAlternative'
+        ]
+    },
+    table: {
+        contentToolbar: [
+            'tableColumn',
+            'tableRow',
+            'mergeTableCells'
+        ]
+    },
+    translations: [
+        clipboardTranslations,
+        coreTranslations,
+        enterTranslations,
+        selectAllTranslations,
+        uiTranslations,
+        undoTranslations,
+        uploadTranslations,
+        widgetTranslations,
+        autoformatTranslations,
+        basicStylesTranslations,
+        blockQuoteTranslations,
+        ckboxTranslations,
+        ckfinderTranslations,
+        headingTranslations,
+        imageTranslations,
+        indentTranslations,
+        linkTranslations,
+        listTranslations,
+        mediaEmbedTranslations,
+        tableTranslations,
+        caseChangeTranslations,
+        slashCommandTranslations,
+    ],
+    language: 'pl'
+} );
+"><pre class="shiki js github-light c-code-block__pre" style="background-color:#fff;color:#24292e" tabindex="0"><code class="js"><span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { ClassicEditor } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-editor-classic/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Essentials } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-essentials/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CKFinderUploadAdapter } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-adapter-ckfinder/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Autoformat } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-autoformat/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Bold, Italic } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-basic-styles/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { BlockQuote } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-block-quote/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CKBox } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckbox/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CKFinder } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckfinder/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CloudServices } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-cloud-services/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Heading } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-heading/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Image, ImageCaption, ImageStyle, ImageToolbar, ImageUpload, PictureEditing } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-image/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Indent } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-indent/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Link } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-link/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { List } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-list/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { MediaEmbed } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-media-embed/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Paragraph } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-paragraph/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { PasteFromOffice } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-paste-from-office/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Table, TableToolbar } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-table/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { TextTransformation } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-typing/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { Mention } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-mention/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { CaseChange } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-case-change/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> { SlashCommand } </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-slash-command/dist/index.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> clipboardTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> coreTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-core/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> enterTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-enter/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> selectAllTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-select-all/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> uiTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ui/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> undoTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-undo/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> uploadTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-upload/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> widgetTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-widget/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> autoformatTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-autoformat/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> basicStylesTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-basic-styles/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> blockQuoteTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-block-quote/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> ckboxTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckbox/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> ckfinderTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckfinder/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> headingTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-heading/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> imageTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-image/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> indentTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-indent/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> linkTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-link/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> listTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-list/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> mediaEmbedTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-media-embed/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> tableTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-table/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> caseChangeTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-case-change/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#24292E"> slashCommandTranslations </span><span style="color:#D73A49">from</span><span style="color:#032F62"> '@ckeditor/ckeditor5-slash-command/dist/translations/pl.js'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-clipboard/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-core/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-engine/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-enter/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-paragraph/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-select-all/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-typing/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ui/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-undo/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-upload/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-utils/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-widget/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-editor-classic/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-essentials/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-adapter-ckfinder/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-autoformat/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-basic-styles/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-block-quote/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckbox/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-ckfinder/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-cloud-services/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-heading/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-image/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-indent/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-link/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-list/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-media-embed/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-paste-from-office/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-table/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-mention/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-case-change/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#D73A49">import</span><span style="color:#032F62"> '@ckeditor/ckeditor5-slash-command/dist/index.css'</span><span style="color:#24292E">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">ClassicEditor.</span><span style="color:#6F42C1">create</span><span style="color:#24292E">( {</span></span>
+<span class="line"><span style="color:#24292E">	attachTo: document.</span><span style="color:#6F42C1">querySelector</span><span style="color:#24292E">( </span><span style="color:#032F62">'#editor'</span><span style="color:#24292E"> ),</span></span>
+<span class="line"><span style="color:#24292E">	plugins: [</span></span>
+<span class="line"><span style="color:#24292E">		Essentials,</span></span>
+<span class="line"><span style="color:#24292E">		CKFinderUploadAdapter,</span></span>
+<span class="line"><span style="color:#24292E">		Autoformat,</span></span>
+<span class="line"><span style="color:#24292E">		Bold,</span></span>
+<span class="line"><span style="color:#24292E">		Italic,</span></span>
+<span class="line"><span style="color:#24292E">		BlockQuote,</span></span>
+<span class="line"><span style="color:#24292E">		CKBox,</span></span>
+<span class="line"><span style="color:#24292E">		CKFinder,</span></span>
+<span class="line"><span style="color:#24292E">		CloudServices,</span></span>
+<span class="line"><span style="color:#24292E">		Heading,</span></span>
+<span class="line"><span style="color:#24292E">		Image,</span></span>
+<span class="line"><span style="color:#24292E">		ImageCaption,</span></span>
+<span class="line"><span style="color:#24292E">		ImageStyle,</span></span>
+<span class="line"><span style="color:#24292E">		ImageToolbar,</span></span>
+<span class="line"><span style="color:#24292E">		ImageUpload,</span></span>
+<span class="line"><span style="color:#24292E">		Indent,</span></span>
+<span class="line"><span style="color:#24292E">		Link,</span></span>
+<span class="line"><span style="color:#24292E">		List,</span></span>
+<span class="line"><span style="color:#24292E">		MediaEmbed,</span></span>
+<span class="line"><span style="color:#24292E">		Paragraph,</span></span>
+<span class="line"><span style="color:#24292E">		PasteFromOffice,</span></span>
+<span class="line"><span style="color:#24292E">		PictureEditing,</span></span>
+<span class="line"><span style="color:#24292E">		Table,</span></span>
+<span class="line"><span style="color:#24292E">		TableToolbar,</span></span>
+<span class="line"><span style="color:#24292E">		TextTransformation,</span></span>
+<span class="line"><span style="color:#24292E">		Mention,</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#24292E">		CaseChange,</span></span>
+<span class="line"><span style="color:#24292E">		SlashCommand</span></span>
+<span class="line"><span style="color:#24292E">	],</span></span>
+<span class="line"><span style="color:#24292E">	licenseKey: </span><span style="color:#032F62">'&#x3C;YOUR_LICENSE_KEY>'</span><span style="color:#24292E">, </span><span style="color:#6A737D">// Replace this with your license key.</span></span>
+<span class="line"><span style="color:#24292E">	toolbar: {</span></span>
+<span class="line"><span style="color:#24292E">		items: [</span></span>
+<span class="line"><span style="color:#032F62">			'undo'</span><span style="color:#24292E">, </span><span style="color:#032F62">'redo'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'heading'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bold'</span><span style="color:#24292E">, </span><span style="color:#032F62">'italic'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'link'</span><span style="color:#24292E">, </span><span style="color:#032F62">'uploadImage'</span><span style="color:#24292E">, </span><span style="color:#032F62">'insertTable'</span><span style="color:#24292E">, </span><span style="color:#032F62">'blockQuote'</span><span style="color:#24292E">, </span><span style="color:#032F62">'mediaEmbed'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">, </span><span style="color:#032F62">'bulletedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'numberedList'</span><span style="color:#24292E">, </span><span style="color:#032F62">'outdent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'indent'</span><span style="color:#24292E">, </span><span style="color:#032F62">'caseChange'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	image: {</span></span>
+<span class="line"><span style="color:#24292E">		toolbar: [</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:inline'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:block'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageStyle:side'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'|'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'toggleImageCaption'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'imageTextAlternative'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	table: {</span></span>
+<span class="line"><span style="color:#24292E">		contentToolbar: [</span></span>
+<span class="line"><span style="color:#032F62">			'tableColumn'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'tableRow'</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#032F62">			'mergeTableCells'</span></span>
+<span class="line"><span style="color:#24292E">		]</span></span>
+<span class="line"><span style="color:#24292E">	},</span></span>
+<span class="line"><span style="color:#24292E">	translations: [</span></span>
+<span class="line"><span style="color:#24292E">		clipboardTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		coreTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		enterTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		selectAllTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		uiTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		undoTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		uploadTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		widgetTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		autoformatTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		basicStylesTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		blockQuoteTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		ckboxTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		ckfinderTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		headingTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		imageTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		indentTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		linkTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		listTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		mediaEmbedTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		tableTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		caseChangeTranslations,</span></span>
+<span class="line"><span style="color:#24292E">		slashCommandTranslations,</span></span>
+<span class="line"><span style="color:#24292E">	],</span></span>
+<span class="line"><span style="color:#24292E">	language: </span><span style="color:#032F62">'pl'</span></span>
+<span class="line"><span style="color:#24292E">} );</span></span></code></pre><button class="b-reset-button c-code-block__copy-button" type="button" aria-label="Copy code"><i class="c-icon c-icon--copy c-code-block__copy-icon" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-copy" data-skip-validation=""></use></svg></i><i class="c-icon c-icon--check c-code-block__check-icon" aria-hidden="true"><svg role="img" viewBox="0 0 34 26"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-check" data-skip-validation=""></use></svg></i></button><span class="c-tooltip-popover js-tooltip-popover" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text">Copy code</span><span class="c-tooltip-popover__arrow"></span></span></div>
+</details>
+<p class="doc b-paragraph">The build size of the project before and after the optimizations is as follows:</p>
+<figure class="doc b-table-wrapper"><table class="doc b-table b-table--striped">
+<thead class="doc b-table__header">
+<tr class="doc b-table__row">
+<th class="doc b-table__cell b-table__cell-header"></th>
+<th class="doc b-table__cell b-table__cell-header">Before optimization</th>
+<th class="doc b-table__cell b-table__cell-header">After optimization</th>
+<th class="doc b-table__cell b-table__cell-header">Improvement</th>
+</tr>
+</thead>
+<tbody class="doc b-table__body">
+<tr class="doc b-table__row">
+<td class="doc b-table__cell">JavaScript gzipped</td>
+<td class="doc b-table__cell">269.18 kB</td>
+<td class="doc b-table__cell">257.31 kB</td>
+<td class="doc b-table__cell">-4.41%</td>
+</tr>
+<tr class="doc b-table__row">
+<td class="doc b-table__cell">CSS gzipped</td>
+<td class="doc b-table__cell">64.98 kB</td>
+<td class="doc b-table__cell">30.80 kB</td>
+<td class="doc b-table__cell">-52.60%</td>
+</tr>
+</tbody>
+</table></figure>
+<p class="doc b-paragraph">Thanks to the above optimizations, we were able to reduce the total build size (JavaScript + CSS) by <code class="doc b-inline-code">46,05 kB</code> gzipped, which in effect gives us ~85% of the original size. These results will vary depending on the editor features and bundler you use.</p>
+</main><footer class="c-footer"><section class="c-footer__survey"><div class="c-footer__heading u-gap-4"><h2 class="u-text--lg b-font-heading u-font-weight--bold u-color-text--primary">Was this page helpful?</h2><div class="c-footer__items u-gap-2 is-hidden c-page-helpfulness"><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__yes" type="button" aria-label="Yes" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--like" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-like" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">Yes</span></button><button class="c-button c-button--toolbar c-button--sm c-page-helpfulness__no" type="button" aria-label="No" style="--color-fill-custom:var(--color-primary-500)"><i class="c-icon c-icon--dislike" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../assets/12.2.0/gloria/img/icons.4671305f.svg#icons-dislike" data-skip-validation=""></use></svg></i><span class="c-button__label"></span><span class="c-spacer l-hide-sm" style="--spacer-width:1;" aria-hidden="true"></span><span class="c-button__label l-hide-sm">No</span></button></div></div><p class="u-text--base b-font-text u-font-weight--thin u-color-text--primary u-mb-2">Every day, we work hard to keep our documentation complete.
+Have you spotted outdated information? Is something missing? Please report it via our&nbsp;<a class="b-link" href="https://github.com/ckeditor/ckeditor5/issues/new?labels=type%3Adocs&amp;template=7-docs-issue-community.yml&amp;title=Docs+issue+report+from+%22getting-started%2Fsetup%2Foptimizing-build-size.html%22&amp;project-version=49.2.0" target="_blank" rel="noopener noreferrer">issue tracker</a>.</p></section><div class="c-footer__copyright u-gap-2"><div class="c-footer__items u-gap-6"><a class="c-button c-button--transparent c-button--sm u-pl-0 u-font-weight--thin" href="https://github.com/ckeditor/ckeditor5" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">GitHub</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="../../support/index.html" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Support</span></a><a class="c-button c-button--transparent c-button--sm u-font-weight--thin" href="https://ckeditor.com/contact/" style="--color-fill-custom:var(--color-text-primary)"><span class="c-button__label">Contact Us</span></a></div><p class="u-text--xs b-font-text u-font-weight--regular u-color-text--secondary">© 2003
+- 2026
+&nbsp;<a class="b-link" href="https://cksource.com/" target="_blank" rel="noopener noreferrer">CKSource</a>. All rights reserved.</p></div></footer></div></div><aside class="c-toc js-toc" id="page-toc"><button class="a11y-focusable c-toc__hide-button js-toc-hide-btn" type="button" aria-label="Hide the table of contents.">Hide</button><nav class="c-toc__secondary-navigation"><h3>Table of contents</h3><ol><li><a class="a11y-focusable" href="#how-to-optimize-the-build-size" title="How to optimize the build size">How to optimize the build size</a><ol><li><a class="a11y-focusable" href="#code-imports" title="Code imports">Code imports</a></li><li><a class="a11y-focusable" href="#styles" title="Styles">Styles</a></li><li><a class="a11y-focusable" href="#translations" title="Translations">Translations</a></li></ol></li><li><a class="a11y-focusable" href="#the-result" title="The result">The result</a></li></ol></nav></aside></div></body></html>

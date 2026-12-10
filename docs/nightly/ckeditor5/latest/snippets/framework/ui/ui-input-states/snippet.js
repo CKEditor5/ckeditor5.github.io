@@ -1,0 +1,1 @@
+import{LabeledFieldView as a,createLabeledInputText as n,Locale as r}from"ckeditor5";var o=new r,e=new a(o,n);e.set({label:"Enabled state",isEnabled:!0});e.render();var t=new a(o,n);t.set({label:"Disabled state",isEnabled:!1});t.render();var s=[e,t];document.querySelector(".ui-input-states").append(...s.map(i=>i.element));
