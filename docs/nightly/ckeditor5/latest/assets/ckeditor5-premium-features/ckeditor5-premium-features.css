@@ -267,8 +267,10 @@
           & .ck-button__label {
             line-height: inherit;
 
-            &:hover {
-              text-decoration: underline;
+            @media (hover: hover) {
+              &:hover {
+                text-decoration: underline;
+              }
             }
           }
         }
@@ -306,8 +308,16 @@
 }
 
 .ck.ck-button.ck-ai-tabs__resize {
-  &.ck-on:not(:hover) {
-    background-color: var(--ck-ai-tabs-resize-button-on-background-color);
+  @media (hover: hover) {
+    &.ck-on:not(:hover) {
+      background-color: var(--ck-ai-tabs-resize-button-on-background-color);
+    }
+  }
+
+  @media (hover: none) {
+    &.ck-on:not(:active) {
+      background-color: var(--ck-ai-tabs-resize-button-on-background-color);
+    }
   }
 }
 
@@ -349,11 +359,13 @@
         margin-inline-end: var(--ck-spacing-gap);
       }
 
-      &:hover:not(.ck-disabled) {
-        background-color: var(--ck-ai-chat-shortcuts-shortcut-icon-hover-background-color);
+      @media (hover: hover) {
+        &:hover:not(.ck-disabled) {
+          background-color: var(--ck-ai-chat-shortcuts-shortcut-icon-hover-background-color);
 
-        & .ck-icon {
-          color: var(--ck-ai-chat-shortcuts-shortcut-icon-hover-color, var(--ck-ai-chat-shortcuts-shortcut-icon-color));
+          & .ck-icon {
+            color: var(--ck-ai-chat-shortcuts-shortcut-icon-hover-color, var(--ck-ai-chat-shortcuts-shortcut-icon-color));
+          }
         }
       }
 
@@ -744,8 +756,10 @@
         border: 0;
         border-radius: 50px;
 
-        &:hover {
-          background-color: var(--ck-ai-chat-web-source-hover-background-color, var(--ck-color-interactive-selected-surface-hover));
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--ck-ai-chat-web-source-hover-background-color, var(--ck-color-interactive-selected-surface-hover));
+          }
         }
 
         &:focus, &:active {
@@ -817,8 +831,10 @@
     padding-top: 0;
     padding-bottom: 0;
 
-    &:hover:not(.ck-disabled) {
-      background-color: var(--ck-color-interactive-hover-surface);
+    @media (hover: hover) {
+      &:hover:not(.ck-disabled) {
+        background-color: var(--ck-color-interactive-hover-surface);
+      }
     }
   }
 }
@@ -1093,8 +1109,10 @@
     align-items: start;
     gap: 0;
 
-    &:hover:not(.ck-disabled) {
-      background-color: var(--ck-color-interactive-hover-surface);
+    @media (hover: hover) {
+      &:hover:not(.ck-disabled) {
+        background-color: var(--ck-color-interactive-hover-surface);
+      }
     }
 
     & > .ck-list-item-button__check-holder {
@@ -1346,8 +1364,10 @@
       padding: 0;
       text-decoration: underline;
 
-      &:hover {
-        background: none;
+      @media (hover: hover) {
+        &:hover {
+          background: none;
+        }
       }
 
       &:active, &:focus {
@@ -1387,8 +1407,14 @@
     margin: 0;
     position: absolute;
 
-    &:hover, &:focus {
+    &:focus {
       opacity: 1;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+      }
     }
   }
 }
@@ -1682,8 +1708,10 @@
         align-items: center;
         display: flex;
 
-        &:hover {
-          background-color: var(--ck-color-interactive-hover-surface);
+        @media (hover: hover) {
+          &:hover {
+            background-color: var(--ck-color-interactive-hover-surface);
+          }
         }
 
         &.ck-ai-chat-resources__item--in-context {
@@ -1886,11 +1914,13 @@
   }
 }
 
-.ck.ck-ai-suggestion__body__content-part_pending:hover {
-  box-shadow: 0 0 3px 1.5px var(--ck-ai-suggestion-content-part-hover-shadow-color);
+@media (hover: hover) {
+  .ck.ck-ai-suggestion__body__content-part_pending:hover {
+    box-shadow: 0 0 3px 1.5px var(--ck-ai-suggestion-content-part-hover-shadow-color);
 
-  & .ck-ai-suggestion__body__content-part__title, & .ck-toolbar .ck-icon {
-    color: var(--ck-ai-suggestion-content-part-accent-color);
+    & .ck-ai-suggestion__body__content-part__title, & .ck-toolbar .ck-icon {
+      color: var(--ck-ai-suggestion-content-part-accent-color);
+    }
   }
 }
 
@@ -1923,9 +1953,11 @@
     color: var(--ck-ai-chat-suggestion-icon-default-color);
     margin: 0;
 
-    &:hover:not(.ck-disabled) {
-      background-color: var(--ck-ai-suggestion-content-part-toolbar-button-hover-background-color);
-      color: var(--ck-ai-suggestion-content-part-toolbar-button-hover-text-color);
+    @media (hover: hover) {
+      &:hover:not(.ck-disabled) {
+        background-color: var(--ck-ai-suggestion-content-part-toolbar-button-hover-background-color);
+        color: var(--ck-ai-suggestion-content-part-toolbar-button-hover-text-color);
+      }
     }
 
     &:active:not(.ck-disabled) {
@@ -2354,8 +2386,10 @@ div.ck.ck-ai-suggestion__content-part-state {
       transition: none;
     }
 
-    &:not(.ck-confirm-view-active):not(.ck-ai-chat-history__item--edit):hover {
-      background-color: var(--ck-ai-chat-history-item-hover-background-color, var(--ck-color-interactive-hover-surface));
+    @media (hover: hover) {
+      &:not(.ck-confirm-view-active):not(.ck-ai-chat-history__item--edit):hover {
+        background-color: var(--ck-ai-chat-history-item-hover-background-color, var(--ck-color-interactive-hover-surface));
+      }
     }
   }
 
@@ -2406,8 +2440,14 @@ div.ck.ck-ai-suggestion__content-part-state {
       & .ck-dropdown__panel {
         & .ck-list__item {
           & .ck-button {
-            &:hover, &:active {
+            &:active {
               background-color: var(--ck-color-interactive-hover-surface);
+            }
+
+            @media (hover: hover) {
+              &:hover {
+                background-color: var(--ck-color-interactive-hover-surface);
+              }
             }
           }
         }
@@ -2594,8 +2634,16 @@ div.ck.ck-ai-suggestion__content-part-state {
       border-color: var(--ck-button-focus-border-color);
       box-shadow: var(--ck-focus-outer-shadow, var(--ck-interactive-focus-shadow)), 0 0;
 
-      &:not(:hover, .ck-on) {
-        background: none;
+      @media (hover: hover) {
+        &:not(:hover, .ck-on) {
+          background: none;
+        }
+      }
+
+      @media (hover: none) {
+        &:not(:active, .ck-on) {
+          background: none;
+        }
       }
 
       &.ck-disabled {
@@ -3656,9 +3704,11 @@ div.ck.ck-ai-suggestion__content-part-state {
         white-space: break-spaces;
       }
 
-      &:hover {
-        box-shadow: 3px 0px 0px 0px var(--ck-ai-review-check-list-item-hover-border-color) inset,
-					var(--ck-ai-review-check-list-item-elevated-shadow);
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: 3px 0px 0px 0px var(--ck-ai-review-check-list-item-hover-border-color) inset,
+						var(--ck-ai-review-check-list-item-elevated-shadow);
+        }
       }
 
       &.ck-ai_review__check-run-result_active {
@@ -4156,11 +4206,13 @@ div.ck.ck-ai-suggestion__content-part-state {
         display: block;
       }
 
-      &:hover {
-        cursor: pointer;
-
-        & .ck-ai_review__check-list-item-content, & .ck-ai_review__check-list-item-content * {
+      @media (hover: hover) {
+        &:hover {
           cursor: pointer;
+
+          & .ck-ai_review__check-list-item-content, & .ck-ai_review__check-list-item-content * {
+            cursor: pointer;
+          }
         }
       }
 
@@ -4272,7 +4324,7 @@ div.ck.ck-ai-suggestion__content-part-state {
         }
       }
 
-      &:hover, &:has( > .ck-ai_review__check-list-item-content:focus) {
+      &:has( > .ck-ai_review__check-list-item-content:focus) {
         & .ck.ck-icon.ck-ai_review__check-list-item-title-icon {
           opacity: 1;
           visibility: visible;
@@ -4280,8 +4332,18 @@ div.ck.ck-ai-suggestion__content-part-state {
         }
       }
 
-      &:not(.ck-ai_review__check-list-item_selected):not(:has( > .ck-ai_review__check-list-item-content:focus)):hover {
-        box-shadow: var(--ck-ai-review-check-list-item-hover-shadow, var(--ck-ai-review-check-list-item-elevated-shadow));
+      @media (hover: hover) {
+        &:hover {
+          & .ck.ck-icon.ck-ai_review__check-list-item-title-icon {
+            opacity: 1;
+            visibility: visible;
+            color: var(--ck-ai-review-check-list-item-hover-icon-color);
+          }
+        }
+
+        &:not(.ck-ai_review__check-list-item_selected):not(:has( > .ck-ai_review__check-list-item-content:focus)):hover {
+          box-shadow: var(--ck-ai-review-check-list-item-hover-shadow, var(--ck-ai-review-check-list-item-elevated-shadow));
+        }
       }
 
       & .ck-ai_review__check-list-item-parameterized {
@@ -4577,8 +4639,10 @@ div.ck.ck-ai-suggestion__content-part-state {
           transition-duration: 0s;
         }
 
-        &:hover {
-          box-shadow: var(--ck-ai-translate-check-run-result-hover-shadow, var(--ck-ai-review-check-list-item-elevated-shadow));
+        @media (hover: hover) {
+          &:hover {
+            box-shadow: var(--ck-ai-translate-check-run-result-hover-shadow, var(--ck-ai-review-check-list-item-elevated-shadow));
+          }
         }
 
         &.ck-ai_review__check-run-result_active {
@@ -6110,13 +6174,15 @@ div.ck.ck-ai-suggestion__content-part-state {
   color: var(--ck-annotation-counter-color);
   padding: 0;
 
-  &:hover {
-    color: var(--ck-annotation-counter-hover-color);
-    box-shadow: none;
-    background: none;
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ck-annotation-counter-hover-color);
+      box-shadow: none;
+      background: none;
 
-    & .ck-annotation-counter__badge {
-      background: var(--ck-annotation-counter-hover-color);
+      & .ck-annotation-counter__badge {
+        background: var(--ck-annotation-counter-hover-color);
+      }
     }
   }
 
@@ -6375,9 +6441,17 @@ div.ck.ck-ai-suggestion__content-part-state {
   box-shadow: var(--ck-annotation-wrapper-active-shadow, var(--ck-color-annotation-wrapper-drop-shadow, var(--ck-annotation-wrapper-shadow)));
 }
 
-.ck.ck-annotation-wrapper--active, .ck.ck-annotation-wrapper:hover {
+.ck.ck-annotation-wrapper--active {
   & .ck-annotation__actions {
     opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .ck.ck-annotation-wrapper:hover {
+    & .ck-annotation__actions {
+      opacity: 1;
+    }
   }
 }
 
@@ -6507,9 +6581,11 @@ div.ck.ck-ai-suggestion__content-part-state {
       font-style: italic;
     }
 
-    &.ck-document-outline__item_empty:hover, &:hover {
-      color: var(--ck-document-outline-item-hover-text-color, var(--ck-document-outline-item-hover-state-color));
-      text-decoration: underline;
+    @media (hover: hover) {
+      &.ck-document-outline__item_empty:hover, &:hover {
+        color: var(--ck-document-outline-item-hover-text-color, var(--ck-document-outline-item-hover-state-color));
+        text-decoration: underline;
+      }
     }
 
     &.ck-document-outline__item_active {
@@ -6667,8 +6743,16 @@ div.ck.ck-ai-suggestion__content-part-state {
     display: flow-root;
     position: relative;
 
-    &:not(:hover):not(.ck-widget_selected) {
-      outline: 1px solid var(--ck-color-border-container);
+    @media (hover: hover) {
+      &:not(:hover):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-color-border-container);
+      }
+    }
+
+    @media (hover: none) {
+      &:not(:active):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-color-border-container);
+      }
     }
 
     &[data-footnotes-list-label]:after {
@@ -7043,9 +7127,11 @@ div.ck.ck-ai-suggestion__content-part-state {
 .ck .ck-merge-field {
   border-radius: 2px;
 
-  &:hover {
-    cursor: default;
-    transition: none;
+  @media (hover: hover) {
+    &:hover {
+      cursor: default;
+      transition: none;
+    }
   }
 
   &.ck-merge-field_with-warning {
@@ -7061,8 +7147,16 @@ div.ck.ck-ai-suggestion__content-part-state {
     padding-bottom: var(--ck-merge-fields-padding-block, var(--ck-merge-fields-paddings-vertical));
     line-height: 1.2em;
 
-    &:not(:hover):not(.ck-widget_selected) {
-      outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+    @media (hover: hover) {
+      &:not(:hover):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+      }
+    }
+
+    @media (hover: none) {
+      &:not(:active):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+      }
     }
   }
 
@@ -7076,16 +7170,32 @@ div.ck.ck-ai-suggestion__content-part-state {
     &.ck-merge-field_with-warning {
       white-space: normal;
 
-      &:not(:hover):not(.ck-widget_selected) {
-        outline: 1px solid var(--ck-merge-fields-with-warning-outline-color, var(--ck-color-merge-fields-with-warning-outline));
+      @media (hover: hover) {
+        &:not(:hover):not(.ck-widget_selected) {
+          outline: 1px solid var(--ck-merge-fields-with-warning-outline-color, var(--ck-color-merge-fields-with-warning-outline));
+        }
+      }
+
+      @media (hover: none) {
+        &:not(:active):not(.ck-widget_selected) {
+          outline: 1px solid var(--ck-merge-fields-with-warning-outline-color, var(--ck-color-merge-fields-with-warning-outline));
+        }
       }
     }
 
     &.ck-merge-field_with-value {
       white-space: normal;
 
-      &:not(:hover):not(.ck-widget_selected) {
-        outline: 1px solid var(--ck-merge-fields-value-outline-color, var(--ck-color-merge-fields-value-outline));
+      @media (hover: hover) {
+        &:not(:hover):not(.ck-widget_selected) {
+          outline: 1px solid var(--ck-merge-fields-value-outline-color, var(--ck-color-merge-fields-value-outline));
+        }
+      }
+
+      @media (hover: none) {
+        &:not(:active):not(.ck-widget_selected) {
+          outline: 1px solid var(--ck-merge-fields-value-outline-color, var(--ck-color-merge-fields-value-outline));
+        }
       }
     }
   }
@@ -7128,9 +7238,11 @@ div.ck.ck-ai-suggestion__content-part-state {
 .ck .ck-merge-field-block {
   margin: .9em auto;
 
-  &:hover {
-    cursor: default;
-    transition: none;
+  @media (hover: hover) {
+    &:hover {
+      cursor: default;
+      transition: none;
+    }
   }
 
   &:not(.ck-merge-field-block_with-warning):not(.ck-merge-field-block_with-value), &.ck-merge-field-block_with-warning_no-default, &.ck-merge-field-block_with-warning_missing-data {
@@ -7258,8 +7370,20 @@ div.ck.ck-ai-suggestion__content-part-state {
     }
   }
 
-  &:not(:hover):not(.ck-widget_selected), &.ck-widget.ck-widget_selected.ck-widget_type-around_show-fake-caret_before, &.ck-widget.ck-widget_selected.ck-widget_type-around_show-fake-caret_after {
+  &.ck-widget.ck-widget_selected.ck-widget_type-around_show-fake-caret_before, &.ck-widget.ck-widget_selected.ck-widget_type-around_show-fake-caret_after {
     outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+  }
+
+  @media (hover: hover) {
+    &:not(:hover):not(.ck-widget_selected) {
+      outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+    }
+  }
+
+  @media (hover: none) {
+    &:not(:active):not(.ck-widget_selected) {
+      outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+    }
   }
 }
 
@@ -7295,8 +7419,10 @@ div.ck.ck-ai-suggestion__content-part-state {
         overflow: hidden;
       }
 
-      &:hover {
-        outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+      @media (hover: hover) {
+        &:hover {
+          outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+        }
       }
     }
 
@@ -7307,8 +7433,16 @@ div.ck.ck-ai-suggestion__content-part-state {
       }
     }
 
-    &:not(:hover):not(.ck-widget_selected) {
-      outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+    @media (hover: hover) {
+      &:not(:hover):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+      }
+    }
+
+    @media (hover: none) {
+      &:not(:active):not(.ck-widget_selected) {
+        outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
+      }
     }
   }
 
@@ -7416,27 +7550,29 @@ div.ck.ck-ai-suggestion__content-part-state {
 }
 
 .ck-editor__editable.ck-read-only {
-  & .ck-merge-field-block:hover:not(.ck-widget_selected), & .ck-merge-field-image:hover:not(.ck-widget_selected) {
-    outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
-  }
-
-  & .ck-merge-field:hover:not(.ck-widget_selected) {
-    &:not(.ck-merge-field-block *) {
-      outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
-
-      &.ck-merge-field_with-warning {
-        outline: 1px solid var(--ck-merge-fields-with-warning-outline-color, var(--ck-color-merge-fields-with-warning-outline));
-      }
-
-      &.ck-merge-field_with-value {
-        outline: 1px solid var(--ck-merge-fields-value-outline-color, var(--ck-color-merge-fields-value-outline));
-      }
+  @media (hover: hover) {
+    & .ck-merge-field-block:hover:not(.ck-widget_selected), & .ck-merge-field-image:hover:not(.ck-widget_selected) {
+      outline: 1px solid var(--ck-merge-fields-block-outline-color, var(--ck-color-merge-fields-block-outline));
     }
 
-    &:not(.ck-merge-field_with-warning):not(.ck-merge-field_with-value) {
-      outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
-      padding-top: var(--ck-merge-fields-padding-block, var(--ck-merge-fields-paddings-vertical));
-      padding-bottom: var(--ck-merge-fields-padding-block, var(--ck-merge-fields-paddings-vertical));
+    & .ck-merge-field:hover:not(.ck-widget_selected) {
+      &:not(.ck-merge-field-block *) {
+        outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+
+        &.ck-merge-field_with-warning {
+          outline: 1px solid var(--ck-merge-fields-with-warning-outline-color, var(--ck-color-merge-fields-with-warning-outline));
+        }
+
+        &.ck-merge-field_with-value {
+          outline: 1px solid var(--ck-merge-fields-value-outline-color, var(--ck-color-merge-fields-value-outline));
+        }
+      }
+
+      &:not(.ck-merge-field_with-warning):not(.ck-merge-field_with-value) {
+        outline: 1px solid var(--ck-merge-fields-outline-color, var(--ck-color-merge-fields-outline));
+        padding-top: var(--ck-merge-fields-padding-block, var(--ck-merge-fields-paddings-vertical));
+        padding-bottom: var(--ck-merge-fields-padding-block, var(--ck-merge-fields-paddings-vertical));
+      }
     }
   }
 }
@@ -7892,8 +8028,10 @@ div.ck.ck-ai-suggestion__content-part-state {
       transition: all var(--ck-transition-duration-surface) ease-in-out;
     }
 
-    &:hover {
-      background: var(--ck-presence-list-hover-background-color);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ck-presence-list-hover-background-color);
+      }
     }
 
     &:focus {
@@ -7973,8 +8111,10 @@ div.ck.ck-ai-suggestion__content-part-state {
       margin: 0;
     }
 
-    &:hover {
-      background: var(--ck-presence-list-hover-background-color);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ck-presence-list-hover-background-color);
+      }
     }
 
     &:focus {
@@ -8495,8 +8635,14 @@ div.ck.ck-ai-suggestion__content-part-state {
         display: flex;
 
         & .ck.ck-button {
-          &:hover, &:focus, &:active {
+          &:focus, &:active {
             background: var(--ck-revision-history-revision-delete-confirmation-active-button-background-color);
+          }
+
+          @media (hover: hover) {
+            &:hover {
+              background: var(--ck-revision-history-revision-delete-confirmation-active-button-background-color);
+            }
           }
 
           &.ck-confirm-view-submit {
@@ -12359,8 +12505,10 @@ div.ck.ck-ai-suggestion__content-part-state {
     background: var(--ck-color-button-action-background, var(--ck-button-action-background-color));
 
     &:not(.ck-disabled) {
-      &:hover {
-        background: var(--ck-color-button-action-hover-background, var(--ck-button-action-hover-background-color));
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ck-color-button-action-hover-background, var(--ck-button-action-hover-background-color));
+        }
       }
 
       &:active {
@@ -12377,8 +12525,10 @@ div.ck.ck-ai-suggestion__content-part-state {
     background: var(--ck-color-button-default-background, var(--ck-button-default-background-color));
 
     &:not(.ck-disabled) {
-      &:hover {
-        background: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ck-color-button-default-hover-background, var(--ck-button-default-hover-background-color));
+        }
       }
 
       &:active {

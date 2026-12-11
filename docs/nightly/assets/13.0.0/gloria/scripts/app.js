@@ -404,7 +404,7 @@ function en(e,{attributes:t}={}){if(document.head.querySelector(`link[href="${e}
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
 */
-window.umberto=Object.assign(window.umberto||{},{version:`12.3.0`,Tooltip:{create:Ie},Tabs:{activateTab:nt,onTabActivation:K},Header:{get the(){return D.the},onResize:j},HeaderBar:{onStateChange:ce},Dropdown:{selectItem:S,onSelectChange:x},highlightCode:Mt,afterDomReady:e,throttle:N,fetchStylesheet:Kt,randomId:Oe,scrollToHash:H,formatHtml:qt,injectScript:at,injectScriptsInParallel:ot,injectStylesheet:$t,injectResourcePreload:en,afterReady(e){this._afterReadyCallbacks||=[],this._afterReadyCallbacks.push(e)}});
+window.umberto=Object.assign(window.umberto||{},{version:`13.0.0`,Tooltip:{create:Ie},Tabs:{activateTab:nt,onTabActivation:K},Header:{get the(){return D.the},onResize:j},HeaderBar:{onStateChange:ce},Dropdown:{selectItem:S,onSelectChange:x},highlightCode:Mt,afterDomReady:e,throttle:N,fetchStylesheet:Kt,randomId:Oe,scrollToHash:H,formatHtml:qt,injectScript:at,injectScriptsInParallel:ot,injectStylesheet:$t,injectResourcePreload:en,afterReady(e){this._afterReadyCallbacks||=[],this._afterReadyCallbacks.push(e)}});
 /**
 * @license Copyright (c) 2017-2026, CKSource Holding sp. z o.o. All rights reserved.
 * For licensing, see LICENSE.md.
