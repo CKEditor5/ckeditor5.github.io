@@ -273,8 +273,23 @@ if ( isProductionHost ) {
 			max-width: 275px;
 		}
 
-		.live-snippet .ck.ck-editor {
-			overflow: hidden;
+		/*
+		 * The list of revisions is not tied to the content, so in a column too narrow for the viewer and its sidebar,
+		 * the sidebar moves under the viewer instead of squeezing it.
+		 */
+		#revision-viewer-container .editor-container {
+			flex-wrap: wrap;
+		}
+
+		#revision-viewer-container .ck.ck-editor {
+			flex: 999 1 320px;
+		}
+
+		#revision-viewer-container .sidebar-container {
+			flex: 1 1 300px;
+
+			/* Fit a column narrower than the sidebar once it moves under the viewer. */
+			min-width: 0;
 		}
 
 		.ck.ck-revision-history-sidebar {

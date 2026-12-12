@@ -1987,7 +1987,7 @@ Context.create( contextConfig ).then( context =&amp;gt; {
 <div class="doc b-heading"><h2 id="demo" class="doc b-h2">Demo</h2><a class="b-link c-heading-link js-heading-link doc" href="#demo" aria-label="Copy link"><i class="c-icon u-text--base c-icon--link doc" aria-hidden="true"><svg role="img" viewBox="0 0 32 32"><use href="../../../../../assets/13.0.0/gloria/img/icons.4671305f.svg#icons-link" data-skip-validation=""></use></svg></i></a><span class="c-tooltip-popover js-tooltip-popover doc" data-trigger="previous" aria-hidden="true" role="tooltip" data-position="top" data-mode="hover" data-disable-on-mobile="true" data-destroy-on-hide="false" data-debounce-delay="300"><span class="c-tooltip-popover__text doc">Copy link</span><span class="c-tooltip-popover__arrow doc"></span></span></div>
 <div class="c-callout c-callout--info" role="note" aria-label="Note"><span class="c-icon-message c-callout__title doc"><span class="c-icon-message__icon doc"><i class="c-icon c-icon--info-circle doc" aria-hidden="true"><svg role="img" viewBox="0 0 36 36"><use href="../../../../../assets/13.0.0/gloria/img/icons.4671305f.svg#icons-info-circle" data-skip-validation=""></use></svg></i></span><span class="c-icon-message__content doc">Note</span></span><div class="c-callout__content"><p class="doc b-paragraph">Share the complete URL of this page with your colleagues to collaborate in real-time!</p></div></div>
 <p class="doc b-paragraph">Click the “plus” button to add a comment.</p>
-<div class="doc live-snippet live-snippet--normal"><div class="live-snippet__container loaded">
+<div class="doc live-snippet live-snippet--normal"><div class="live-snippet__container loaded comments-outside-editor">
 	<div class="presence"></div>
 
 	<div class="row">
@@ -2041,8 +2041,16 @@ Context.create( contextConfig ).then( context =&amp;gt; {
 
 <style type="text/css">
 	.live-snippet {
-		width: 676px;
+		max-width: 676px;
 		margin: 0 auto;
+	}
+
+	/*
+	 * The wide sidebar places the threads next to their form fields, so it cannot move under the form.
+	 * Scroll the form and the sidebar together in a column too narrow for both.
+	 */
+	.comments-outside-editor .row {
+		overflow-x: auto;
 	}
 
 	.sidebar {

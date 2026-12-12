@@ -501,7 +501,7 @@ const revisions = [
             <div id="editor-container">
                 <div class="editor-container">
                     <div id="editor"></div>
-                    <div class="sidebar-container" id="sidebar-container"></div>
+                    <div class="sidebar sidebar-container" id="sidebar-container"></div>
                 </div>
             </div>
 
@@ -517,6 +517,11 @@ const revisions = [
 
 <style>
 	@layer snippets {
+		/* Do not let the revision viewer toolbar widen the demo past the docs column. */
+		.editors-holder {
+			min-width: 0;
+		}
+
 		.editor-container {
 			display: flex;
 		}
@@ -572,17 +577,31 @@ const revisions = [
 			}
 		}
 
+		/*
+		 * The list of revisions is not tied to the content, so in a column too narrow for the viewer and its sidebar,
+		 * the sidebar moves under the viewer instead of squeezing it.
+		 */
+		#revision-viewer-container .editor-container {
+			flex-wrap: wrap;
+		}
+
+		#revision-viewer-container .ck.ck-editor {
+			flex: 999 1 320px;
+		}
+
+		#revision-viewer-container .sidebar-container {
+			flex: 1 1 300px;
+
+			/* Fit a column narrower than the sidebar once it moves under the viewer. */
+			min-width: 0;
+		}
+
 		.ck.ck-revision-history-sidebar {
 			height: 100%;
 		}
 
 		.ck-sidebar-item {
-			margin-left: 10px;
 			max-width: 275px;
-		}
-
-		.live-snippet .ck.ck-editor {
-			width: 550px;
 		}
 	}
 </style>
@@ -873,7 +892,7 @@ class RevisionHistoryIntegration extends Plugin {
 			<div id="editor-container">
 				<div class="editor-container">
 					<div id="editor"></div>
-					<div class="sidebar-container" id="sidebar-container"></div>
+					<div class="sidebar sidebar-container" id="sidebar-container"></div>
 				</div>
 			</div>
 
@@ -889,6 +908,11 @@ class RevisionHistoryIntegration extends Plugin {
 
 <style>
 	@layer snippets {
+		/* Do not let the revision viewer toolbar widen the demo past the docs column. */
+		.editors-holder {
+			min-width: 0;
+		}
+
 		.editor-container {
 			display: flex;
 		}
@@ -920,17 +944,31 @@ class RevisionHistoryIntegration extends Plugin {
 			content: 'Versions data:';
 		}
 
+		/*
+		 * The list of revisions is not tied to the content, so in a column too narrow for the viewer and its sidebar,
+		 * the sidebar moves under the viewer instead of squeezing it.
+		 */
+		#revision-viewer-container .editor-container {
+			flex-wrap: wrap;
+		}
+
+		#revision-viewer-container .ck.ck-editor {
+			flex: 999 1 320px;
+		}
+
+		#revision-viewer-container .sidebar-container {
+			flex: 1 1 300px;
+
+			/* Fit a column narrower than the sidebar once it moves under the viewer. */
+			min-width: 0;
+		}
+
 		.ck.ck-revision-history-sidebar {
 			height: 100%;
 		}
 
 		.ck-sidebar-item {
-			margin-left: 10px;
 			max-width: 275px;
-		}
-
-		.live-snippet .ck.ck-editor {
-			width: 550px;
 		}
 
 		@media only screen and (min-width: 1600px) {
