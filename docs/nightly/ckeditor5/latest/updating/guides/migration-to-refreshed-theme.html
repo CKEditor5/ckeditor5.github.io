@@ -1286,6 +1286,11 @@ property: var(--ck-new-token, var(--ck-old-token));
     --ck-button-outline-color: var(--ck-color-base-active);
 }
 
+/* The UI reset reads --ck-font-size-normal first, and this preset sets it, so the label needs its size under that name. */
+.ck.ck-form__header .ck-form__header__label {
+    --ck-font-size-normal: var(--ck-form-header-label-font-size);
+}
+
 .ck.ck-form__header > .ck.ck-button {
     --ck-size-control-min-height: var(--ck-ui-component-min-height, var(--ck-size-min-height));
 }
@@ -2058,6 +2063,11 @@ property: var(--ck-new-token, var(--ck-old-token));
 <span class="line"><span style="color:#E36209">	--ck-button-outline-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-base-active</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#24292E">}</span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* The UI reset reads --ck-font-size-normal first, and this preset sets it, so the label needs its size under that name. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck.ck-form__header</span><span style="color:#6F42C1"> .ck-form__header__label</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#E36209">	--ck-font-size-normal</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-form-header-label-font-size</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
 <span class="line"><span style="color:#6F42C1">.ck.ck-form__header</span><span style="color:#D73A49"> ></span><span style="color:#6F42C1"> .ck.ck-button</span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#E36209">	--ck-size-control-min-height</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-ui-component-min-height</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-size-min-height</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#24292E">}</span></span>
@@ -2377,6 +2387,13 @@ property: var(--ck-new-token, var(--ck-old-token));
     line-height: 1.25;
 }
 
+/* In the old theme, the titles of the balloon and of the context menus of the AI chat had the size of the regular UI text. */
+.ck-ai-chat-context-controls__url-form,
+.ck.ck-ai-chat-balloon,
+.ck.ck-ai-chat-context-controls__source-balloon-panel {
+    --ck-form-header-label-font-size: 1em;
+}
+
 .ck .ck-ai-chat-history .ck-ai-chat-history__item--edit {
     &amp; .ck-input {
         min-height: 0;
@@ -2420,7 +2437,7 @@ property: var(--ck-new-token, var(--ck-old-token));
     /* Users. */
     --ck-user-avatar-size: 40px;
     --ck-user-avatar-background-color: var(--ck-user-avatar-background, hsl(210 52% 44%));
-    --ck-user-me-avatar-background-color: var(--ck-user-avatar-me-background, hsl(294 93% 35%));
+    --ck-user-me-avatar-background-color: var(--ck-user-avatar-background, hsl(210 52% 44%));
     --ck-user-avatar-text-color: var(--ck-user-avatar-color, hsl(0 0% 100%));
     --ck-user-me-border-color: hsl(0 0% 100%);
     --ck-user-name-font-size: var(--ck-font-size-base);
@@ -2441,6 +2458,14 @@ property: var(--ck-new-token, var(--ck-old-token));
     --ck-presence-list-dropdown-list-item-border-radius: 0;
     --ck-presence-list-dropdown-user-name-font-size: inherit;
     --ck-presence-list-focus-border-radius: var(--ck-rounded-corners-radius, var(--ck-radius-corners));
+}
+
+/* The old theme marked the avatar of the current user with a ring instead of another color. The old color name is read here
+   first, so an override scoped to a part of the UI, for example to the presence list, also reaches this avatar. */
+.ck.ck-user.ck-user_me {
+    border: 2px solid var(--ck-user-me-border-color);
+    outline: 2px solid var(--ck-user-avatar-background, var(--ck-user-me-avatar-background-color));
+    background-color: var(--ck-user-avatar-background, var(--ck-user-me-avatar-background-color));
 }
 
 /* Presence list. */
@@ -2509,7 +2534,8 @@ property: var(--ck-new-token, var(--ck-old-token));
     --ck-comment-remove-background-color: var(--ck-color-comment-remove-background, var(--ck-color-light-red));
     --ck-comment-separator-color: var(--ck-color-comment-separator, hsl(210 52% 87%));
     --ck-comment-count-color: var(--ck-color-comment-count, hsl(210 52% 57%));
-    --ck-comment-box-border-color: var(--ck-color-comment-box-border, hsl(55 98% 48%));
+    /* The theme declares this name and `--ck-comment-box-border-color` reads it, so set the value here. */
+    --ck-color-comment-box-border: hsl(55 98% 48%);
     --ck-comment-marker-color: var(--ck-color-comment-marker, hsl(55 98% 83%));
     --ck-comment-marker-active-color: var(--ck-color-comment-marker-active, hsl(55 98% 68%));
     --ck-comment-content-font-family: var(--ck-font-face, var(--ck-font-family));
@@ -3099,6 +3125,13 @@ property: var(--ck-new-token, var(--ck-old-token));
 <span class="line"><span style="color:#005CC5">	line-height</span><span style="color:#24292E">: </span><span style="color:#005CC5">1.25</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#24292E">}</span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* In the old theme, the titles of the balloon and of the context menus of the AI chat had the size of the regular UI text. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck-ai-chat-context-controls__url-form</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">.ck.ck-ai-chat-balloon</span><span style="color:#24292E">,</span></span>
+<span class="line"><span style="color:#6F42C1">.ck.ck-ai-chat-context-controls__source-balloon-panel</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#E36209">	--ck-form-header-label-font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">1</span><span style="color:#D73A49">em</span><span style="color:#24292E">;</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
 <span class="line"><span style="color:#6F42C1">.ck</span><span style="color:#6F42C1"> .ck-ai-chat-history</span><span style="color:#6F42C1"> .ck-ai-chat-history__item--edit</span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#24292E">	&#x26; .</span><span style="color:#005CC5">ck-input</span><span style="color:#24292E"> {</span></span>
 <span class="line"><span style="color:#005CC5">		min-height</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
@@ -3142,7 +3175,7 @@ property: var(--ck-new-token, var(--ck-old-token));
 <span class="line"><span style="color:#6A737D">	/* Users. */</span></span>
 <span class="line"><span style="color:#E36209">	--ck-user-avatar-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">40</span><span style="color:#D73A49">px</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#E36209">	--ck-user-avatar-background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">210</span><span style="color:#005CC5"> 52</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 44</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
-<span class="line"><span style="color:#E36209">	--ck-user-me-avatar-background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-me-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">294</span><span style="color:#005CC5"> 93</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 35</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#E36209">	--ck-user-me-avatar-background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">210</span><span style="color:#005CC5"> 52</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 44</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-user-avatar-text-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-color</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#005CC5"> 0</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 100</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-user-me-border-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">0</span><span style="color:#005CC5"> 0</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 100</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#E36209">	--ck-user-name-font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-font-size-base</span><span style="color:#24292E">);</span></span>
@@ -3163,6 +3196,14 @@ property: var(--ck-new-token, var(--ck-old-token));
 <span class="line"><span style="color:#E36209">	--ck-presence-list-dropdown-list-item-border-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">0</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#E36209">	--ck-presence-list-dropdown-user-name-font-size</span><span style="color:#24292E">: </span><span style="color:#005CC5">inherit</span><span style="color:#24292E">;</span></span>
 <span class="line"><span style="color:#E36209">	--ck-presence-list-focus-border-radius</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-rounded-corners-radius</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-radius-corners</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#24292E">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">/* The old theme marked the avatar of the current user with a ring instead of another color. The old color name is read here</span></span>
+<span class="line"><span style="color:#6A737D">   first, so an override scoped to a part of the UI, for example to the presence list, also reaches this avatar. */</span></span>
+<span class="line"><span style="color:#6F42C1">.ck.ck-user.ck-user_me</span><span style="color:#24292E"> {</span></span>
+<span class="line"><span style="color:#005CC5">	border</span><span style="color:#24292E">: </span><span style="color:#005CC5">2</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-me-border-color</span><span style="color:#24292E">);</span></span>
+<span class="line"><span style="color:#005CC5">	outline</span><span style="color:#24292E">: </span><span style="color:#005CC5">2</span><span style="color:#D73A49">px</span><span style="color:#005CC5"> solid</span><span style="color:#005CC5"> var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-me-avatar-background-color</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#005CC5">	background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-avatar-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-user-me-avatar-background-color</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#24292E">}</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D">/* Presence list. */</span></span>
@@ -3231,7 +3272,8 @@ property: var(--ck-new-token, var(--ck-old-token));
 <span class="line"><span style="color:#E36209">	--ck-comment-remove-background-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-remove-background</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-light-red</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-comment-separator-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-separator</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">210</span><span style="color:#005CC5"> 52</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 87</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-comment-count-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-count</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">210</span><span style="color:#005CC5"> 52</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 57</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
-<span class="line"><span style="color:#E36209">	--ck-comment-box-border-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-box-border</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">55</span><span style="color:#005CC5"> 98</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 48</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
+<span class="line"><span style="color:#6A737D">	/* The theme declares this name and `--ck-comment-box-border-color` reads it, so set the value here. */</span></span>
+<span class="line"><span style="color:#E36209">	--ck-color-comment-box-border</span><span style="color:#24292E">: </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">55</span><span style="color:#005CC5"> 98</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 48</span><span style="color:#D73A49">%</span><span style="color:#24292E">);</span></span>
 <span class="line"><span style="color:#E36209">	--ck-comment-marker-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-marker</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">55</span><span style="color:#005CC5"> 98</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 83</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-comment-marker-active-color</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-color-comment-marker-active</span><span style="color:#24292E">, </span><span style="color:#005CC5">hsl</span><span style="color:#24292E">(</span><span style="color:#005CC5">55</span><span style="color:#005CC5"> 98</span><span style="color:#D73A49">%</span><span style="color:#005CC5"> 68</span><span style="color:#D73A49">%</span><span style="color:#24292E">));</span></span>
 <span class="line"><span style="color:#E36209">	--ck-comment-content-font-family</span><span style="color:#24292E">: </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-font-face</span><span style="color:#24292E">, </span><span style="color:#005CC5">var</span><span style="color:#24292E">(</span><span style="color:#E36209">--ck-font-family</span><span style="color:#24292E">));</span></span>
